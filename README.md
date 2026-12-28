@@ -145,7 +145,7 @@ Everything runs on Node 18 or newer with no npm packages; keep it that way.
 
 ```sh
 node --test                              # the gate: pull journey, seed scripts, manifest check
-node scripts/check-private-leak.mjs      # the other gate: no private text in any content git holds, run after `git add`
+node scripts/check-private-leak.mjs      # the other gate, run after `git add` (AGENTS.md); public-only runs add --skip-if-empty
 node scripts/build-manifest.mjs          # after changing content/
 ```
 

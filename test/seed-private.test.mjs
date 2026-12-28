@@ -6,15 +6,15 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { assertPrivate, seed } from '../scripts/seed-private.mjs';
 
-// Temp folders here may sit under an Infinitary folder, which the real rule
-// forbids; the rule itself is tested by clearing this.
-process.env.EDDY_FORBIDDEN = 'eddy-test-forbidden';
+// Private fixtures live under the home folder, not tmpdir(), which may sit
+// under an Infinitary folder that the real rule forbids.
+const priv = (prefix) => mkdtemp(join(homedir(), prefix));
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LEAK = join(ROOT, 'scripts', 'check-private-leak.mjs');
 
@@ -37,7 +37,7 @@ On Tue, Mar 4, 2025 at 9:12 AM Alvarez
 const PAPER = `\\documentclass{article}
 \\begin{document}
 % a private comment about the reviewer
-\\author{Ada Byron}
+\\author{Ada \\thanks{Byron} Lovelace}
 We study flow matching for image generation and show that a simple change to the time schedule improves sample quality \\cite{lipman2023}. Our analysis $x_t = (1-t)x_0 + t x_1$ explains why it helps.
 \\section*{Acknowledgments}
 We thank Grace Hopper for many helpful comments.
@@ -47,7 +47,7 @@ We thank Grace Hopper for many helpful comments.
 const DOC = 'Hello everyone is how the talk opens.\n\nCheers,\nthen the notes continue with the plan.\n';
 
 async function home(t) {
-  const dir = await mkdtemp(join(tmpdir(), 'eddy-private-'));
+  const dir = await priv('.eddy-test-private-');
   t.after(() => rm(dir, { recursive: true, force: true }));
   await mkdir(join(dir, 'raw'));
   for (const [f, text] of [['email-2025-a1.txt', EMAIL], ['paper-2024-p1.tex', PAPER], ['doc-2023-d1.txt', DOC]])
@@ -68,8 +68,26 @@ test('cleans one file per item, keeping the author text and dropping quotes, sig
     assert.ok(!mail.includes(gone), `${gone} should be stripped`);
   const paper = await out('paper-2024-p1.md');
   assert.match(paper, /We study flow matching/);
-  assert.ok(!/reviewer|lipman|Hopper|Byron|\\|\$/.test(paper));
+  assert.ok(!/reviewer|lipman|Hopper|Byron|Lovelace|\\|\$/.test(paper));
   assert.match(await out('doc-2023-d1.md'), /Hello everyone is how the talk opens[\s\S]*notes continue/);
+});
+
+test('a name signed on the sign-off line is removed from the body too', async (t) => {
+  const dir = await home(t);
+  await writeFile(join(dir, 'raw', 'email-2025-d4.txt'), 'I think zorbak made the key point about the sampler here.\n\nThanks, Zorbak\n');
+  await seed(dir);
+  const mail = await readFile(join(dir, 'clean', 'email-2025-d4.md'), 'utf8');
+  assert.match(mail, /made the key point/);
+  assert.ok(!/orbak/i.test(mail));
+});
+
+test('a names.txt that exists but cannot be read is an error, a missing one is not', async (t) => {
+  const dir = await home(t);
+  await rm(join(dir, 'names.txt'));
+  await seed(dir);
+  await rm(join(dir, 'clean'), { recursive: true });
+  await mkdir(join(dir, 'names.txt'));
+  await assert.rejects(seed(dir), { code: 'EISDIR' });
 });
 
 test('drops an Outlook-style quoted block and names under it', async (t) => {
@@ -81,15 +99,18 @@ test('drops an Outlook-style quoted block and names under it', async (t) => {
   assert.ok(!/Priya|secret/.test(mail));
 });
 
-test('a later run cleans only items added since', async (t) => {
+test('a later run cleans only items added since and leaves earlier output bytes alone', async (t) => {
   const dir = await home(t);
   await seed(dir);
+  const old = join(dir, 'clean', 'email-2025-a1.md');
+  await writeFile(old, 'edited by hand\n');
   await writeFile(join(dir, 'raw', 'email-2026-b2.txt'), EMAIL.replace('Thursday', 'Monday'));
   assert.deepEqual((await seed(dir)).map((f) => f.split(/[\\/]/).pop()), ['email-2026-b2.md']);
+  assert.equal(await readFile(old, 'utf8'), 'edited by hand\n');
 });
 
 test('private paths are refused inside git repos and Infinitary folders, links followed', async (t) => {
-  const base = await mkdtemp(join(tmpdir(), 'eddy-paths-'));
+  const base = await priv('.eddy-test-paths-');
   t.after(() => rm(base, { recursive: true, force: true }));
   const repo = join(base, 'repo');
   await mkdir(join(repo, 'inside'), { recursive: true });
@@ -106,8 +127,6 @@ test('private paths are refused inside git repos and Infinitary folders, links f
   await rm(join(repo, 'inside', 'gone'), { recursive: true });
   await assert.rejects(seed(dir), /git repo/);
   assert.deepEqual(await readdir(join(repo, 'inside')), []);
-  delete process.env.EDDY_FORBIDDEN;
-  t.after(() => (process.env.EDDY_FORBIDDEN = 'eddy-test-forbidden'));
   await mkdir(join(base, 'Infinitary', 'evidence'), { recursive: true });
   assert.throws(() => assertPrivate(join(base, 'Infinitary', 'evidence')), /Infinitary folder/);
 });
@@ -164,7 +183,7 @@ test('leak check fails on text added in a merge commit alone and deleted later',
 });
 
 test('leak check exits 2 with no private text unless --skip-if-empty', async (t) => {
-  const empty = await mkdtemp(join(tmpdir(), 'eddy-empty-'));
+  const empty = await priv('.eddy-test-empty-');
   t.after(() => rm(empty, { recursive: true, force: true }));
   const run = (...args) => spawnSync(process.execPath, [LEAK, '--home', empty, ...args], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(run().status, 2);
@@ -176,7 +195,10 @@ test('leak check exits 2 with no private text unless --skip-if-empty', async (t)
 // total count and years, then plain trait lines with no quotes.
 export function seededProblems(text) {
   const block = /<!-- seeded:start -->\n([\s\S]*?)<!-- seeded:end -->/.exec(text);
-  if (!block) return text.includes('seeded:') ? ['markers'] : [];
+  const marks = text.match(/<!-- seeded:(start|end) -->/g) || [];
+  const heads = text.match(/^_Seeded from private writing/gm) || [];
+  if (!block) return marks.length || heads.length ? ['markers'] : [];
+  if (marks.length !== 2 || heads.length > 1) return ['markers'];
   const [header, ...traits] = block[1].split('\n').filter((l) => l.trim());
   const problems = [];
   if (!/^_Seeded from private writing: \d+ items, 20\d\d-20\d\d; approved by Eddy\. Public sample: (none yet|\d+ items, 20\d\d-20\d\d)\._$/.test(header)) problems.push('header');
@@ -190,6 +212,9 @@ test('VOICE.md carries the approved seeded header and quote-free traits', async 
   const wrap = (body) => `<!-- seeded:start -->\n${body}\n<!-- seeded:end -->`;
   assert.deepEqual(seededProblems(wrap(`${header}\n- Short, direct sentences.`)), []);
   assert.deepEqual(seededProblems(wrap('- Short, direct sentences.')), ['header']);
+  assert.deepEqual(seededProblems(`${wrap(`${header}\n- A.`)}\n${wrap(`${header}\n- B.`)}`), ['markers']);
+  assert.deepEqual(seededProblems(`${header}\n<!-- seeded:start -->`), ['markers']);
+  assert.deepEqual(seededProblems(wrap('')), ['header']);
   assert.equal(seededProblems(wrap(`${header}\n- Opens with "so".`)).length, 1);
   assert.equal(seededProblems(wrap(`${header.replace('none yet', 'x')}`)).length, 1);
 });

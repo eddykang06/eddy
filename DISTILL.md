@@ -63,19 +63,22 @@ can read.
      grouping, and reorganize if not.
 4. **Distill voice** into `VOICE.md`. Change it only when a new pattern is
    observed; otherwise update just its `Last updated` and source window lines.
-   Keep the approved seeded header's private part and every `[seeded: ...]`
-   trait line as they are; only a private seed run changes those. A public run
-   updates only the header's `Public sample` count and years.
+   Keep the seeded block's header (except its `Public sample` count and years)
+   and trait lines as they are; only a private seed run changes those.
+   A public run updates only that count and those years.
 5. **Refresh** `RESEARCH.md` from `paper` and `site` items and `TOOLS.md` from
    `github` items.
 6. **Watchdog.** Do not silently edit these cases; report them to Eddy:
    - Drift: a new item contradicts or materially refines an existing opinion.
      Show the old sentence, the new evidence and a suggested action (stale,
      contextual, or a changed mind).
+   - Seeded conflict: a public item contradicts a seeded trait. Report it;
+     never edit the seeded block.
    - Factual risk: a newly added opinion states something that looks wrong,
      or that the world has since made wrong.
-7. **Check and commit.** Run `node --test` and `node scripts/check-private-leak.mjs`,
-   then commit the run's changes in one commit.
+7. **Check and commit.** Run `node --test`, stage the run's changes, then run
+   the leak check as `AGENTS.md` says; a public-only run (cloud refresh) passes
+   `--skip-if-empty` explicitly. Then commit the run's changes in one commit.
 
 ## First run
 
@@ -88,16 +91,19 @@ contradictory or unfalsifiable, as Kun's OPINIONS.md post describes.
 
 `VOICE.md` can also be seeded from Eddy's private writing. This is a separate
 lane from the public refresh, run by hand on eddykang, and it feeds only
-`VOICE.md`. Google's integration cannot limit a read to sent mail or to Docs
-Eddy owns, so it is not used; the daily refresh stays public-only until it can.
+`VOICE.md`. Google's integration cannot limit a read in the call, so the crew lists Docs
+first and reads only owned, ticked ones; Gmail is not used. The daily refresh
+stays public-only until a private pass is approved.
 
 - **Private home.** `C:\Users\eddyk\eddy-private` (or `$EDDY_PRIVATE`). Every
   script read and write is refused when the real path, links followed, is
   inside a git repo or an Infinitary folder (temp, evidence, downloads).
-- **Sources.** Eddy places them in `raw/`, named `<kind>-<year>-<id>.txt`
-  (`.tex` for papers), kind being `email`, `doc` or `paper`: Google Docs he
-  exports as text, and `.tex` files from his Overleaf zips. Nothing is fetched
-  by the crew. Sample about 150 items; later runs add items since the last run.
+- **Sources.** `raw/`, named `<kind>-<year>-<id>.txt` (`.tex` for
+  papers), kind being `email`, `doc` or `paper`. Docs the Google integration
+  reads for Eddy (only ones he owns, after he ticks them by name on a card) go
+  straight into `raw/`; for exports or Overleaf zips, Eddy only saves the
+  native file there and the crew unpacks and renames inside the private home.
+  Sample about 150 items; later runs add items since the last run.
 - **Clean.** `node scripts/seed-private.mjs` writes one file per item to
   `clean/` with kind, year and word count, stripping quotes, signatures,
   addresses and names (plus any listed in `names.txt`). It skips items already

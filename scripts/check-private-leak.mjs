@@ -36,16 +36,29 @@ export function privateGrams(home) {
   return priv;
 }
 
-// Each commit's whole tree, not its diff, so a merge-only addition shows.
+// One traversal of every object reachable from any ref (merge commits and
+// deleted files included) plus the staged blobs, read through one cat-file.
 export function findLeaks(priv, repo) {
-  const git = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8', maxBuffer: 1 << 30 });
-  const blobs = new Map();
-  const lines = [...git('ls-files', '-s').split('\n'), ...git('rev-list', '--all').split('\n').filter(Boolean).flatMap((c) => git('ls-tree', '-r', c).split('\n'))];
-  for (const l of lines) {
-    const m = /^\d+ (?:blob )?([0-9a-f]{40})(?: \d)?\t(.+)$/.exec(l);
-    if (m) blobs.set(m[1], m[2]);
+  const git = (args, input) => execFileSync('git', args, { cwd: repo, input, maxBuffer: 1 << 30 });
+  const paths = new Map();
+  for (const l of git(['rev-list', '--all', '--objects']).toString().split('\n')) {
+    const [sha, ...p] = l.split(' ');
+    if (sha) paths.set(sha, p.join(' '));
   }
-  return [...blobs].filter(([sha]) => [...grams(git('cat-file', 'blob', sha))].some((g) => priv.has(g))).map(([sha, path]) => `${path} (${sha.slice(0, 8)})`);
+  for (const l of git(['ls-files', '-s']).toString().split('\n')) {
+    const m = /^\d+ ([0-9a-f]{40}) \d\t(.+)$/.exec(l);
+    if (m) paths.set(m[1], m[2]);
+  }
+  const out = git(['cat-file', '--batch'], [...paths.keys()].join('\n') + '\n');
+  const hits = [];
+  for (let at = 0; at < out.length; ) {
+    const nl = out.indexOf('\n', at);
+    const [sha, type, size] = out.toString('latin1', at, nl).split(' ');
+    const end = nl + 1 + Number(size);
+    if (type === 'blob' && [...grams(out.toString('utf8', nl + 1, end))].some((g) => priv.has(g))) hits.push(`${paths.get(sha)} (${sha.slice(0, 8)})`);
+    at = end + 1;
+  }
+  return hits;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

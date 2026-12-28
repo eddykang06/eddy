@@ -6,7 +6,8 @@ _Last updated: never (scaffold)_
 _Latest source window: none yet_
 
 <!-- TODO(eddy): empty until the first distillation run (DISTILL.md). Every
-trait here should be observed in public writing in content/, not assumed. -->
+trait here should be observed in public writing in content/, not assumed,
+except traits Eddy approved from private writing, kept in the seeded block. -->
 
 ### Summary
 

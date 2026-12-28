@@ -30,11 +30,12 @@ export const resolveHome = (argv = process.argv.slice(2), env = process.env) => 
 // Every private read and write goes through this: the real path, links
 // followed, must be outside git working trees and Infinitary's own folders
 // (temp, evidence, downloads), which the app keeps. A path not yet created is
-// judged by its nearest existing folder, and a dangling link by its target. EDDY_FORBIDDEN replaces the folder
-// pattern so tests can run under one.
+// judged by its nearest existing folder, and a dangling link by its target. A
+// link chain that does not resolve within 40 hops is refused.
 export function assertPrivate(path) {
   let near = resolve(path);
-  while (!existsSync(near)) {
+  for (let hops = 0; !existsSync(near); hops++) {
+    if (hops > 40) throw new Error(`private path has a link loop: ${path}`);
     try {
       near = resolve(dirname(near), readlinkSync(near));
     } catch {
@@ -46,15 +47,25 @@ export function assertPrivate(path) {
     if (existsSync(join(d, '.git'))) throw new Error(`private path is inside a git repo: ${real}`);
     if (dirname(d) === d) break;
   }
-  if (new RegExp(process.env.EDDY_FORBIDDEN || '[\\\\/]infinitary[\\\\/]', 'i').test(`${real}/`))
+  if (/[\\/]infinitary[\\/]/i.test(`${real}/`))
     throw new Error(`private path is inside an Infinitary folder: ${real}`);
   return path;
 }
 
+// Removes the braced argument of author-like commands, nested braces included,
+// e.g. \author{Ada \thanks{...}}, which a plain [^}]* match would cut short.
+const AUTHOR = /\\(?:author|affil|affiliation|thanks|email|institute|address)\*?(?:\[[^\]]*\])?\{/;
+function dropAuthors(t) {
+  for (let m = AUTHOR.exec(t); m; m = AUTHOR.exec(t)) {
+    let depth = 1, j = m.index + m[0].length;
+    for (; j < t.length && depth; j++) depth += t[j] === '{' ? 1 : t[j] === '}' ? -1 : 0;
+    t = `${t.slice(0, m.index)} ${t.slice(j)}`;
+  }
+  return t;
+}
+
 const stripLatex = (t) =>
-  t.split('\\begin{document}').pop().split(/\\bibliography|\\end\{document\}|\\(?:sub)?section\*?\{Acknowledg/i)[0]
-    .replace(/(^|[^\\])%.*$/gm, '$1')
-    .replace(/\\(author|affil|affiliation|thanks|email|institute|address)\*?(\[[^\]]*\])?\{[^}]*\}/g, ' ')
+  dropAuthors(t.split('\\begin{document}').pop().split(/\\bibliography|\\end\{document\}|\\(?:sub)?section\*?\{Acknowledg/i)[0].replace(/(^|[^\\])%.*$/gm, '$1'))
     .replace(/\\begin\{(equation|align|figure|table|tabular|algorithm)\*?\}[\s\S]*?\\end\{\1\*?\}/g, ' ')
     .replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ')
     .replace(/\\(cite\w*|ref|eqref|label|url)\{[^}]*\}/g, ' ')
@@ -70,6 +81,7 @@ function mail(raw) {
     if (/^(Hi|Hello|Hey|Dear)\b/i.test(l)) add(l.replace(/^\w+/, ''));
     if (/^(From|To|Cc|Bcc):/.test(l)) add(l.replace(/<[^>]*>/g, '').replace(/^\w+:/, ''));
   }
+  for (const m of raw.matchAll(new RegExp(`^(?:${SIGNOFF})[,.!]?[ \\t]+([^\\n]{1,40})$`, 'gim'))) add(m[1]);
   for (const m of raw.matchAll(new RegExp(`^(?:${SIGNOFF})[,.!]?[ \\t]*\\r?\\n([^\\n]{1,40})`, 'gim'))) add(m[1]);
   for (const m of raw.matchAll(/(?:AM|PM),?\s+([\s\S]{1,80}?)\s+wrote:/g)) add(m[1].replace(/<[^>]*>/g, ''));
   const text = raw
@@ -107,14 +119,17 @@ export function clean(raw, kind, names = []) {
 export async function seed(home) {
   assertPrivate(home);
   await mkdir(assertPrivate(join(home, 'clean')), { recursive: true });
-  const names = (await readFile(assertPrivate(join(home, 'names.txt')), 'utf8').catch(() => '')).split(/\r?\n/).filter(Boolean);
+  const names = (await readFile(assertPrivate(join(home, 'names.txt')), 'utf8').catch((e) => {
+    if (e.code !== 'ENOENT') throw e;
+    return '';
+  })).split(/\r?\n/).filter(Boolean);
   const made = [];
   for (const file of (await readdir(assertPrivate(join(home, 'raw')))).sort()) {
     const m = NAME.exec(file);
     const out = join(home, 'clean', file.replace(/\.(txt|tex)$/, '.md'));
     if (!m || existsSync(out)) continue;
     const text = clean(await readFile(assertPrivate(join(home, 'raw', file)), 'utf8'), m[1], names);
-    await writeFile(assertPrivate(out), `---\nkind: ${m[1]}\nyear: ${m[2]}\nwords: ${(text.match(/\S+/g) || []).length}\n---\n\n${text}\n`);
+    await writeFile(assertPrivate(out), `---\nkind: ${m[1]}\nyear: ${m[2]}\nwords: ${(text.match(/\S+/g) || []).length}\n---\n\n${text}\n`, { flag: 'wx' });
     made.push(out);
   }
   return made;
