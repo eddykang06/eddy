@@ -260,3 +260,12 @@ test('mail cleanup applies to email only: a doc keeps a salutation-like line and
   assert.match(doc, /Hello everyone is how the talk opens/);
   assert.match(doc, /notes continue with the plan/);
 });
+
+test('--check-dest exits 1 for an import destination inside a git repo and 0 elsewhere', async (t) => {
+  const repo = await mkdtemp(join(tmpdir(), 'eddy-repo-'));
+  t.after(() => rm(repo, { recursive: true, force: true }));
+  execFileSync('git', ['init', '-q'], { cwd: repo });
+  const check = (f) => spawnSync(process.execPath, [join(ROOT, 'scripts', 'seed-private.mjs'), '--check-dest', f], { encoding: 'utf8' }).status;
+  assert.equal(check(join(repo, 'raw', 'email-2025-a.txt')), 1);
+  assert.equal(check(join(await home(t), 'raw', 'email-2025-a.txt')), 0);
+});
