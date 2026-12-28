@@ -1,0 +1,6 @@
+# content/MANIFEST.json records sha256 of each file's bytes, and pulls compare
+# them with the bytes GitHub serves. Checking files out with CRLF on Windows
+# would make locally built hashes disagree with the served LF bytes.
+* text=auto eol=lf
+*.jpg binary
+*.png binary

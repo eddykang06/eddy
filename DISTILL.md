@@ -1,0 +1,65 @@
+# DISTILL.md
+
+The runbook for refreshing this distillation. Kun Chen runs the equivalent for
+`kun` as a daily automation outside the kun repo; keeping it here means any agent
+or scheduled job pointed at this file can run it.
+
+It follows the process in Kun's posts
+[I distilled myself, and you should too](https://kunchenguid.substack.com/p/i-distilled-myself-and-you-should)
+and
+[Everyone Should Have an OPINIONS.md](https://kunchenguid.substack.com/p/everyone-should-have-an-opinionsmd).
+
+<!-- TODO(eddy): choose where and how often this runs (Kun's runs daily), and
+which agent or job runs it. Nothing is scheduled yet. -->
+
+## Sources
+
+Only public material. Each source is synced separately; opinions are
+consolidated across all of them.
+
+| `source` | Where                                                                 | Feeds                       |
+| -------- | --------------------------------------------------------------------- | --------------------------- |
+| `x`      | [x.com/eddykang06](https://x.com/eddykang06)                          | `OPINIONS.md`, `VOICE.md`   |
+| `site`   | [eddykang.com](https://eddykang.com), `/research`, `/projects`, `/resume` | all docs                |
+| `paper`  | [alphaXiv @eddy-kang](https://www.alphaxiv.org/@eddy-kang), Google Scholar | `RESEARCH.md`          |
+| `github` | [github.com/eddykang06](https://github.com/eddykang06)                | `TOOLS.md`                  |
+
+LinkedIn is left out: it needs a sign-in, and this repo only holds what anyone
+can read.
+
+<!-- TODO(eddy): add or remove sources. Anything added must be public. -->
+
+## Each run
+
+1. **Ingest.** For each source, fetch items published since the newest
+   `created_at` already in `content/` for that source. Write one file per item
+   following `content/README.md`. Re-ingesting an `id` replaces its file.
+2. **Rebuild the manifest.** `node scripts/build-manifest.mjs`.
+3. **Distill opinions** into `OPINIONS.md`, merging new signals into existing
+   opinions first and adding a new one only when it is truly new.
+   - Keep durable opinions, principles, taste, values, critiques, predictions,
+     tradeoffs and recurring judgments.
+   - Treat technical detail as evidence for an opinion, not content to copy:
+     no code, commands, recipes, setup steps or one-off tricks unless they
+     reveal a broader view.
+   - Do not overfit to throwaway replies, jokes or posts that lack context.
+   - After merging, ask whether the current sections are still the clearest
+     grouping, and reorganize if not.
+4. **Distill voice** into `VOICE.md`. Change it only when a new pattern is
+   observed; otherwise update just its `Last updated` and source window lines.
+5. **Refresh** `RESEARCH.md` from `paper` and `site` items and `TOOLS.md` from
+   `github` items.
+6. **Watchdog.** Do not silently edit these cases; report them to Eddy:
+   - Drift: a new item contradicts or materially refines an existing opinion.
+     Show the old sentence, the new evidence and a suggested action (stale,
+     contextual, or a changed mind).
+   - Factual risk: a newly added opinion states something that looks wrong,
+     or that the world has since made wrong.
+7. **Check and commit.** Run `node --test`, then commit the run's changes in
+   one commit.
+
+## First run
+
+The first run is a full pull of every source. Afterwards, Eddy reviews the new
+`OPINIONS.md` and asks an agent which opinions look wrong, stale, too strong,
+contradictory or unfalsifiable, as Kun's OPINIONS.md post describes.
