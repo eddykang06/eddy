@@ -87,6 +87,8 @@ $ npx skills add eddykang06/eddy -g
 | `DISTILL.md`                 | The refresh runbook: sources, filters, watchdog and commit steps.          |
 | `scripts/pull-eddy.mjs`      | Incremental pull into a local cache. Node 18+, nothing from npm.           |
 | `scripts/build-manifest.mjs` | Rebuilds `content/MANIFEST.json`; `--check` fails when it is stale.        |
+| `scripts/seed-private.mjs`   | Cleans private writing into a folder outside the repo, for `VOICE.md`.     |
+| `scripts/check-private-leak.mjs` | Fails when 8 words in a row of that text are in the index or history. |
 | `test/`                      | End-to-end check of the pull journey against a local server.               |
 | `assets/`                    | Images for this README.                                                    |
 
@@ -142,7 +144,8 @@ node scripts/pull-eddy.mjs --dir ./cache   # anywhere else
 Everything runs on Node 18 or newer with no npm packages; keep it that way.
 
 ```sh
-node --test                              # the gate: pull journey + manifest check
+node --test                              # the gate: pull journey, seed scripts, manifest check
+node scripts/check-private-leak.mjs      # the other gate: no private text in the index or history
 node scripts/build-manifest.mjs          # after changing content/
 ```
 

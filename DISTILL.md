@@ -71,8 +71,8 @@ can read.
      contextual, or a changed mind).
    - Factual risk: a newly added opinion states something that looks wrong,
      or that the world has since made wrong.
-7. **Check and commit.** Run `node --test`, then commit the run's changes in
-   one commit.
+7. **Check and commit.** Run `node --test` and `node scripts/check-private-leak.mjs`,
+   then commit the run's changes in one commit.
 
 ## First run
 
@@ -91,6 +91,11 @@ run by hand on eddykang, and it feeds only `VOICE.md`.
   every repo, Infinitary temp folder and evidence folder. `raw/` holds fetched
   items as `<kind>-<year>-<id>.txt` (`.tex` for papers), kind being `email`,
   `doc` or `paper`. `clean/` holds the output.
+- **Where imports land.** Straight in `raw/`, never in Infinitary's temp,
+  evidence or browser download folders. Redirect each Google integration
+  answer to its `raw/` file so it is never printed; do not read it back into
+  a report or card except as an excerpt Eddy reviews. The seed script refuses a
+  private home inside a git repo or an Infinitary folder.
 - **Fetch.** Eddy connects Google in Settings, Integrations, and ticks the
   folders, mail scope and Overleaf projects to read. Use read actions only:
   Gmail `search_mail` and `read_message` on sent mail, Drive `search_files` and
@@ -98,8 +103,9 @@ run by hand on eddykang, and it feeds only `VOICE.md`.
   browser. Sample about 150 items; later runs fetch items since the last run.
 - **Clean.** `node scripts/seed-private.mjs` writes one file per item to
   `clean/` with kind, year and word count, stripping quoted replies,
-  signatures, addresses and names. It skips items already cleaned and uses no
-  AI model.
+  signatures, addresses and names. It skips items already cleaned, keeps short
+  items, removes names listed in an optional `names.txt` in the private home,
+  and uses no AI model.
 - **Draft traits** per `VOICE.md` section: sent mail to short-form, Docs to
   common patterns and long-form, papers to academic long-form. Mark a trait
   current only if it appears in items from 2025 or later.
@@ -108,4 +114,5 @@ run by hand on eddykang, and it feeds only `VOICE.md`.
   topics or facts, marked seeded, with item counts and years.
 - **Check.** `node --test` and `node scripts/check-private-leak.mjs` must pass
   before the commit. The leak check fails when 8 consecutive words of private
-  text appear in a tracked file; `--history` checks all history.
+  text appear in the git index or any branch's history. With no private text
+  it prints SKIPPED and exits 0; `--require` makes that exit 2.
