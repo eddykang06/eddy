@@ -80,3 +80,32 @@ The first run is a full pull of every external source, ignoring the dates of the
 items already seeded in `content/` (the `eddy` statements). Afterwards, Eddy reviews the new
 `OPINIONS.md` and asks an agent which opinions look wrong, stale, too strong,
 contradictory or unfalsifiable, as Kun's OPINIONS.md post describes.
+
+## Private seed
+
+`VOICE.md` can also be seeded from Eddy's private writing: sent mail, Google
+Docs Eddy owns and old papers. This is a separate lane from the public refresh,
+run by hand on eddykang, and it feeds only `VOICE.md`.
+
+- **Private home.** `C:\Users\eddyk\eddy-private` (or `$EDDY_PRIVATE`), outside
+  every repo, Infinitary temp folder and evidence folder. `raw/` holds fetched
+  items as `<kind>-<year>-<id>.txt` (`.tex` for papers), kind being `email`,
+  `doc` or `paper`. `clean/` holds the output.
+- **Fetch.** Eddy connects Google in Settings, Integrations, and ticks the
+  folders, mail scope and Overleaf projects to read. Use read actions only:
+  Gmail `search_mail` and `read_message` on sent mail, Drive `search_files` and
+  Docs `read_doc` on Docs Eddy owns. Download ticked Overleaf projects in the
+  browser. Sample about 150 items; later runs fetch items since the last run.
+- **Clean.** `node scripts/seed-private.mjs` writes one file per item to
+  `clean/` with kind, year and word count, stripping quoted replies,
+  signatures, addresses and names. It skips items already cleaned and uses no
+  AI model.
+- **Draft traits** per `VOICE.md` section: sent mail to short-form, Docs to
+  common patterns and long-form, papers to academic long-form. Mark a trait
+  current only if it appears in items from 2025 or later.
+- **Review.** Show the traits with their private excerpts to Eddy on a card
+  only. Commit only approved traits, in general words with no quotes, names,
+  topics or facts, marked seeded, with item counts and years.
+- **Check.** `node --test` and `node scripts/check-private-leak.mjs` must pass
+  before the commit. The leak check fails when 8 consecutive words of private
+  text appear in a tracked file; `--history` checks all history.
