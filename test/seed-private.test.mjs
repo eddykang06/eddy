@@ -37,6 +37,7 @@ On Tue, Mar 4, 2025 at 9:12 AM Alvarez
 const PAPER = `\\documentclass{article}
 \\begin{document}
 % a private comment about the reviewer
+\\author{Ada Byron}
 We study flow matching for image generation and show that a simple change to the time schedule improves sample quality \\cite{lipman2023}. Our analysis $x_t = (1-t)x_0 + t x_1$ explains why it helps.
 \\section*{Acknowledgments}
 We thank Grace Hopper for many helpful comments.
@@ -67,8 +68,17 @@ test('cleans one file per item, keeping the author text and dropping quotes, sig
     assert.ok(!mail.includes(gone), `${gone} should be stripped`);
   const paper = await out('paper-2024-p1.md');
   assert.match(paper, /We study flow matching/);
-  assert.ok(!/reviewer|lipman|Hopper|\\|\$/.test(paper));
+  assert.ok(!/reviewer|lipman|Hopper|Byron|\\|\$/.test(paper));
   assert.match(await out('doc-2023-d1.md'), /Hello everyone is how the talk opens[\s\S]*notes continue/);
+});
+
+test('drops an Outlook-style quoted block and names under it', async (t) => {
+  const dir = await home(t);
+  await writeFile(join(dir, 'raw', 'email-2025-c3.txt'), 'Sounds good, I will send the draft tonight with the new plots attached.\n\nFrom: Priya Nair\nSent: Monday\nSecret quoted line\n');
+  await seed(dir);
+  const mail = await readFile(join(dir, 'clean', 'email-2025-c3.md'), 'utf8');
+  assert.match(mail, /send the draft tonight/);
+  assert.ok(!/Priya|Secret/.test(mail));
 });
 
 test('a later run cleans only items added since', async (t) => {
@@ -87,6 +97,13 @@ test('private paths are refused inside git repos and Infinitary folders, links f
   assert.throws(() => assertPrivate(join(repo, 'inside', 'new', 'file.txt')), /git repo/);
   const dir = await home(t);
   await symlink(join(repo, 'inside'), join(dir, 'clean'), 'junction');
+  await assert.rejects(seed(dir), /git repo/);
+  assert.deepEqual(await readdir(join(repo, 'inside')), []);
+  // A link whose target does not exist yet is judged by that target.
+  await mkdir(join(repo, 'inside', 'gone'));
+  await rm(join(dir, 'clean'), { recursive: true, force: true });
+  await symlink(join(repo, 'inside', 'gone'), join(dir, 'clean'), 'junction');
+  await rm(join(repo, 'inside', 'gone'), { recursive: true });
   await assert.rejects(seed(dir), /git repo/);
   assert.deepEqual(await readdir(join(repo, 'inside')), []);
   delete process.env.EDDY_FORBIDDEN;

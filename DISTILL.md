@@ -102,6 +102,8 @@ Eddy owns, so it is not used; the daily refresh stays public-only until it can.
   `clean/` with kind, year and word count, stripping quotes, signatures,
   addresses and names (plus any listed in `names.txt`). It skips items already
   cleaned and uses no AI model.
+  If a run is interrupted, a half-written file in `clean/` would be skipped as
+  done: delete `clean/` and rerun, which redoes every item from `raw/`.
 - **Draft traits** per `VOICE.md` section: mail to short-form, Docs to common
   patterns and long-form, papers to academic long-form. Mark a trait current
   only if it appears in items from 2025 or later.

@@ -13,7 +13,7 @@
  * only items added since; delete clean/ to redo everything.
  * Node 18+, nothing from npm.
  */
-import { existsSync, realpathSync } from 'node:fs';
+import { existsSync, readlinkSync, realpathSync } from 'node:fs';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -30,11 +30,17 @@ export const resolveHome = (argv = process.argv.slice(2), env = process.env) => 
 // Every private read and write goes through this: the real path, links
 // followed, must be outside git working trees and Infinitary's own folders
 // (temp, evidence, downloads), which the app keeps. A path not yet created is
-// judged by its nearest existing folder. EDDY_FORBIDDEN replaces the folder
+// judged by its nearest existing folder, and a dangling link by its target. EDDY_FORBIDDEN replaces the folder
 // pattern so tests can run under one.
 export function assertPrivate(path) {
   let near = resolve(path);
-  while (!existsSync(near)) near = dirname(near);
+  while (!existsSync(near)) {
+    try {
+      near = resolve(dirname(near), readlinkSync(near));
+    } catch {
+      near = dirname(near);
+    }
+  }
   const real = realpathSync(near);
   for (let d = real; ; d = dirname(d)) {
     if (existsSync(join(d, '.git'))) throw new Error(`private path is inside a git repo: ${real}`);
@@ -48,6 +54,7 @@ export function assertPrivate(path) {
 const stripLatex = (t) =>
   t.split('\\begin{document}').pop().split(/\\bibliography|\\end\{document\}|\\(?:sub)?section\*?\{Acknowledg/i)[0]
     .replace(/(^|[^\\])%.*$/gm, '$1')
+    .replace(/\\(author|affil|affiliation|thanks|email|institute|address)\*?(\[[^\]]*\])?\{[^}]*\}/g, ' ')
     .replace(/\\begin\{(equation|align|figure|table|tabular|algorithm)\*?\}[\s\S]*?\\end\{\1\*?\}/g, ' ')
     .replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ')
     .replace(/\\(cite\w*|ref|eqref|label|url)\{[^}]*\}/g, ' ')
@@ -66,7 +73,7 @@ function mail(raw) {
   for (const m of raw.matchAll(new RegExp(`^(?:${SIGNOFF})[,.!]?[ \\t]*\\r?\\n([^\\n]{1,40})`, 'gim'))) add(m[1]);
   for (const m of raw.matchAll(/(?:AM|PM),?\s+([\s\S]{1,80}?)\s+wrote:/g)) add(m[1].replace(/<[^>]*>/g, ''));
   const text = raw
-    .split(/\r?\n(?:-{2,} ?Original Message ?-{2,}|-{3,} ?Forwarded message ?-{3,}|Begin forwarded message:|On [\s\S]{5,200}?wrote:)/)[0]
+    .split(/\r?\n(?:-{2,} ?Original Message ?-{2,}|-{3,} ?Forwarded message ?-{3,}|Begin forwarded message:|On [\s\S]{5,200}?wrote:|From: .+\r?\nSent: )/)[0]
     .split(/\r?\n-- ?\r?\n/)[0]
     .split(new RegExp(`\\r?\\n(?:${SIGNOFF})[,.!]?[ \\t]*(?:[A-Z][a-z]+(?: [A-Z][a-z]+)?)?[ \\t]*(?:\\r?\\n|$)|\\r?\\nSent from my .*`, 'i'))[0]
     .replace(/^(>|From:|To:|Cc:|Bcc:|Subject:|Date:).*$/gm, '')
