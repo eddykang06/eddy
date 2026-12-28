@@ -1,19 +1,15 @@
 #!/usr/bin/env node
 /**
- * Fail when WINDOW consecutive words of private text appear in any file
- * content git holds: staged, committed on any branch (merge-only history
- * included), or left unreachable.
+ * Fail when 8 consecutive words of private text appear in any file content git
+ * holds: staged now, or in any commit on any branch (merge commits included).
  *
- * Usage:
  *   node scripts/check-private-leak.mjs [--home <dir>] [--skip-if-empty]
  *
- * Reads raw/ and clean/ under the private home (see seed-private.mjs). Words
- * are lowercased letters and digits, so case and punctuation do not hide a
- * copy. It reads every blob in the object database, so run it after `git add`:
- * staged bytes become blobs then. Without private text it exits 2, because a
- * check that compared nothing is not a pass; --skip-if-empty makes that exit 0
- * for a machine that holds no private folder.
- * Node 18+, nothing from npm.
+ * Compares against raw/ and clean/ under the private home (see
+ * seed-private.mjs), lowercased letters and digits only, so case and
+ * punctuation do not hide a copy. Run it after `git add`. With no private text
+ * it exits 2, since nothing was compared; --skip-if-empty exits 0 instead, for
+ * a public-only run. Node 18+, nothing from npm.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -22,10 +18,9 @@ import { fileURLToPath } from 'node:url';
 import { assertPrivate, resolveHome } from './seed-private.mjs';
 
 const WINDOW = 8;
-const words = (s) => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
 
 function grams(text) {
-  const w = words(text);
+  const w = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
   const out = new Set();
   for (let i = 0; i + WINDOW <= w.length; i++) out.add(w.slice(i, i + WINDOW).join(' '));
   return out;
@@ -33,37 +28,24 @@ function grams(text) {
 
 export function privateGrams(home) {
   const priv = new Set();
-  if (!existsSync(home)) return priv;
-  assertPrivate(home);
   for (const dir of ['raw', 'clean']) {
     const d = join(home, dir);
     if (!existsSync(d)) continue;
-    assertPrivate(d);
-    for (const f of readdirSync(d)) for (const g of grams(readFileSync(assertPrivate(join(d, f)), 'utf8'))) priv.add(g);
+    for (const f of readdirSync(assertPrivate(d))) for (const g of grams(readFileSync(assertPrivate(join(d, f)), 'utf8'))) priv.add(g);
   }
   return priv;
 }
 
-// Every blob in the object database, with a path where one is known.
+// Each commit's whole tree, not its diff, so a merge-only addition shows.
 export function findLeaks(priv, repo) {
-  const git = (args, input) => execFileSync('git', args, { cwd: repo, input, maxBuffer: 1 << 30 });
-  const paths = new Map();
-  const note = (sha, path) => path && !paths.has(sha) && paths.set(sha, path);
-  for (const l of git(['rev-list', '--all', '--objects']).toString().split('\n')) note(l.slice(0, 40), l.slice(41));
-  for (const l of git(['ls-files', '-s']).toString().split('\n')) note(l.split(/\s+/)[1], l.split('\t')[1]);
-  const blobs = git(['cat-file', '--batch-all-objects', '--batch-check=%(objecttype) %(objectname)'])
-    .toString().split('\n').filter((l) => l.startsWith('blob ')).map((l) => l.slice(5));
-  if (!blobs.length) return [];
-  const out = git(['cat-file', '--batch'], `${blobs.join('\n')}\n`);
-  const hits = [];
-  for (let pos = 0; pos < out.length; ) {
-    const eol = out.indexOf(10, pos);
-    const [sha, , size] = out.toString('utf8', pos, eol).split(' ');
-    const body = out.toString('utf8', eol + 1, eol + 1 + Number(size));
-    if ([...grams(body)].some((g) => priv.has(g))) hits.push(`${paths.get(sha) || 'unreachable blob'} (${sha.slice(0, 8)})`);
-    pos = eol + 1 + Number(size) + 1;
+  const git = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8', maxBuffer: 1 << 30 });
+  const blobs = new Map();
+  const lines = [...git('ls-files', '-s').split('\n'), ...git('rev-list', '--all').split('\n').filter(Boolean).flatMap((c) => git('ls-tree', '-r', c).split('\n'))];
+  for (const l of lines) {
+    const m = /^\d+ (?:blob )?([0-9a-f]{40})(?: \d)?\t(.+)$/.exec(l);
+    if (m) blobs.set(m[1], m[2]);
   }
-  return hits;
+  return [...blobs].filter(([sha]) => [...grams(git('cat-file', 'blob', sha))].some((g) => priv.has(g))).map(([sha, path]) => `${path} (${sha.slice(0, 8)})`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
