@@ -74,11 +74,11 @@ test('cleans one file per item, keeping the author text and dropping quotes, sig
 
 test('drops an Outlook-style quoted block and names under it', async (t) => {
   const dir = await home(t);
-  await writeFile(join(dir, 'raw', 'email-2025-c3.txt'), 'Sounds good, I will send the draft tonight with the new plots attached.\n\nFrom: Priya Nair\nSent: Monday\nSecret quoted line\n');
+  await writeFile(join(dir, 'raw', 'email-2025-c3.txt'), 'Sounds good, I will send the draft tonight with the new plots attached.\n\nFrom: Priya Nair\nSent: Monday\nsecret quoted line\n');
   await seed(dir);
   const mail = await readFile(join(dir, 'clean', 'email-2025-c3.md'), 'utf8');
   assert.match(mail, /send the draft tonight/);
-  assert.ok(!/Priya|Secret/.test(mail));
+  assert.ok(!/Priya|secret/.test(mail));
 });
 
 test('a later run cleans only items added since', async (t) => {
