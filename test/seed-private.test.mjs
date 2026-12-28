@@ -1,16 +1,21 @@
 // Intent: the captain's brief for the private seed - one cleaned file per item
 // with kind, year and word count; quotes, signatures, addresses and names
 // stripped; a later run handles only items added since - and its leak check,
-// which fails when 8 consecutive words of private text sit in a tracked file.
+// which fails when 8 consecutive words of private text sit in any file content
+// git holds, and VOICE.md's approved seeded header and traits.
 // Fixtures are shaped like real sent mail and a LaTeX paper.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { privateHome, seed } from '../scripts/seed-private.mjs';
+import { assertPrivate, seed } from '../scripts/seed-private.mjs';
+
+// This suite's temp folders may sit under an Infinitary folder, which the real
+// location rule forbids; the rule itself is tested by overriding this back.
+process.env.EDDY_FORBIDDEN = '[\\\\/]eddy-test-forbidden[\\\\/]';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LEAK = join(ROOT, 'scripts', 'check-private-leak.mjs');
@@ -83,72 +88,147 @@ test('a later run cleans only items added since', async (t) => {
   assert.match(made[0], /email-2026-b2\.md$/);
 });
 
-test('the private home must be outside git repos and Infinitary folders', async (t) => {
-  const repo = await mkdtemp(join(tmpdir(), 'eddy-repo-'));
-  t.after(() => rm(repo, { recursive: true, force: true }));
-  execFileSync('git', ['init', '-q'], { cwd: repo });
-  assert.throws(() => privateHome(['--home', join(repo, 'private')]), /git repo/);
-  assert.throws(() => privateHome(['--home', 'C:\\Users\\x\\AppData\\Roaming\\Infinitary\\crewmates\\k\\evidence']), /Infinitary folder/);
-  assert.equal(privateHome(['--home', resolve('/data/eddy-private')]), resolve('/data/eddy-private'));
+test('removes names that a greeting, header, sign-off or quoted reply reveals, even at the start of a sentence, and drops forwards', async (t) => {
+  const dir = await home(t);
+  await writeFile(
+    join(dir, 'raw', 'email-2025-d4.txt'),
+    `From: Priya Nair <priya@example.org>\nHi Professor Alvarez,\n\nAlvarez suggested the ablation, and Priya mentioned the deadline, so I think the gap closes once the sampler uses more steps in the second round.\n\nCheers,\nEddy\n\n---------- Forwarded message ---------\nSecret forwarded line about the budget\n`,
+  );
+  await writeFile(
+    join(dir, 'raw', 'email-2025-e5.txt'),
+    `Sounds good, I will look at the draft tonight and send comments before the Friday deadline for the workshop.\n\nOn Tue, Mar 4, 2025 at 9:12 AM Alvarez\n<alvarez@example.edu> wrote:\n> older text from the other side\n`,
+  );
+  await seed(dir);
+  const a = await readFile(join(dir, 'clean', 'email-2025-d4.md'), 'utf8');
+  assert.ok(!/Alvarez|Priya|Nair|Eddy|Secret|budget/.test(a), a);
+  assert.match(a, /suggested the ablation/);
+  const b = await readFile(join(dir, 'clean', 'email-2025-e5.md'), 'utf8');
+  assert.ok(!/Alvarez|older text|example\.edu|wrote/.test(b), b);
+  assert.match(b, /send comments before the deadline/);
 });
 
-// Runs the leak check in a repo whose VOICE.md is committed as `committed`
-// and then restaged as `staged` (omit to leave the commit as is).
-async function leakRun(t, committed, staged) {
+test('private paths are refused inside git repos and Infinitary folders, links followed', async (t) => {
+  const base = await mkdtemp(join(tmpdir(), 'eddy-paths-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  const repo = join(base, 'repo');
+  await mkdir(join(repo, 'inside'), { recursive: true });
+  execFileSync('git', ['init', '-q'], { cwd: repo });
+  assert.throws(() => assertPrivate(join(repo, 'inside')), /git repo/);
+
+  const link = join(base, 'link');
+  await symlink(join(repo, 'inside'), link, 'junction');
+  assert.throws(() => assertPrivate(link), /git repo/);
+
+  const dir = await home(t);
+  await rm(join(dir, 'clean'), { recursive: true, force: true });
+  await symlink(join(repo, 'inside'), join(dir, 'clean'), 'junction');
+  await assert.rejects(seed(dir), /git repo/);
+  assert.deepEqual(await readdir(join(repo, 'inside')), []);
+
+  const old = process.env.EDDY_FORBIDDEN;
+  delete process.env.EDDY_FORBIDDEN;
+  t.after(() => (process.env.EDDY_FORBIDDEN = old));
+  const app = join(base, 'Infinitary', 'evidence');
+  await mkdir(app, { recursive: true });
+  assert.throws(() => assertPrivate(app), /Infinitary folder/);
+});
+
+// Runs the leak check in a fresh repo of synthetic text against a synthetic
+// private folder. `build` receives git() and put(name, text) for the repo.
+async function leakRun(t, build, args = []) {
   const priv = await home(t);
   await seed(priv);
   const r = await mkdtemp(join(tmpdir(), 'eddy-repo-'));
   t.after(() => rm(r, { recursive: true, force: true }));
-  const git = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: r });
-  git('init', '-q');
-  await writeFile(join(r, 'VOICE.md'), committed);
-  git('add', '.');
-  git('commit', '-q', '-m', 'x');
-  if (staged !== undefined) {
-    await writeFile(join(r, 'VOICE.md'), staged);
-    git('add', '.');
-  }
-  const run = spawnSync(process.execPath, [LEAK, '--home', priv], { cwd: r, encoding: 'utf8' });
+  const git = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: r, stdio: 'pipe' });
+  git('init', '-q', '-b', 'main');
+  await build(git, (name, text) => writeFile(join(r, name), text));
+  const run = spawnSync(process.execPath, [LEAK, '--home', priv, ...args], { cwd: r, encoding: 'utf8' });
   return { code: run.status, err: run.stderr };
 }
 
+const commitVoice = (text) => async (git, put) => {
+  await put('VOICE.md', text);
+  git('add', '.');
+  git('commit', '-q', '-m', 'x');
+};
+
 test('leak check fails on 8 consecutive words of private text, whatever the case or punctuation', async (t) => {
-  const run = await leakRun(t, 'Eddy writes: Gap closes once the sampler uses more steps!');
+  const run = await leakRun(t, commitVoice('Eddy writes: Gap closes once the sampler uses more steps!'));
   assert.equal(run.code, 1);
-  assert.match(run.err, /index:VOICE\.md/);
+  assert.match(run.err, /VOICE\.md/);
 });
 
 test('leak check passes on 7 words of private text', async (t) => {
-  assert.equal((await leakRun(t, 'Gap closes once the sampler uses more.')).code, 0);
+  assert.equal((await leakRun(t, commitVoice('Gap closes once the sampler uses more.'))).code, 0);
 });
 
 test('leak check fails on text that is only staged, not yet committed', async (t) => {
-  const run = await leakRun(t, 'clean', 'Gap closes once the sampler uses more steps.');
+  const run = await leakRun(t, async (git, put) => {
+    await commitVoice('clean')(git, put);
+    await put('VOICE.md', 'Gap closes once the sampler uses more steps.');
+    git('add', '.');
+  });
   assert.equal(run.code, 1);
-  assert.match(run.err, /index:VOICE\.md/);
+  assert.match(run.err, /VOICE\.md/);
 });
 
-test('leak check fails on text that history holds but the index no longer does', async (t) => {
-  const run = await leakRun(t, 'Gap closes once the sampler uses more steps.', 'clean');
+test('leak check fails on text added in a merge commit alone and later deleted', async (t) => {
+  const run = await leakRun(t, async (git, put) => {
+    await put('a.txt', 'a');
+    git('add', '.');
+    git('commit', '-q', '-m', 'a');
+    git('checkout', '-q', '-b', 'side');
+    await put('b.txt', 'b');
+    git('add', '.');
+    git('commit', '-q', '-m', 'b');
+    git('checkout', '-q', 'main');
+    await put('c.txt', 'c');
+    git('add', '.');
+    git('commit', '-q', '-m', 'c');
+    git('merge', '-q', '--no-commit', '--no-ff', 'side');
+    await put('VOICE.md', 'Gap closes once the sampler uses more steps.');
+    git('add', '.');
+    git('commit', '-q', '-m', 'merge');
+    git('rm', '-q', 'VOICE.md');
+    git('commit', '-q', '-m', 'remove');
+  });
   assert.equal(run.code, 1);
-  assert.match(run.err, /history/);
+  assert.match(run.err, /VOICE\.md/);
 });
 
-test('leak check reports SKIPPED when there is no private text, and fails under --require', async (t) => {
+test('leak check fails when there is no private text, unless told to skip', async (t) => {
   const empty = await mkdtemp(join(tmpdir(), 'eddy-empty-'));
   t.after(() => rm(empty, { recursive: true, force: true }));
   const run = (...args) => spawnSync(process.execPath, [LEAK, '--home', empty, ...args], { cwd: ROOT, encoding: 'utf8' });
-  assert.equal(run().status, 0);
-  assert.match(run().stderr, /SKIPPED/);
-  assert.equal(run('--require').status, 2);
+  assert.equal(run().status, 2);
+  assert.match(run().stderr, /NOT CHECKED/);
+  assert.equal(run('--skip-if-empty').status, 0);
 });
 
-// A seeded trait line must carry its item count and years, the form
-// AGENTS.md and DISTILL.md require.
-const badSeededLines = (text) =>
-  text.split('\n').filter((l) => /seeded/i.test(l) && !(/\b\d+ items?\b/.test(l) && /\b20\d\d\b/.test(l)));
+// The approved seeded block in VOICE.md (DISTILL.md "Private seed"): one header
+// line, then trait lines each tagged with kind, item count and years. Returns
+// the problems found; no seeded traits means nothing to check.
+export function seededProblems(text) {
+  const traits = text.split('\n').filter((l) => l.includes('[seeded'));
+  if (!traits.length) return [];
+  const problems = [];
+  if (!/^_Seeded from private writing: \d+ items, 20\d\d-20\d\d; approved by Eddy\._$/m.test(text)) problems.push('header');
+  for (const l of traits) {
+    const m = /^- [^"“”]+ \[seeded: (email|doc|paper) \d+ items?, (20\d\d)(?:-(20\d\d))?(, current)?\]$/.exec(l);
+    if (!m) problems.push(`trait: ${l}`);
+    else if (m[4] && Number(m[3] || m[2]) < 2025) problems.push(`current before 2025: ${l}`);
+  }
+  return problems;
+}
 
-test('every seeded trait in VOICE.md names its item count and years', async () => {
-  assert.deepEqual(badSeededLines(await readFile(join(ROOT, 'VOICE.md'), 'utf8')), []);
-  assert.equal(badSeededLines('- Short sentences. Seeded from 40 items, 2023-2026.\n- Hedges. Seeded.').length, 1);
+test('VOICE.md carries the approved seeded header and well-formed traits', async () => {
+  assert.deepEqual(seededProblems(await readFile(join(ROOT, 'VOICE.md'), 'utf8')), []);
+  const header = '_Seeded from private writing: 150 items, 2019-2026; approved by Eddy._';
+  const good = '- Short, direct sentences. [seeded: email 60 items, 2022-2026, current]';
+  assert.deepEqual(seededProblems(`${header}\n${good}`), []);
+  assert.deepEqual(seededProblems(good), ['header']);
+  assert.equal(seededProblems(`${header}\n- Opens with "so". [seeded: email 60 items, 2022-2026]`).length, 1);
+  assert.equal(seededProblems(`${header}\n- Dense. [seeded: paper 9 items, 2019-2023, current]`).length, 1);
+  assert.equal(seededProblems(`${header}\n- Hedges often. [seeded]`).length, 1);
 });

@@ -14,31 +14,34 @@
  * places to remove on top of the automatic rules.
  * Node 18+, nothing from npm.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const NAME = /^(email|doc|paper)-(\d{4})-([A-Za-z0-9_.-]+)\.(txt|tex)$/;
+const TITLES = /^(Professor|Prof|Dr|Mr|Ms|Mrs|Mx)$/;
+const SIGNOFF = 'Best regards|Best|Regards|Thanks|Thank you|Cheers|Sincerely|Warmly';
 
-// The private home must sit outside every git working tree and outside
-// Infinitary's own folders (temp, evidence, browser downloads), which the app
-// keeps and may copy.
 export function resolveHome(argv = process.argv.slice(2), env = process.env) {
   const i = argv.indexOf('--home');
   return resolve(i >= 0 ? argv[i + 1] : env.EDDY_PRIVATE || join(homedir(), 'eddy-private'));
 }
 
-// Where cleaned text is written, so only the writer enforces the location.
-export function privateHome(argv, env) {
-  const home = resolveHome(argv, env);
-  for (let dir = home; ; dir = dirname(dir)) {
-    if (existsSync(join(dir, '.git'))) throw new Error(`private home is inside a git repo: ${home}`);
+// Private text may be read or written only where its real path, after links
+// are followed, is outside every git working tree and outside Infinitary's own
+// folders (temp, evidence, browser downloads), which the app keeps and may
+// copy. EDDY_FORBIDDEN replaces the folder pattern so tests can run under one.
+export function assertPrivate(path) {
+  const real = realpathSync(path);
+  for (let dir = real; ; dir = dirname(dir)) {
+    if (existsSync(join(dir, '.git'))) throw new Error(`private path is inside a git repo: ${real}`);
     if (dirname(dir) === dir) break;
   }
-  if (/[\\/]infinitary[\\/]/i.test(`${home}/`)) throw new Error(`private home is inside an Infinitary folder: ${home}`);
-  return home;
+  if (new RegExp(process.env.EDDY_FORBIDDEN || '[\\\\/]infinitary[\\\\/]', 'i').test(`${real}/`))
+    throw new Error(`private path is inside an Infinitary folder: ${real}`);
+  return real;
 }
 
 function stripLatex(text) {
@@ -53,16 +56,32 @@ function stripLatex(text) {
     .replace(/[{}~]/g, ' ');
 }
 
+// Names the mail itself reveals: greeting, From/To/Cc display names, the name
+// under a sign-off and the sender of a quoted reply. They are then removed
+// wherever they appear, including at the start of a sentence.
+function mailNames(raw) {
+  const found = new Set();
+  const add = (s) => (s.match(/\b[A-Z][a-z]+\b/g) || []).forEach((w) => TITLES.test(w) || found.add(w));
+  for (const l of raw.split(/\r?\n/)) {
+    if (/^(Hi|Hello|Hey|Dear)\b/i.test(l)) add(l.replace(/^\w+/, ''));
+    if (/^(From|To|Cc|Bcc):/.test(l)) add(l.replace(/<[^>]*>/g, '').replace(/^\w+:/, ''));
+  }
+  for (const m of raw.matchAll(new RegExp(`^(?:${SIGNOFF})[,.!]?[ \\t]*\\r?\\n([^\\n]{1,40})`, 'gim'))) add(m[1]);
+  for (const m of raw.matchAll(/(?:AM|PM),?\s+([\s\S]{1,80}?)\s+wrote:/g)) add(m[1].replace(/<[^>]*>/g, ''));
+  return [...found];
+}
+
 // Quoted replies and forwards, signatures, contact details, and proper names.
 // `names` are extra names to remove (the private home's names.txt).
 // A capitalised word after a lowercase word or comma is treated as a name or
 // proper noun and removed; sentence-initial words and all-caps acronyms stay.
 export function clean(raw, kind, names = []) {
   let t = kind === 'paper' ? stripLatex(raw) : raw;
+  if (kind === 'email') names = [...names, ...mailNames(raw)];
   t = t
-    .split(/\r?\n(?:-{2,} ?Original Message ?-{2,}|On .{5,200}wrote:|From: .+\r?\nSent: )/)[0]
+    .split(/\r?\n(?:-{2,} ?Original Message ?-{2,}|-{3,} ?Forwarded message ?-{3,}|Begin forwarded message:|On [\s\S]{5,200}?wrote:|From: .+\r?\nSent: )/)[0]
     .split(/\r?\n-- ?\r?\n/)[0]
-    .split(/\r?\n(?:Best|Best regards|Regards|Thanks|Thank you|Cheers|Sincerely|Warmly)[,.!]?[ \t]*(?:[A-Z][a-z]+(?: [A-Z][a-z]+)?)?[ \t]*(?:\r?\n|$)|\r?\nSent from my .*/i)[0];
+    .split(new RegExp(`\\r?\\n(?:${SIGNOFF})[,.!]?[ \\t]*(?:[A-Z][a-z]+(?: [A-Z][a-z]+)?)?[ \\t]*(?:\\r?\\n|$)|\\r?\\nSent from my .*`, 'i'))[0];
   t = t
     .replace(/^(>|From:|To:|Cc:|Bcc:|Subject:|Date:).*$/gm, '')
     .replace(/^(Hi|Hello|Hey|Dear)\b[^\n]*$/gim, '')
@@ -79,17 +98,21 @@ export function clean(raw, kind, names = []) {
 export const wordCount = (s) => (s.match(/\S+/g) || []).length;
 
 export async function seed(home) {
-  const rawDir = join(home, 'raw');
-  const cleanDir = join(home, 'clean');
-  await mkdir(cleanDir, { recursive: true });
-  const names = (await readFile(join(home, 'names.txt'), 'utf8').catch(() => '')).split(/\r?\n/).filter(Boolean);
+  // Check the nearest existing folder before creating anything below it.
+  let existing = home;
+  while (!existsSync(existing)) existing = dirname(existing);
+  assertPrivate(existing);
+  await mkdir(join(home, 'clean'), { recursive: true });
+  const rawDir = assertPrivate(join(home, 'raw'));
+  const cleanDir = assertPrivate(join(home, 'clean'));
+  const names = (await readFile(join(assertPrivate(home), 'names.txt'), 'utf8').catch(() => '')).split(/\r?\n/).filter(Boolean);
   const made = [];
   for (const file of (await readdir(rawDir)).sort()) {
     const m = NAME.exec(file);
     if (!m) continue;
     const out = join(cleanDir, file.replace(/\.(txt|tex)$/, '.md'));
     if (existsSync(out)) continue;
-    const text = clean(await readFile(join(rawDir, file), 'utf8'), m[1], names);
+    const text = clean(await readFile(assertPrivate(join(rawDir, file)), 'utf8'), m[1], names);
     // Written beside, then renamed, so an interrupted run never leaves a
     // half-written file that a later run would skip as done.
     await writeFile(`${out}.part`, `---\nkind: ${m[1]}\nyear: ${m[2]}\nwords: ${wordCount(text)}\n---\n\n${text}\n`);
@@ -100,6 +123,6 @@ export async function seed(home) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const made = await seed(privateHome());
+  const made = await seed(resolveHome());
   console.log(`cleaned ${made.length} new item(s)`);
 }

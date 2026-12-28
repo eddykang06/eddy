@@ -111,8 +111,13 @@ run by hand on eddykang, and it feeds only `VOICE.md`.
   current only if it appears in items from 2025 or later.
 - **Review.** Show the traits with their private excerpts to Eddy on a card
   only. Commit only approved traits, in general words with no quotes, names,
-  topics or facts, marked seeded, with item counts and years.
+  topics or facts. In `VOICE.md` put one header line, `_Seeded from private
+  writing: N items, YYYY-YYYY; approved by Eddy._`, and tag each trait line
+  `- <trait> [seeded: <email|doc|paper> N items, YYYY-YYYY]`, adding `, current`
+  only when the last year is 2025 or later. A test checks this form.
 - **Check.** `node --test` and `node scripts/check-private-leak.mjs` must pass
   before the commit. The leak check fails when 8 consecutive words of private
-  text appear in the git index or any branch's history. With no private text
-  it prints SKIPPED and exits 0; `--require` makes that exit 2.
+  text appear in any file content git holds: staged, on any branch (merge-only
+  history included) or unreachable. Run it after `git add`, so staged bytes
+  are checked. With no private text it exits 2, since nothing was compared;
+  `--skip-if-empty` makes that exit 0 on a machine with no private folder.
