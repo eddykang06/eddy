@@ -19,13 +19,13 @@ const EMAIL = `Hi Professor Alvarez,
 
 I ran the ablation you suggested and the gap closes once the sampler uses more steps, so I think the first result was a tuning artifact rather than a real effect. I will rerun it on three seeds tonight and send the plot before Friday. Could we move our meeting to Thursday afternoon? I am free after two.
 
+> Please send the plot "before the group meeting" so we can plan.
+
 Thanks,
 Eddy Kang
 Harvard College, 12 Oxford Street, Cambridge
 eddy@example.edu | +1 (617) 555-0142
 
-On Tue, Mar 4, 2025 at 9:12 AM Alvarez wrote:
-> Please send the plot "before the group meeting" so we can plan.
 `;
 
 const PAPER = `\\documentclass{article}
@@ -53,7 +53,7 @@ test('cleans one file per item with kind, year and word count, dropping quotes, 
   assert.deepEqual((await readdir(join(dir, 'clean'))).sort(), ['email-2025-a1.md', 'paper-2024-p1.md']);
   const mail = await readFile(join(dir, 'clean', 'email-2025-a1.md'), 'utf8');
   assert.match(mail, /^---\nkind: email\nyear: 2025\nwords: \d+\n---/);
-  for (const gone of ['Alvarez', 'Eddy Kang', 'Oxford', '555', 'example.edu', 'before the group meeting', 'Thanks'])
+  for (const gone of ['Alvarez', 'Eddy Kang', 'Oxford', '555', 'example.edu', 'before the group meeting', 'Please send the plot', 'Thanks'])
     assert.ok(!mail.includes(gone), `${gone} should be stripped`);
   assert.match(mail, /tuning artifact rather than a real effect/);
   const paper = await readFile(join(dir, 'clean', 'paper-2024-p1.md'), 'utf8');
@@ -89,7 +89,7 @@ async function leakExit(t, trackedText) {
 }
 
 test('leak check fails on 8 consecutive words of private text, whatever the case or punctuation', async (t) => {
-  assert.equal(await leakExit(t, 'Eddy writes: The gap closes once the sampler uses more steps!'), 1);
+  assert.equal(await leakExit(t, 'Eddy writes: Gap closes once the sampler uses more steps!'), 1);
 });
 
 test('leak check passes on 7 words of private text', async (t) => {
