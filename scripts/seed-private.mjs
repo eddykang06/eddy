@@ -4,6 +4,7 @@
  *
  * Usage:
  *   node scripts/seed-private.mjs [--home <dir>]
+ *   node scripts/seed-private.mjs --check-dest <file>   exit 1 unless an import may be written there
  *
  * <home> (default $EDDY_PRIVATE or ~/eddy-private, never inside a repo) holds
  *   raw/<kind>-<year>-<id>.txt     kind is email, doc or paper (.tex for papers)
@@ -44,6 +45,13 @@ export function assertPrivate(path) {
   return real;
 }
 
+// A file about to be written: its nearest existing folder or link is checked.
+export function assertDest(path) {
+  let existing = resolve(path);
+  while (!existsSync(existing)) existing = dirname(existing);
+  return assertPrivate(existing);
+}
+
 function stripLatex(text) {
   const body = text.split('\\begin{document}').pop().split(/\\bibliography|\\end\{document\}/)[0];
   return body
@@ -71,20 +79,23 @@ function mailNames(raw) {
   return [...found];
 }
 
-// Quoted replies and forwards, signatures, contact details, and proper names.
-// `names` are extra names to remove (the private home's names.txt).
-// A capitalised word after a lowercase word or comma is treated as a name or
-// proper noun and removed; sentence-initial words and all-caps acronyms stay.
-export function clean(raw, kind, names = []) {
-  let t = kind === 'paper' ? stripLatex(raw) : raw;
-  if (kind === 'email') names = [...names, ...mailNames(raw)];
-  t = t
+// The mail part of an email: its own text, without quoted replies, forwards,
+// header lines, greeting and signature.
+function mailBody(raw) {
+  return raw
     .split(/\r?\n(?:-{2,} ?Original Message ?-{2,}|-{3,} ?Forwarded message ?-{3,}|Begin forwarded message:|On [\s\S]{5,200}?wrote:|From: .+\r?\nSent: )/)[0]
     .split(/\r?\n-- ?\r?\n/)[0]
-    .split(new RegExp(`\\r?\\n(?:${SIGNOFF})[,.!]?[ \\t]*(?:[A-Z][a-z]+(?: [A-Z][a-z]+)?)?[ \\t]*(?:\\r?\\n|$)|\\r?\\nSent from my .*`, 'i'))[0];
-  t = t
+    .split(new RegExp(`\\r?\\n(?:${SIGNOFF})[,.!]?[ \\t]*(?:[A-Z][a-z]+(?: [A-Z][a-z]+)?)?[ \\t]*(?:\\r?\\n|$)|\\r?\\nSent from my .*`, 'i'))[0]
     .replace(/^(>|From:|To:|Cc:|Bcc:|Subject:|Date:).*$/gm, '')
-    .replace(/^(Hi|Hello|Hey|Dear)\b[^\n]*$/gim, '')
+    .replace(/^(Hi|Hello|Hey|Dear)\b[^\n]*$/gim, '');
+}
+
+// What every kind shares: quoted passages, contact details and proper names.
+// `names` are removed everywhere (names.txt plus names found in the mail). A
+// capitalised word after a lowercase word or comma is treated as a name or
+// proper noun and removed; sentence-initial words and all-caps acronyms stay.
+function scrub(text, names) {
+  let t = text
     .replace(/"[^"\n]{3,}"|“[^”]{3,}”/g, ' ')
     .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, ' ')
     .replace(/\b(https?:\/\/|www\.)\S+/g, ' ')
@@ -95,13 +106,15 @@ export function clean(raw, kind, names = []) {
   return t.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 }
 
+export function clean(raw, kind, names = []) {
+  if (kind === 'email') return scrub(mailBody(raw), [...names, ...mailNames(raw)]);
+  return scrub(kind === 'paper' ? stripLatex(raw) : raw, names);
+}
+
 export const wordCount = (s) => (s.match(/\S+/g) || []).length;
 
 export async function seed(home) {
-  // Check the nearest existing folder before creating anything below it.
-  let existing = home;
-  while (!existsSync(existing)) existing = dirname(existing);
-  assertPrivate(existing);
+  assertDest(home);
   await mkdir(join(home, 'clean'), { recursive: true });
   const rawDir = assertPrivate(join(home, 'raw'));
   const cleanDir = assertPrivate(join(home, 'clean'));
@@ -112,6 +125,7 @@ export async function seed(home) {
     if (!m) continue;
     const out = join(cleanDir, file.replace(/\.(txt|tex)$/, '.md'));
     if (existsSync(out)) continue;
+    assertDest(`${out}.part`);
     const text = clean(await readFile(assertPrivate(join(rawDir, file)), 'utf8'), m[1], names);
     // Written beside, then renamed, so an interrupted run never leaves a
     // half-written file that a later run would skip as done.
@@ -123,6 +137,12 @@ export async function seed(home) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const dest = process.argv.indexOf('--check-dest');
+  if (dest >= 0) {
+    // Run before each import is written, e.g. before redirecting an answer.
+    assertDest(process.argv[dest + 1]);
+    process.exit(0);
+  }
   const made = await seed(resolveHome());
   console.log(`cleaned ${made.length} new item(s)`);
 }

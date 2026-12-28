@@ -18,4 +18,6 @@ the layout and how the skill reads it.
   dependencies.
 - After changing anything in `content/`, run `node scripts/build-manifest.mjs`.
 - Gate: `node --test` and `node scripts/check-private-leak.mjs` must pass before
-  every commit, the leak check after `git add` so it sees staged bytes.
+  every commit, the leak check after `git add` so it sees staged bytes. It fails
+  when there is no private folder; a public-only run says so with
+  `node scripts/check-private-leak.mjs --skip-if-empty`.

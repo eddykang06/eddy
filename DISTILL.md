@@ -63,6 +63,9 @@ can read.
      grouping, and reorganize if not.
 4. **Distill voice** into `VOICE.md`. Change it only when a new pattern is
    observed; otherwise update just its `Last updated` and source window lines.
+   Keep the approved seeded header's private part and every `[seeded: ...]`
+   trait line as they are; only a private seed run changes those. A public run
+   updates only the header's `Public sample` count and years.
 5. **Refresh** `RESEARCH.md` from `paper` and `site` items and `TOOLS.md` from
    `github` items.
 6. **Watchdog.** Do not silently edit these cases; report them to Eddy:
@@ -94,13 +97,19 @@ run by hand on eddykang, and it feeds only `VOICE.md`.
 - **Where imports land.** Straight in `raw/`, never in Infinitary's temp,
   evidence or browser download folders. Redirect each Google integration
   answer to its `raw/` file so it is never printed; do not read it back into
-  a report or card except as an excerpt Eddy reviews. The seed script refuses a
-  private home inside a git repo or an Infinitary folder.
+  a report or card except as an excerpt Eddy reviews. Before writing each import,
+  run `node scripts/seed-private.mjs --check-dest <file>`; it fails for a path
+  inside a git repo or an Infinitary folder, links followed. The seed script
+  applies the same check to every file it reads or writes.
 - **Fetch.** Eddy connects Google in Settings, Integrations, and ticks the
-  folders, mail scope and Overleaf projects to read. Use read actions only:
-  Gmail `search_mail` and `read_message` on sent mail, Drive `search_files` and
-  Docs `read_doc` on Docs Eddy owns. Download ticked Overleaf projects in the
-  browser. Sample about 150 items; later runs fetch items since the last run.
+  folders and mail scope to read. Use read actions only, scoped in the call
+  itself: Gmail `search_mail` with `q` starting `in:sent` (add `after:` for
+  later runs) and `read_message` on its results; Drive `search_files` with `q`
+  `mimeType='application/vnd.google-apps.document' and 'me' in owners` and
+  `read_doc` on its results. Write each answer straight into `raw/` by shell
+  redirect. Overleaf papers are not downloaded by the crew: Eddy places the
+  project zips in `raw/` himself, or Overleaf is skipped. Sample about 150
+  items; later runs fetch items since the last run.
 - **Clean.** `node scripts/seed-private.mjs` writes one file per item to
   `clean/` with kind, year and word count, stripping quoted replies,
   signatures, addresses and names. It skips items already cleaned, keeps short
@@ -112,7 +121,8 @@ run by hand on eddykang, and it feeds only `VOICE.md`.
 - **Review.** Show the traits with their private excerpts to Eddy on a card
   only. Commit only approved traits, in general words with no quotes, names,
   topics or facts. In `VOICE.md` put one header line, `_Seeded from private
-  writing: N items, YYYY-YYYY; approved by Eddy._`, and tag each trait line
+  writing: N items, YYYY-YYYY; approved by Eddy. Public sample: none yet._`
+  (or `M items, YYYY-YYYY` in place of `none yet`), and tag each trait line
   `- <trait> [seeded: <email|doc|paper> N items, YYYY-YYYY]`, adding `, current`
   only when the last year is 2025 or later. A test checks this form.
 - **Check.** `node --test` and `node scripts/check-private-leak.mjs` must pass
@@ -120,4 +130,6 @@ run by hand on eddykang, and it feeds only `VOICE.md`.
   text appear in any file content git holds: staged, on any branch (merge-only
   history included) or unreachable. Run it after `git add`, so staged bytes
   are checked. With no private text it exits 2, since nothing was compared;
-  `--skip-if-empty` makes that exit 0 on a machine with no private folder.
+  `--skip-if-empty` makes that exit 0 on a machine with no private folder, and
+  only a public-only run, such as a cloud refresh, uses it, naming it in the
+  command, after staging.

@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { assertPrivate, seed } from '../scripts/seed-private.mjs';
+import { assertDest, assertPrivate, seed } from '../scripts/seed-private.mjs';
 
 // This suite's temp folders may sit under an Infinitary folder, which the real
 // location rule forbids; the rule itself is tested by overriding this back.
@@ -125,6 +125,23 @@ test('private paths are refused inside git repos and Infinitary folders, links f
   await assert.rejects(seed(dir), /git repo/);
   assert.deepEqual(await readdir(join(repo, 'inside')), []);
 
+  // One raw file that is a link into the repo is refused, not only its folder.
+  await rm(join(dir, 'clean'), { force: true, recursive: true });
+  await mkdir(join(dir, 'clean'));
+  await writeFile(join(repo, 'inside', 'x.txt'), 'x');
+  // Windows without developer mode refuses file links (EPERM); say so then.
+  try {
+    await symlink(join(repo, 'inside', 'x.txt'), join(dir, 'raw', 'email-2025-z9.txt'), 'file');
+    await assert.rejects(seed(dir), /git repo/);
+  } catch (e) {
+    if (e.code !== 'EPERM') throw e;
+    t.diagnostic('file link check not run: file symlinks are not permitted here');
+  }
+
+  // An import destination is checked before it is written.
+  assert.throws(() => assertDest(join(repo, 'inside', 'raw', 'new.txt')), /git repo/);
+  assert.doesNotThrow(() => assertDest(join(dir, 'raw', 'new.txt')));
+
   const old = process.env.EDDY_FORBIDDEN;
   delete process.env.EDDY_FORBIDDEN;
   t.after(() => (process.env.EDDY_FORBIDDEN = old));
@@ -213,7 +230,7 @@ export function seededProblems(text) {
   const traits = text.split('\n').filter((l) => l.includes('[seeded'));
   if (!traits.length) return [];
   const problems = [];
-  if (!/^_Seeded from private writing: \d+ items, 20\d\d-20\d\d; approved by Eddy\._$/m.test(text)) problems.push('header');
+  if (!/^_Seeded from private writing: \d+ items, 20\d\d-20\d\d; approved by Eddy\. Public sample: (none yet|\d+ items, 20\d\d-20\d\d)\._$/m.test(text)) problems.push('header');
   for (const l of traits) {
     const m = /^- [^"“”]+ \[seeded: (email|doc|paper) \d+ items?, (20\d\d)(?:-(20\d\d))?(, current)?\]$/.exec(l);
     if (!m) problems.push(`trait: ${l}`);
@@ -224,11 +241,22 @@ export function seededProblems(text) {
 
 test('VOICE.md carries the approved seeded header and well-formed traits', async () => {
   assert.deepEqual(seededProblems(await readFile(join(ROOT, 'VOICE.md'), 'utf8')), []);
-  const header = '_Seeded from private writing: 150 items, 2019-2026; approved by Eddy._';
+  const header = '_Seeded from private writing: 150 items, 2019-2026; approved by Eddy. Public sample: 12 items, 2025-2026._';
   const good = '- Short, direct sentences. [seeded: email 60 items, 2022-2026, current]';
   assert.deepEqual(seededProblems(`${header}\n${good}`), []);
   assert.deepEqual(seededProblems(good), ['header']);
+  assert.deepEqual(seededProblems(`${header.replace('12 items, 2025-2026', 'none yet')}\n${good}`), []);
+  assert.deepEqual(seededProblems(`_Seeded from private writing: 150 items, 2019-2026; approved by Eddy._\n${good}`), ['header']);
   assert.equal(seededProblems(`${header}\n- Opens with "so". [seeded: email 60 items, 2022-2026]`).length, 1);
   assert.equal(seededProblems(`${header}\n- Dense. [seeded: paper 9 items, 2019-2023, current]`).length, 1);
   assert.equal(seededProblems(`${header}\n- Hedges often. [seeded]`).length, 1);
+});
+
+test('mail cleanup applies to email only: a doc keeps a salutation-like line and text after a sign-off word', async (t) => {
+  const dir = await home(t);
+  await writeFile(join(dir, 'raw', 'doc-2024-f6.txt'), 'Hello everyone is how the talk opens, which sets a friendly tone for what follows.\n\nCheers,\nthen the notes continue with the plan for the next experiments and how to evaluate them.\n');
+  await seed(dir);
+  const doc = await readFile(join(dir, 'clean', 'doc-2024-f6.md'), 'utf8');
+  assert.match(doc, /Hello everyone is how the talk opens/);
+  assert.match(doc, /notes continue with the plan/);
 });
