@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T05:03:16.694Z",
+  "updated_at": "2026-12-30T05:03:16.854Z",
   "files": [
     {
       "created_at": "2026-04-04T01:07:21Z",
@@ -132,7 +132,7 @@
       "created_at": "2026-12-09T19:03:19Z",
       "id": "eddykang.com/robot-distillation",
       "path": "content/2026-12-09_site_eddykang-com-robot-distillation.md",
-      "sha256": "108f013ec1f93ecff2ccb62ed4135f2b8189d5404a6d6d026cdf07f6a987972a",
+      "sha256": "3b736dbc3b77adcb1d0efff8318ed9e08695cef97208cd7bee1e4d0ffafa3ab3",
       "source": "site"
     },
     {
