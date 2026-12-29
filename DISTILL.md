@@ -136,5 +136,7 @@ until a private pass is approved.
   files and commit and tag messages on any branch. With no private text it exits 2; a public-only run, such
   as a cloud refresh, passes `--skip-if-empty` explicitly.
 
-A hit in a published `content/` item means a Doc drafted that text: remove the
-Doc from `raw/` and `clean/`, never edit `content/`.
+Remove a Doc from `raw/` and `clean/` only when every 8-word run it shares with
+the repo also appears in a published `content/` item (a Doc drafted that text);
+never edit `content/`. Any other hit, such as in a living doc or a kept draft
+branch, is a leak: fix it at its source.
