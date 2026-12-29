@@ -3,8 +3,8 @@
 <p align="center">
   <a href="https://agentskills.io"
     ><img
-      alt="Agent Skills"
-      src="https://img.shields.io/badge/Agent%20Skills-package-blue?style=flat-square"
+      alt="Agent Skill"
+      src="https://img.shields.io/badge/Agent%20Skill-for%20my%20agents-blue?style=flat-square"
   /></a>
   <a href="https://x.com/eddykang06"
     ><img
@@ -19,7 +19,7 @@
 </p>
 
 <!-- TODO(eddy): your one-line tagline. -->
-<h3 align="center">Research and build like Eddy</h3>
+<h3 align="center">Me, distilled, for my agents</h3>
 
 <!-- TODO(eddy): add a photo as assets/eddy.jpg, then uncomment:
 <p align="center">
@@ -31,10 +31,10 @@
 Hi, I'm [Eddy](https://eddykang.com), a third-year undergraduate at Harvard
 working on machine learning, mostly diffusion and flow-based generative models.
 
-The "/eddy" skill here is a distillation of my knowledge, research, opinions,
-tools and voice, built from what I say, write and build in public. Use it to
-ask how I would approach a problem, apply my research methods and tools, or
-draft something the way I would write it.
+This repo is me, distilled: my knowledge, research, opinions, tools and voice,
+built from what I say, write and build in public. I give it to my agents as the
+`/eddy` skill, so they can ask how I would approach a problem, apply my research
+methods and tools, or draft something the way I would write it.
 
 > **Status: scaffold.** The structure is in place, but the living docs are
 > templates marked `TODO(eddy)` apart from the "Engineering and code" section
@@ -64,17 +64,18 @@ refresh runbook in the repo instead of in an outside automation.
 
 The house style from my former `research.sty` repo (code, git, plots and the
 project notebook) now lives in `/eddy`, in the "Solving a task" section of
-`ENTRY.md`, so agents call `/eddy` for that work.
+`ENTRY.md`, so my agents call `/eddy` for that work.
 
 ## Quick start
 
-Once the repo is public on GitHub:
+Once the repo is public on GitHub, this is how I hand it to my agents. The pull
+needs Node 18 or newer.
 
 ```sh
-# install (global recommended)
+# install for my agents (I install it globally)
 $ npx skills add eddykang06/eddy -g
 
-# in your agent
+# then, in an agent
 /eddy how would you evaluate this diffusion model?
 /eddy what would you try first to reproduce this paper?
 /eddy draft a reply to this thread in my voice
@@ -85,7 +86,7 @@ $ npx skills add eddykang06/eddy -g
 
 | Path                         | What it is for                                                             |
 | ---------------------------- | -------------------------------------------------------------------------- |
-| `skills/eddy/SKILL.md`       | The installable skill. Thin on purpose: pull, read, follow `ENTRY.md`.      |
+| `skills/eddy/SKILL.md`       | The skill my agents load. Thin on purpose: pull, read, follow `ENTRY.md`.  |
 | `ENTRY.md`                   | How an agent answers as Eddy: which file to use for which kind of ask, and the Code, Plots and Notebook house style. |
 | `RESEARCH.md`                | Papers and research directions, and when each is relevant.                 |
 | `TOOLS.md`                   | Public tools and code Eddy built, and how to run them.                     |
@@ -127,7 +128,7 @@ $ npx skills add eddykang06/eddy -g
                                             grounded answer
 ```
 
-On `/eddy`, the agent:
+On `/eddy`, my agent:
 
 1. Downloads `scripts/pull-eddy.mjs` (raw GitHub, jsDelivr fallback) and runs
    it with `--dir <cache>`.
@@ -166,5 +167,5 @@ EDDY_PULL_BASE=http://localhost:8000 node scripts/pull-eddy.mjs --dir ./cache
 
 <!-- TODO(eddy): decide. Kun's repo takes issues but not pull requests, since it
 is Kun's own knowledge base. -->
-This repo is Eddy's own knowledge base, so it does not take pull requests.
+This repo is my own knowledge base, so it does not take pull requests.
 Bug reports and suggestions are welcome as issues.
