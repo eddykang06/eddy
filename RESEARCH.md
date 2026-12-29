@@ -46,8 +46,8 @@ what would change your mind. -->
   gives an unbiased velocity target that fits flow map losses whose target is
   affine in the conditional velocity. On CIFAR-10 with 10% clean images, the
   one-step FID falls from 8.46 to 5.92, closing 63% of the gap to fully clean
-  data. On fluorescence microscopy with real camera noise it falls from 6.18 to
-  4.55.
+  data. On fluorescence microscopy with real camera noise, the one-step Fréchet
+  distance on microscopy foundation-model features falls from 6.18 to 4.55.
 - Eddy's part: equal-contribution author with three others. He developed the
   theory of the target, ran the microscopy experiments and built the training,
   sampling and evaluation code.

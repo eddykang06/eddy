@@ -71,7 +71,7 @@ the thing does. The casual lines are short, lowercase and upbeat.
 
 For X posts, replies and short messages.
 
-The one post is all lowercase after the first word and uses an exclamation mark;
+The one post is all lowercase and uses an exclamation mark;
 it says what changed in his workflow, uses intensifiers and ends with a plain
 recommendation. The profile line and a repo description are single short,
 informal lines. Keep short-form writing brief, lowercase and enthusiastic when

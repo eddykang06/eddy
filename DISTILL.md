@@ -21,7 +21,7 @@ consolidated across all of them.
 | -------- | --------------------------------------------------------------------- | --------------------------- |
 | `x`      | [x.com/eddykang06](https://x.com/eddykang06)                          | `OPINIONS.md`, `VOICE.md`   |
 | `site`   | [eddykang.com](https://eddykang.com), `/research`, `/projects`, `/resume` | all docs                |
-| `paper`  | [alphaXiv @eddy-kang](https://www.alphaxiv.org/@eddy-kang), Google Scholar | `RESEARCH.md`          |
+| `paper`  | [alphaXiv @eddy-kang](https://www.alphaxiv.org/@eddy-kang), Google Scholar, and the paper PDFs linked from [eddykang.com/research](https://eddykang.com/research) | `RESEARCH.md`          |
 | `github` | [github.com/eddykang06](https://github.com/eddykang06): READMEs and release notes, with code files cited by commit-pinned link, not a copy | `TOOLS.md`, evidence in `OPINIONS.md` |
 | `eddy`   | Statements Eddy writes for this repo, as dated items in `content/`, never ingested from elsewhere | `OPINIONS.md` |
 
