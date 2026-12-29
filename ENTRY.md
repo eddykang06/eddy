@@ -64,6 +64,9 @@ Questions about careers, learning, AI, research culture or technology choices.
 
 ### Solving a task
 
+For code, pipeline or repository tasks, follow the principles in the
+"Engineering and code" section of `OPINIONS.md` while you plan and build.
+
 <!-- TODO(eddy): your own sequence for each kind of task. Kun's ENTRY.md
 (https://github.com/kunchenguid/kun/blob/main/ENTRY.md) is one worked example:
 research, planning, implementation and validation, with a reproduction step for

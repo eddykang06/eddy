@@ -1,5 +1,97 @@
 {
   "version": 1,
-  "updated_at": null,
-  "files": []
+  "updated_at": "2026-12-29T00:13:46.912Z",
+  "files": [
+    {
+      "created_at": "2026-12-06T00:00:00Z",
+      "id": "eddykang06/research-interns/interns/AGENTS.md",
+      "path": "content/2026-12-06_github_research-interns-agents.md",
+      "sha256": "52b633487aef12d8ce4e20abf6f15e99c3ba5a8a28de67ab1337dc73654723d1",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-06T00:00:00Z",
+      "id": "eddykang06/research-interns/README.md",
+      "path": "content/2026-12-06_github_research-interns-readme.md",
+      "sha256": "80d124942bc56686c81af82534646a77a2f2f7385da33c6ab2590bf36ab9e237",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-06T00:00:00Z",
+      "id": "eddykang06/research-interns/tests/smoke.sh",
+      "path": "content/2026-12-06_github_research-interns-smoke.md",
+      "sha256": "6113038e2e1f004f20b6b78864e4f48072daef5c6925580f3615f419c0c4d1d1",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-06T00:00:00Z",
+      "id": "eddykang06/research-interns/tests/upgrade.sh",
+      "path": "content/2026-12-06_github_research-interns-upgrade.md",
+      "sha256": "b6bf43ac83fd094fea228c6582dac10f0fe7e7c161fd78f5a60513be61f54759",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/configs/cifar10.yaml",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-cifar10-yaml.md",
+      "sha256": "57885a9a4c95713983f9810c427bdba48fc6182af65a846601460a1b6c897938",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/src/nrfm/config.py",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-config.md",
+      "sha256": "da65050c7740c4d163022967363d7f599c46e470c2362200d4273e748bf1b6ca",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/src/nrfm/datasets/__init__.py",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-datasets.md",
+      "sha256": "9615e4bb347e7a529cbbd5e69e2f28704e8b9600a087248b85c69289ba5fe5f5",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/README.md",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-readme.md",
+      "sha256": "8d8146695222ba98c04d4038a6b94b4df7b9257a95f2e57af682819308ae8649",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/tests/test_imf_reference.py",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-test-imf-reference.md",
+      "sha256": "8476f2767c2217838d0c13306d0d854d921f96cdbddff5f9bd376a02c242cb9c",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/tests/test_layout.py",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-test-layout.md",
+      "sha256": "d8bb8e6a3c976e637335e9efaa240c20edbe9c29d8db3fad7a26e3773490f2cb",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/tests/test_swap.py",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-test-swap.md",
+      "sha256": "4a0ea6c8eb5a36aeef796c515cb2be71d81cea9f574504506f0c4f66fc6b80c2",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/scripts/train.sbatch",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-train-sbatch.md",
+      "sha256": "452d6b5a16e51720f0e7f7a608a35cbdc12278a876c8f97c01f45c6a6fae0307",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-28T17:17:06Z",
+      "id": "2026-12-28-engineering-principles",
+      "path": "content/2026-12-28_eddy_engineering-principles.md",
+      "sha256": "ad1a33ba0ac9fff6ef7dcdf217b9566a0e9900760b43662042e32a4c317f5f93",
+      "source": "eddy"
+    }
+  ]
 }

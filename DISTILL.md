@@ -22,7 +22,8 @@ consolidated across all of them.
 | `x`      | [x.com/eddykang06](https://x.com/eddykang06)                          | `OPINIONS.md`, `VOICE.md`   |
 | `site`   | [eddykang.com](https://eddykang.com), `/research`, `/projects`, `/resume` | all docs                |
 | `paper`  | [alphaXiv @eddy-kang](https://www.alphaxiv.org/@eddy-kang), Google Scholar | `RESEARCH.md`          |
-| `github` | [github.com/eddykang06](https://github.com/eddykang06)                | `TOOLS.md`                  |
+| `github` | [github.com/eddykang06](https://github.com/eddykang06): READMEs, release notes and the files `OPINIONS.md` or `TOOLS.md` cite | `TOOLS.md`, evidence in `OPINIONS.md` |
+| `eddy`   | Statements Eddy writes for this repo; dated items in `content/`, never ingested from elsewhere | `OPINIONS.md` |
 
 LinkedIn is left out: it needs a sign-in, and this repo only holds what anyone
 can read.
