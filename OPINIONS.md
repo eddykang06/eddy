@@ -3,9 +3,9 @@
 This file is a compact map of Eddy Kang's public viewpoints, distilled from his X posts, website, papers and public code, and from statements he writes for this repo (see `content/`).
 It is optimized for future LLM context, so it consolidates repeated signals and keeps evidence links sparse.
 
-<!-- TODO(eddy): everything except "Engineering and code" is empty until the
-first distillation run (DISTILL.md). Do not fill it by hand from memory: every opinion here should trace to something you
-said or wrote in public. -->
+<!-- TODO(eddy): review each opinion: keep it, reword it or cut it. Most were
+inferred from choices in published work, not stated as opinions, and the two
+papers are four-author course projects, so treat each as a working position. -->
 
 ## Engineering and code
 
@@ -113,9 +113,52 @@ Evidence: content/2026-12-29_eddy_git-footprint.md
 Eddy gives a pipeline a fast local check, such as a smoke test against a stand-in for the cluster scheduler, before any real cluster job runs.
 Evidence: https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/tests/smoke.sh
 
-<!-- Possible first sections, to keep, rename or drop once real signals exist:
-## Generative modeling research
-## AI for science and medicine
-## Research workflow and tooling
-## Learning, school and career
--->
+## Research
+
+### Generative models for science should learn from the noisy data they have
+
+Eddy holds that scientific data is mostly noisy, and clean samples are scarce.
+Throwing noisy samples away leaves a small set that invites memorization, and treating them as clean learns the corruption.
+He prefers methods that use noisy samples as they are, with the noise modeled instead of removed first.
+The guarantee behind this assumes noise of known or estimable level, so other corruptions are only approximately covered.
+Evidence: https://eddykang.com/noise-robust-flowmaps/, https://eddykang.com/images/noise-robust-flowmaps.pdf
+
+### What a model costs to run is worth designing for
+
+Eddy treats inference cost as a design target, not an afterthought.
+He is willing to give up some quality for a large cut in latency, and says the trade openly.
+He favors few-step generators over methods that need many network evaluations per sample, for the same reason.
+Evidence: https://eddykang.com/robot-distillation/, https://eddykang.com/noise-robust-flowmaps/
+
+### Simple, self-contained methods with little compute are part of the contribution
+
+Eddy frames a one-stage recipe with no teacher and no extra machinery as a result in itself.
+A compact model that trains cheaply and reproduces easily counts in its favor.
+Evidence: https://eddykang.com/noise-robust-flowmaps/, https://github.com/eddykang06/mini-gLM
+
+### Evaluate on the conditions the claim is about
+
+Eddy holds out whatever a result is claimed to generalize to, such as an unseen condition, an independent dataset or a later period, not only a random split.
+A random split would flatter a claim about the unseen.
+Evidence: https://github.com/eddykang06/phenotype-prediction, https://github.com/eddykang06/singlecell-CVAE
+
+### State significance and limits plainly
+
+Eddy reports a weak result as weak, gives the test behind it and lists what the evaluation could not cover.
+Gains that are not significant are not dressed up, and a method's assumptions are stated next to its guarantee.
+Evidence: https://eddykang.com/robot-distillation/, https://eddykang.com/images/noise-robust-flowmaps.pdf
+
+## Agents and research workflow
+
+### Coding agents can run research directions inside hard limits, and the researcher keeps the final say
+
+Eddy lets agents run research directions in parallel, bounded by a compute budget gate and one branch per agent.
+The researcher writes the briefs, wins any conflict with the lead agent and alone ends a direction, and an agent that meets a stop condition waits.
+His papers draw the same line: AI may help with code, analysis and editing, while the authors choose the direction and own the content.
+Evidence: https://github.com/eddykang06/research-interns/releases/tag/v0.2.0, https://eddykang.com/images/robot-distillation.pdf
+
+### Agent coordination belongs in plain markdown and git
+
+Eddy keeps briefs, notes and shared agent instructions as markdown on git branches, so any editor and any agent works.
+Coordination that lives in plain files stays inspectable and does not tie him to one orchestrator.
+Evidence: https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/README.md
