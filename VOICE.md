@@ -29,6 +29,13 @@ The public evidence is mostly long-form: the eddykang.com bio, repo READMEs and
 release notes, and two co-written papers with project pages. Short-form
 evidence is one X post and two one-line repo texts.
 
+Some public READMEs, release notes and the AI-edited papers were drafted or
+edited with agents, so the long-form patterns below may describe agent style
+more than Eddy's own.
+
+<!-- TODO(eddy): list which READMEs, release notes and papers you wrote
+yourself. The next run should draw long-form patterns only from those. -->
+
 ### Summary
 
 Eddy writes plainly and specifically: short declarative sentences, numbers
