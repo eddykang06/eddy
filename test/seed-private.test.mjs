@@ -210,6 +210,7 @@ test('leak check fails on private text that appears only in a commit message', a
     git('commit', '-q', '-m', EIGHT);
   });
   assert.equal(r.code, 1);
+  assert.match(r.err, /commit \(/);
 });
 
 test('leak check exits 2 with no private text unless --skip-if-empty', async (t) => {

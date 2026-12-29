@@ -61,7 +61,7 @@ export function findLeaks(priv, repo) {
     if (!/^\d+$/.test(size ?? '')) throw new Error(`git could not read object ${sha}: ${type}`);
     read++;
     const end = nl + 1 + Number(size);
-    if (type !== 'tree' && [...grams(out.toString('utf8', nl + 1, end))].some((g) => priv.has(g))) hits.push(`${paths.get(sha) ?? type} (${sha.slice(0, 8)})`);
+    if (type !== 'tree' && [...grams(out.toString('utf8', nl + 1, end))].some((g) => priv.has(g))) hits.push(`${paths.get(sha) || type} (${sha.slice(0, 8)})`);
     at = end + 1;
   }
   if (read !== paths.size) throw new Error(`read ${read} of ${paths.size} git objects`);
