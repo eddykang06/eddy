@@ -1,5 +1,104 @@
 {
   "version": 1,
-  "updated_at": null,
-  "files": []
+  "updated_at": "2026-12-29T03:48:42.480Z",
+  "files": [
+    {
+      "created_at": "2026-12-06T00:00:00Z",
+      "id": "eddykang06/research-interns/interns/AGENTS.md",
+      "path": "content/2026-12-06_github_research-interns-agents.md",
+      "sha256": "73c25b0da13c3901531f9afb962ed217c4cf588a6d60719507950e18a61ad8b3",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-06T00:00:00Z",
+      "id": "eddykang06/research-interns/README.md",
+      "path": "content/2026-12-06_github_research-interns-readme.md",
+      "sha256": "3f149e9c4ecd4f7511efdff60114315e20d9713782bf24b2ab535c2770195d90",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-06T00:00:00Z",
+      "id": "eddykang06/research-interns/tests/smoke.sh",
+      "path": "content/2026-12-06_github_research-interns-smoke.md",
+      "sha256": "625ad4d1d4c68db5f8289ae3866509c519f390a1233ddddda459f772f3ba5aab",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-06T00:00:00Z",
+      "id": "eddykang06/research-interns/tests/upgrade.sh",
+      "path": "content/2026-12-06_github_research-interns-upgrade.md",
+      "sha256": "713ad76955966ea8e648201be5d7c66426e3751584aaff1c203c799a389f0c4b",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/configs/cifar10.yaml",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-cifar10-yaml.md",
+      "sha256": "e5919e5ea6a6b35308157c667685c482cefa6873a1553688222b85b0fa95ec71",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/src/nrfm/config.py",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-config.md",
+      "sha256": "11f132758c3786b79d4aaca61c8533b182d8fadbad5916fe1cfe0566ecb7f529",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/src/nrfm/datasets/__init__.py",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-datasets.md",
+      "sha256": "9859f5527f0bf84dbe49c133c0f45957c9dcd1ff91af94eef84b624d1779dbac",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/README.md",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-readme.md",
+      "sha256": "01f634ba832a675aa57f8a31655600d66e6165e8d7a704022b5428135dcf5fe9",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/tests/test_imf_reference.py",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-test-imf-reference.md",
+      "sha256": "335263d511e886f479053efed6336ae398a269de8a52f2d9ca6663d0d4a39829",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/tests/test_layout.py",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-test-layout.md",
+      "sha256": "a11914dda74e280b00379b92c5562e7235fe37030991a2e9b41836e9ae6fa11f",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/tests/test_swap.py",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-test-swap.md",
+      "sha256": "be4b9552fdb14871c4abdaaa7d86a01645c5d77edffccfac30e0611d1bffb18e",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-17T00:00:00Z",
+      "id": "eddykang06/noise-robust-flowmaps/scripts/train.sbatch",
+      "path": "content/2026-12-17_github_noise-robust-flowmaps-train-sbatch.md",
+      "sha256": "da6bfa4f8418d749be1b7d11b4a1573987a5bfb590ca09d4cf19a6ce302c47b2",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-28T17:17:06Z",
+      "id": "2026-12-28-engineering-principles",
+      "path": "content/2026-12-28_eddy_engineering-principles.md",
+      "sha256": "ad1a33ba0ac9fff6ef7dcdf217b9566a0e9900760b43662042e32a4c317f5f93",
+      "source": "eddy"
+    },
+    {
+      "created_at": "2026-12-29T03:45:00Z",
+      "id": "2026-12-29-token-efficiency",
+      "path": "content/2026-12-29_eddy_token-efficiency.md",
+      "sha256": "7e49ea75e3b20622871c81d16ce2b3c0189193ecab221ef07ebbd9039eca1017",
+      "source": "eddy"
+    }
+  ]
 }

@@ -37,8 +37,9 @@ ask how I would approach a problem, apply my research methods and tools, or
 draft something the way I would write it.
 
 > **Status: scaffold.** The structure is in place, but the living docs are
-> templates marked `TODO(eddy)`, `content/` is empty, no refresh job runs yet,
-> and the repo is not published. The install command and pull script below
+> templates marked `TODO(eddy)` apart from the "Engineering and code" section
+> of `OPINIONS.md`, `content/` holds only that section's source statement and
+> cited code files, no refresh job runs yet, and the repo is not published. The install command and pull script below
 > assume it will live at `github.com/eddykang06/eddy`.
 
 ## Where this comes from
@@ -61,6 +62,10 @@ What is the same as `kun`: a thin skill, a pull script with no LLM in it, the
 since research is most of Eddy's public work, and `DISTILL.md` keeps the
 refresh runbook in the repo instead of in an outside automation.
 
+The house style from my former `research.sty` repo (code, git, plots and the
+project notebook) now lives in `/eddy`, in the "Solving a task" section of
+`ENTRY.md`, so agents call `/eddy` for that work.
+
 ## Quick start
 
 Once the repo is public on GitHub:
@@ -81,7 +86,7 @@ $ npx skills add eddykang06/eddy -g
 | Path                         | What it is for                                                             |
 | ---------------------------- | -------------------------------------------------------------------------- |
 | `skills/eddy/SKILL.md`       | The installable skill. Thin on purpose: pull, read, follow `ENTRY.md`.      |
-| `ENTRY.md`                   | How an agent answers as Eddy: which file to use for which kind of ask.     |
+| `ENTRY.md`                   | How an agent answers as Eddy: which file to use for which kind of ask, and the Code, Plots and Notebook house style. |
 | `RESEARCH.md`                | Papers and research directions, and when each is relevant.                 |
 | `TOOLS.md`                   | Public tools and code Eddy built, and how to run them.                     |
 | `OPINIONS.md`                | Compact map of Eddy's durable viewpoints, with sparse evidence links.      |

@@ -5,7 +5,9 @@ markdown file per item. This is the evidence the living docs (`OPINIONS.md`,
 `VOICE.md`, `TOOLS.md`, `RESEARCH.md`) are distilled from; it is not a second
 copy of them.
 
-It is empty until the first distillation run (see `../DISTILL.md`).
+It starts with Eddy's own statement of his engineering principles and the public
+code files that section cites; the first distillation run (see `../DISTILL.md`)
+fills in the rest.
 
 ## File names
 
@@ -16,7 +18,8 @@ It is empty until the first distillation run (see `../DISTILL.md`).
 | `x`       | X posts, replies and quotes from `@eddykang06`               |
 | `site`    | Pages and posts on `eddykang.com`                            |
 | `paper`   | Papers and abstracts (alphaXiv, arXiv, Google Scholar)       |
-| `github`  | READMEs and release notes of public `eddykang06` repos       |
+| `github`  | READMEs, release notes and the source, test and config files that `OPINIONS.md` or `TOOLS.md` cite, from public `eddykang06` repos |
+| `eddy`    | Statements Eddy writes for this repo, such as his engineering principles |
 
 <!-- TODO(eddy): add a source here and in DISTILL.md before ingesting it (a blog, talks, course notes). -->
 

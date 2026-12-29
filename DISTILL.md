@@ -22,7 +22,8 @@ consolidated across all of them.
 | `x`      | [x.com/eddykang06](https://x.com/eddykang06)                          | `OPINIONS.md`, `VOICE.md`   |
 | `site`   | [eddykang.com](https://eddykang.com), `/research`, `/projects`, `/resume` | all docs                |
 | `paper`  | [alphaXiv @eddy-kang](https://www.alphaxiv.org/@eddy-kang), Google Scholar | `RESEARCH.md`          |
-| `github` | [github.com/eddykang06](https://github.com/eddykang06)                | `TOOLS.md`                  |
+| `github` | [github.com/eddykang06](https://github.com/eddykang06): READMEs, release notes and the files `OPINIONS.md` or `TOOLS.md` cite | `TOOLS.md`, evidence in `OPINIONS.md` |
+| `eddy`   | Statements Eddy writes for this repo; dated items in `content/`, never ingested from elsewhere | `OPINIONS.md` |
 
 LinkedIn is left out: it needs a sign-in, and this repo only holds what anyone
 can read.
@@ -31,7 +32,8 @@ can read.
 
 ## Each run
 
-1. **Ingest.** For each source, fetch items published since the newest
+1. **Ingest.** For each external source (not `eddy`, whose items are written
+   by hand), fetch items published since the newest
    `created_at` already in `content/` for that source. Write one file per item
    following `content/README.md`. Re-ingesting an `id` replaces its file.
 2. **Rebuild the manifest.** `node scripts/build-manifest.mjs`.
@@ -60,6 +62,8 @@ can read.
 
 ## First run
 
-The first run is a full pull of every source. Afterwards, Eddy reviews the new
+The first run is a full pull of every external source, ignoring the dates of the
+items already seeded in `content/` (the `eddy` statement and the cited `github`
+files). Afterwards, Eddy reviews the new
 `OPINIONS.md` and asks an agent which opinions look wrong, stale, too strong,
 contradictory or unfalsifiable, as Kun's OPINIONS.md post describes.
