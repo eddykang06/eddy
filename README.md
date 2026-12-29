@@ -34,13 +34,8 @@ working on machine learning, mostly diffusion and flow-based generative models.
 This repo is me, distilled: my knowledge, research, opinions, tools and voice,
 built from what I say, write and build in public. I give it to my agents as the
 `/eddy` skill, so they can ask how I would approach a problem, apply my research
-methods and tools, or draft something the way I would write it.
-
-> **Status: scaffold.** The structure is in place, but the living docs are
-> templates marked `TODO(eddy)` apart from the "Engineering and code" section
-> of `OPINIONS.md`, `content/` holds only that section's source statement and
-> cited code files, no refresh job runs yet, and the repo is not published. The install command and pull script below
-> assume it will live at `github.com/eddykang06/eddy`.
+methods and tools, or draft something the way I would write it. It is a work
+in progress that fills in as I go and as I take on more projects.
 
 ## Where this comes from
 
@@ -68,8 +63,7 @@ project notebook) now lives in `/eddy`, in the "Solving a task" section of
 
 ## Quick start
 
-Once the repo is public on GitHub, this is how I hand it to my agents. The pull
-needs Node 18 or newer.
+This is how I hand it to my agents. The pull needs Node 18 or newer.
 
 ```sh
 # install for my agents (I install it globally)
@@ -156,7 +150,7 @@ node --test                              # the gate: pull journey + manifest che
 node scripts/build-manifest.mjs          # after changing content/
 ```
 
-To try the skill's pull before publishing, serve the repo with any static
+To try the skill's pull against a local copy, serve the repo with any static
 server (for example `python -m http.server 8000` in the repo root) and run:
 
 ```sh
