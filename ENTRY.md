@@ -74,15 +74,49 @@ review comments. Follow the principles in the "Engineering and code" section of
 
 ##### Code style
 
-<!-- TODO(eddy): keeping code small and direct, structure, naming, and
-comments. -->
+Each rule below comes from `OPINIONS.md`; open the matching section for its
+evidence.
+
+- Keep code small and direct: the smallest implementation that does the job,
+  one path per operation, and no options, layers or abstractions the problem
+  does not need.
+- Be general only where an experiment is meant to vary: dataset, model,
+  objective and seed. One code path loads data, trains, samples and evaluates
+  for every choice. Elsewhere, simplicity wins.
+- Pick components by name from a registry, so a new dataset is one module and
+  one registry entry. Override settings from the command line, and run any
+  configuration with one cluster job script.
+- In a machine learning project that needs a cluster, manage configuration with
+  Hydra.
+- Make runs reproducible and resumable: name a run by a hash of its settings,
+  and make a baseline one override, not a separate script.
+- Give each config setting a source: a paper, an official implementation, the
+  project itself, a guess or a decision.
+- Do not invent numbers, citations or runs.
+- Write READMEs and docs to the same bar as the code: short, plain and organized
+  for the reader.
 
 ##### Checks
 
-<!-- TODO(eddy): linting and formatting, tests, and the checks that guard
-results, such as seeds, data leakage and evaluation protocol. -->
+- Check ported code against outputs of the original implementation, not
+  against your reading of the paper or code.
+- Make a refactor, layout change or upgrade change no behavior: same results,
+  and earlier runs still load. Say in the change how you confirmed it, and do
+  not claim a guarantee no test provides.
+- Run a cheap local check, such as a smoke test against a stand-in for the
+  cluster scheduler, before any real cluster job.
+- Trace every reported number to the run log and the commit that produced it,
+  and audit results this way before reporting them.
+
+<!-- TODO(eddy): linting and formatting, and the checks that guard results,
+such as seeds, data leakage and evaluation protocol. -->
 
 ##### Commits and pull requests
+
+- Change as little of the project as the work needs, and leave unrelated
+  uncommitted work alone.
+- Delete a branch, locally and on the remote, once it is merged and no longer
+  needed.
 
 <!-- TODO(eddy): commit message style, PR descriptions, review comments, and
 attribution. -->
