@@ -6,7 +6,7 @@ context: repeated signals are merged into one statement, and evidence links stay
 sparse.
 
 _Last updated: 2026-12-29 (Engineering and code only)_
-_Latest source window: Eddy's statement of 2026-12-28; public code through 2026-12-17_
+_Latest source window: Eddy's statement of 2026-12-29; public code through 2026-12-17_
 
 <!-- TODO(eddy): everything except "Engineering and code" is empty until the
 first distillation run (DISTILL.md). Do not fill it by hand from memory: every opinion here should trace to something you
@@ -32,9 +32,10 @@ Evidence: <link>, <link>
 
 ## Engineering and code
 
-Written from Eddy's own statement
-([content/2026-12-28_eddy_engineering-principles.md](content/2026-12-28_eddy_engineering-principles.md)),
-then the principles his public code shows and he confirmed. The first five are
+Written from Eddy's own statements
+([content/2026-12-28_eddy_engineering-principles.md](content/2026-12-28_eddy_engineering-principles.md),
+[content/2026-12-29_eddy_token-efficiency.md](content/2026-12-29_eddy_token-efficiency.md)),
+then the principles his public code shows and he confirmed. The first six are
 his words; the rest are inferred from code and kept only because he agreed.
 
 ### Simplicity rules
@@ -85,6 +86,12 @@ Evidence: [run id in config.py](content/2026-12-17_github_noise-robust-flowmaps-
 Writing and code documentation, READMEs included, should be "concise, readable,
 clean, and clear for the person reading", the same standard as the code.
 Evidence: [his statement](content/2026-12-28_eddy_engineering-principles.md), [noise-robust-flowmaps README](content/2026-12-17_github_noise-robust-flowmaps-readme.md)
+
+### Token usage is not wasted
+
+Eddy asks "in general" that "token usage is not wasted" and that agent work is
+"efficient with token usage". It is a standing rule, not one project's.
+Evidence: [his statement](content/2026-12-29_eddy_token-efficiency.md)
 
 ### Check ported code against the original
 
