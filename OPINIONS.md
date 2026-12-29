@@ -74,11 +74,10 @@ Evidence: [his statement](content/2026-12-28_eddy_engineering-principles.md), [n
 ### General code makes experiments reproducible and quick to iterate
 
 Keeping pipelines and code general "enables reproducibility and easy iteration
-on experiments". In noise-robust-flowmaps the run id hashes everything training
-reads, so rerunning a command resumes the same run, and the clean-only baseline
-is one override away. The id hashes the selected config fields, not code or data
-bytes, and resuming needs the existing checkpoint in the same run directory and
-the original process count.
+on experiments". In noise-robust-flowmaps the run id hashes the selected config
+fields, not code or data bytes, so rerunning a command resumes the same run
+when its checkpoint is in the same run directory and the process count is
+unchanged. The clean-only baseline is one override away.
 Evidence: [run id in config.py](content/2026-12-17_github_noise-robust-flowmaps-config.md), [README, Outputs](content/2026-12-17_github_noise-robust-flowmaps-readme.md), [train.sbatch](content/2026-12-17_github_noise-robust-flowmaps-train-sbatch.md)
 
 ### Docs follow the same style
@@ -97,8 +96,8 @@ Evidence: [test_imf_reference.py](content/2026-12-17_github_noise-robust-flowmap
 
 ### Refactors keep results identical, and old runs keep loading
 
-A layout change or upgrade should change no behavior, and a test says so. The
-tests check less than the claim: noise-robust-flowmaps checks that its package
+A layout change or upgrade should change no behavior. The tests Eddy has
+check less than that: noise-robust-flowmaps checks that its package
 layout change resolves the same paths and starts every script, and
 research-interns tests that upgrades keep the project's files. Neither checks
 model output or old checkpoints; the cleanup commit that moved a sampler reports
