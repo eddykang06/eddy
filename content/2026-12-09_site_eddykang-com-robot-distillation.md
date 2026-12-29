@@ -90,3 +90,15 @@ significant).
 
 **Limitations.** 320 of the 400 LIBERO episodes use initial states in OPD's
 training pool, and variation across training seeds is unmeasured.
+
+**Replay viewer.** The page replays episodes in LIBERO at real time, with the
+main camera (left) and wrist camera (right), for the 27B teacher, the 9B
+SFT+OPD student and the 9B SFT+OPD student with a thinking cap. Each segment is
+one round of reasoning and one action; the viewer can show the full reasoning,
+the gripper path in 3D and the accuracy. Coming soon: episodes where the student
+loops until its token budget runs out, and the same episodes with the thinking
+cap.
+
+**BibTeX.** Ge, Eric; Kang, Eddy; Zeng, Sophie; Pan, Jennie. "On-Policy
+Distillation for Robot-Use Agents." COMPSCI 2420 final project, Harvard
+University, 2026.
