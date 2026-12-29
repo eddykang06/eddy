@@ -76,6 +76,12 @@ A good tool keeps its files in one folder of its own, edits only the shared file
 Agents working in a project leave unrelated uncommitted work alone.
 Evidence: content/2026-12-06_github_research-interns-readme.md, content/2026-12-06_github_research-interns-agents.md
 
+### Merged branches get deleted
+
+Eddy wants a branch deleted once it is merged and no longer needed, both locally and on the remote.
+It serves a wider aim: a git footprint kept clean in general.
+Evidence: content/2026-12-29_eddy_git-footprint.md
+
 ### Cheap checks run before the cluster does
 
 Eddy gives a pipeline a fast local check, such as a smoke test against a stand-in for the cluster scheduler, before any real cluster job runs.
