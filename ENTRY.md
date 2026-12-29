@@ -64,10 +64,10 @@ Questions about careers, learning, AI, research culture or technology choices.
 
 ### Solving a task
 
-Pick the subsection that matches the task. The sections below hold the house
-style that used to live in the research.sty repo; they are headings only until
-Eddy writes the rules. Until a section is filled in, follow the project's
-existing code, figures, history and notes.
+Pick the subsection that matches the task. Each holds Eddy's house style for
+that kind of work, and is headings only until Eddy writes the rules. Until a
+section is filled in, follow the project's existing code, figures, history and
+notes.
 
 #### Code
 
@@ -97,7 +97,7 @@ For making, revising or reviewing a plot, chart or figure.
 ##### Figure style
 
 <!-- TODO(eddy): fonts that match the paper, sizes for one- and two-column
-figures, palette, line widths, and a `research.mplstyle`. -->
+figures, palette, line widths, and one shared Matplotlib style file. -->
 
 ##### What to plot
 
@@ -111,10 +111,7 @@ outputs go, and the script that regenerates each figure. -->
 
 #### Notebook
 
-For keeping and using a project's notebook of linked Markdown notes. Inspired
-by [njwfish](https://github.com/njwfish)'s agent notebook setup (research-memory
-and notebook-curation in
-[`mims-harvard/nics-agent-notebooks`](https://github.com/mims-harvard/nics-agent-notebooks)).
+For keeping and using a project's notebook of linked Markdown notes.
 
 ##### Finding context
 

@@ -44,6 +44,14 @@ can read.
    - Treat technical detail as evidence for an opinion, not content to copy:
      no code, commands, recipes, setup steps or one-off tricks unless they
      reveal a broader view.
+   - State each view in general terms and in your own words: name none of
+     Eddy's projects or other details specific to him, and do not quote him.
+     His exact words stay in `content/`, which the `Evidence:` line points to.
+   - Follow the layout of Kun's
+     [`OPINIONS.md`](https://github.com/kunchenguid/kun/blob/main/OPINIONS.md):
+     a `###` heading states the opinion as a claim; under it, one sentence per
+     line gives the belief, the reason and any caveat; an `Evidence:` line
+     ends it with one to three links or `content/` paths, not every mention.
    - Do not overfit to throwaway replies, jokes or posts that lack context.
    - After merging, ask whether the current sections are still the clearest
      grouping, and reorganize if not.
