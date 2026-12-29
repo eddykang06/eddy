@@ -14,7 +14,7 @@ said or wrote in public. -->
 Eddy treats clean, easy-to-read, compact code built on clear principles as a priority, not a preference.
 He wants the smallest implementation that does the job well, with one direct path per operation and no options, layers or abstractions the problem does not need.
 When simplicity pulls against generality, simplicity wins everywhere except at the few points an experiment is meant to vary.
-Evidence: content/2026-12-28_eddy_engineering-principles.md, content/2026-12-06_github_research-interns-agents.md
+Evidence: content/2026-12-28_eddy_engineering-principles.md, https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/interns/AGENTS.md
 
 ### Pipelines are dataset- and model-agnostic
 
@@ -22,7 +22,7 @@ Eddy builds machine learning training and evaluation pipelines so that a new dat
 Generality is deliberate at the swap points, such as dataset, model, objective and seed, and nowhere else: one code path loads data, trains, samples and evaluates for every choice.
 Each component is chosen by name from a registry, so adding a dataset means one new module and one registry entry.
 Settings are overridden from the command line, and one cluster job script runs any configuration.
-Evidence: content/2026-12-17_github_noise-robust-flowmaps-test-swap.md, content/2026-12-17_github_noise-robust-flowmaps-datasets.md, content/2026-12-17_github_noise-robust-flowmaps-config.md
+Evidence: https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/tests/test_swap.py, https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/src/nrfm/datasets/__init__.py, https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/src/nrfm/config.py
 
 ### Cluster projects manage their config with Hydra
 
@@ -36,13 +36,13 @@ Eddy keeps pipelines general because that is what makes experiments easy to repr
 A run is named by a hash of its settings, so rerunning the same command resumes that run from its checkpoint when one exists.
 The hash covers configuration only, not code or data, so a matching name does not prove two runs used the same code.
 A baseline is one override away rather than a separate script, which keeps comparisons cheap.
-Evidence: content/2026-12-17_github_noise-robust-flowmaps-config.md, content/2026-12-17_github_noise-robust-flowmaps-readme.md, content/2026-12-17_github_noise-robust-flowmaps-train-sbatch.md
+Evidence: https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/src/nrfm/config.py, https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/README.md, https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/scripts/train.sbatch
 
 ### Docs meet the same bar as code
 
 Eddy wants writing and documentation, READMEs included, held to the same standard as his code.
 That means short, plain and well organized, written for whoever has to read it.
-Evidence: content/2026-12-28_eddy_engineering-principles.md, content/2026-12-17_github_noise-robust-flowmaps-readme.md
+Evidence: content/2026-12-28_eddy_engineering-principles.md, https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/README.md
 
 ### Agent work should not waste tokens
 
@@ -59,28 +59,28 @@ Evidence: content/2026-12-29_x_agent-workspace.md
 ### Check ported code against the original
 
 When code is ported from a paper's official release, Eddy tests it against outputs of the official implementation itself, not against his own reading of the paper or code.
-Evidence: content/2026-12-17_github_noise-robust-flowmaps-test-imf-reference.md
+Evidence: https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/tests/test_imf_reference.py
 
 ### Refactors keep results identical, and old runs keep loading
 
 Eddy expects a refactor, layout change or upgrade to change no behavior: the same results, and earlier runs still usable.
 The tests in his public code guard less than that: they check that paths still resolve, that every entry point still starts and that an upgrade keeps a project's own files.
 Identical model outputs have been reported in the change itself, not guaranteed by a test, and nothing yet tests that old checkpoints still load.
-Evidence: https://github.com/eddykang06/noise-robust-flowmaps/commit/1fcb456c86a676396a566ed8ce13b31314908047, content/2026-12-17_github_noise-robust-flowmaps-test-layout.md, content/2026-12-06_github_research-interns-upgrade.md
+Evidence: https://github.com/eddykang06/noise-robust-flowmaps/commit/1fcb456c86a676396a566ed8ce13b31314908047, https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/tests/test_layout.py, https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/tests/upgrade.sh
 
 ### Every number and setting traces to its source
 
 Eddy wants each reported number traceable to the run log and the commit that produced it.
 Each config setting says where it came from: a paper, the paper's official code, the project itself, a guess, or a decision someone made.
 Results are audited this way before anyone reports them, and a made-up number, citation or run is never acceptable.
-Evidence: content/2026-12-06_github_research-interns-agents.md, content/2026-12-17_github_noise-robust-flowmaps-cifar10-yaml.md
+Evidence: https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/interns/AGENTS.md, https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/configs/cifar10.yaml
 
 ### Tools add little and leave your work alone
 
 Eddy wants a tool to change the project it serves as little as it can, and reversibly.
 A good tool keeps its files in one folder of its own, edits only the shared files it must, refuses to overwrite uncommitted work, and can be undone by reverting one commit.
 Agents working in a project leave unrelated uncommitted work alone.
-Evidence: content/2026-12-06_github_research-interns-readme.md, content/2026-12-06_github_research-interns-agents.md
+Evidence: https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/README.md, https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/interns/AGENTS.md
 
 ### Merged branches get deleted
 
@@ -91,7 +91,7 @@ Evidence: content/2026-12-29_eddy_git-footprint.md
 ### Cheap checks run before the cluster does
 
 Eddy gives a pipeline a fast local check, such as a smoke test against a stand-in for the cluster scheduler, before any real cluster job runs.
-Evidence: content/2026-12-06_github_research-interns-smoke.md
+Evidence: https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/tests/smoke.sh
 
 <!-- Possible first sections, to keep, rename or drop once real signals exist:
 ## Generative modeling research

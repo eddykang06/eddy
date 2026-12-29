@@ -22,7 +22,7 @@ consolidated across all of them.
 | `x`      | [x.com/eddykang06](https://x.com/eddykang06)                          | `OPINIONS.md`, `VOICE.md`   |
 | `site`   | [eddykang.com](https://eddykang.com), `/research`, `/projects`, `/resume` | all docs                |
 | `paper`  | [alphaXiv @eddy-kang](https://www.alphaxiv.org/@eddy-kang), Google Scholar | `RESEARCH.md`          |
-| `github` | [github.com/eddykang06](https://github.com/eddykang06): READMEs, release notes and the files `OPINIONS.md` or `TOOLS.md` cite | `TOOLS.md`, evidence in `OPINIONS.md` |
+| `github` | [github.com/eddykang06](https://github.com/eddykang06): READMEs and release notes; cite code files by commit-pinned link, not a copy | `TOOLS.md`, evidence in `OPINIONS.md` |
 | `eddy`   | Statements Eddy writes for this repo; dated items in `content/`, never ingested from elsewhere | `OPINIONS.md` |
 
 X posts need no sign-in or key. List new post ids from the logged-out profile
@@ -77,7 +77,6 @@ can read.
 ## First run
 
 The first run is a full pull of every external source, ignoring the dates of the
-items already seeded in `content/` (the `eddy` statement and the cited `github`
-files). Afterwards, Eddy reviews the new
+items already seeded in `content/` (the `eddy` statements). Afterwards, Eddy reviews the new
 `OPINIONS.md` and asks an agent which opinions look wrong, stale, too strong,
 contradictory or unfalsifiable, as Kun's OPINIONS.md post describes.

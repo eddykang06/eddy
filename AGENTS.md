@@ -8,7 +8,7 @@ the layout and how the skill reads it.
 - Only public material goes in this repo. No private messages, unpublished
   drafts, grades, or anything that needs a sign-in to read.
 - Do not invent Eddy's opinions, voice or workflows. Every statement in the
-  living docs traces to something public in `content/`, or is written by Eddy.
+  living docs traces to something public in `content/` or a commit-pinned public link, or is written by Eddy.
   Leave `TODO(eddy)` markers in place until Eddy fills them.
 - Scripts use Node 18+ built-ins only. Do not add a `package.json` or npm
   dependencies.
