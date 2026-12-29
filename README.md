@@ -32,7 +32,9 @@ Hi, I'm [Eddy](https://eddykang.com), a third-year undergraduate at Harvard
 working on machine learning, mostly diffusion and flow-based generative models.
 
 This repo is me, distilled: my knowledge, research, opinions, tools and voice,
-built from what I say, write and build in public. I give it to my agents as the
+built from what I say, write and build in public. The one exception is a short
+block of general voice traits in `VOICE.md` that I approved from my private
+writing; none of that writing is in this repo. I give it to my agents as the
 `/eddy` skill, so they can ask how I would approach a problem, apply my research
 methods and tools, or draft something the way I would write it. It is a work
 in progress that fills in as I go and as I take on more projects.
@@ -87,6 +89,8 @@ $ npx skills add eddykang06/eddy -g
 | `DISTILL.md`                 | The refresh runbook: sources, filters, watchdog and commit steps.          |
 | `scripts/pull-eddy.mjs`      | Incremental pull into a local cache. Node 18+, nothing from npm.           |
 | `scripts/build-manifest.mjs` | Rebuilds `content/MANIFEST.json`; `--check` fails when it is stale.        |
+| `scripts/seed-private.mjs`   | Cleans private writing into a folder outside the repo, for `VOICE.md`.     |
+| `scripts/check-private-leak.mjs` | Fails when 8 words in a row of that text are in any content git holds. |
 | `test/`                      | End-to-end check of the pull journey against a local server.               |
 | `assets/`                    | Images for this README.                                                    |
 
@@ -142,7 +146,8 @@ node scripts/pull-eddy.mjs --dir ./cache   # anywhere else
 Everything runs on Node 18 or newer with no npm packages; keep it that way.
 
 ```sh
-node --test                              # the gate: pull journey + manifest check
+node --test                              # the gate: pull journey, seed scripts, manifest check
+node scripts/check-private-leak.mjs      # the other gate, run after `git add` (AGENTS.md); public-only runs add --skip-if-empty
 node scripts/build-manifest.mjs          # after changing content/
 ```
 

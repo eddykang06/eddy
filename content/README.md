@@ -53,5 +53,6 @@ node scripts/build-manifest.mjs          # from the repo root
 node scripts/build-manifest.mjs --check  # fails if it is out of date
 ```
 
-Only public material belongs here. Never commit private messages, unpublished
+Only public material belongs here. Private writing that seeds `VOICE.md` never goes in `content/`; see "Private
+seed" in `../DISTILL.md`. Never commit private messages, unpublished
 drafts, grades or anything behind a sign-in.
