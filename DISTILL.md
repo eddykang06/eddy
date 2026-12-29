@@ -91,19 +91,22 @@ contradictory or unfalsifiable, as Kun's OPINIONS.md post describes.
 
 `VOICE.md` can also be seeded from Eddy's private writing. This is a separate
 lane from the public refresh, run by hand on the computer holding the private
-home, and it feeds only `VOICE.md`. Google's integration cannot limit a read in the call, so the crew lists Docs
-first and reads only owned, ticked ones; Gmail is not used. The daily refresh
-stays public-only until a private pass is approved.
+home, and it feeds only `VOICE.md`. Eddy chose Docs he owns that Drive last
+changed in 2025 or 2026; Gmail is not used. The daily refresh stays public-only
+until a private pass is approved.
 
 - **Private home.** `~/eddy-private` (or `$EDDY_PRIVATE`), outside any
-  Infinitary folder. Every script read and write is refused when the real path, links followed, is
-  inside a git repo or an Infinitary folder (temp, evidence, downloads).
-- **Sources.** `raw/`, named `<kind>-<year>-<id>.txt` (`.tex` for
-  papers), kind being `email`, `doc` or `paper`. Docs the Google integration
-  reads for Eddy (only ones he owns, after he ticks them by name on a card) go
-  straight into `raw/`; for exports or Overleaf zips, Eddy only saves the
-  native file there and the crew unpacks and renames inside the private home.
-  Sample about 150 items; later runs add items since the last run.
+  Infinitary folder. Every script read and write is refused when the real path,
+  links followed, is inside a git repo (bare ones too) or an Infinitary folder
+  (temp, evidence, downloads, hand-over).
+- **Sources.** `raw/`, named `<kind>-<year>-<id>.txt` (`.tex` for papers), kind
+  being `email`, `doc` or `paper`. The crew lists Docs with the Google
+  integration into `meta/` (names, ids, owners, dates; no bodies), picks about
+  150 owned ones last changed in 2025 or 2026 and skips drafts of text Eddy has
+  published. It reads each by id; every body passes through the crew's session
+  once and is written only into `raw/`, never into evidence, temp, hand-over or
+  download folders. Overleaf papers are skipped until a route lands files only
+  in the private home. Later runs add items since the last run.
 - **Clean.** `node scripts/seed-private.mjs` writes one file per item to
   `clean/` with kind, year and word count, stripping quotes, signatures,
   addresses and names (plus any listed in `names.txt`). It skips items already
@@ -130,5 +133,8 @@ stays public-only until a private pass is approved.
 - **Check.** `node --test` and `node scripts/check-private-leak.mjs` must pass
   before the commit, the leak check after `git add`. It fails when 8
   consecutive words of private text appear in staged files or in any commit's
-  files on any branch. With no private text it exits 2; a public-only run, such
+  files and commit and tag messages on any branch. With no private text it exits 2; a public-only run, such
   as a cloud refresh, passes `--skip-if-empty` explicitly.
+
+A hit in a published `content/` item means a Doc drafted that text: remove the
+Doc from `raw/` and `clean/`, never edit `content/`.

@@ -82,6 +82,14 @@ test('removes a quote that spans lines and a LaTeX author command written with s
   assert.match(paper, /We study flow matching/);
 });
 
+test('removes contact details written inside ordinary prose', () => {
+  const doc = clean('Write to ada@example.org or call +1 (617) 555-0142 about the plan, see https://example.org/x/y and visit 12 Oxford Street for the notes, then we start.', 'doc');
+  for (const gone of ['ada@', 'example', '555', 'https', 'Oxford'])
+    assert.ok(!doc.includes(gone), `${gone} should be stripped`);
+  assert.match(doc, /about the plan/);
+  assert.match(doc, /for the notes, then we start/);
+});
+
 test('a name signed on the sign-off line is removed from the body too', async (t) => {
   const dir = await home(t);
   await writeFile(join(dir, 'raw', 'email-2025-d4.txt'), 'I think zorbak made the key point about the sampler here.\n\nThanks, Zorbak\n');
@@ -193,6 +201,15 @@ test('leak check fails on text added in a merge commit alone and deleted later',
   });
   assert.equal(run.code, 1);
   assert.match(run.err, /VOICE\.md/);
+});
+
+test('leak check fails on private text that appears only in a commit message', async (t) => {
+  const r = await leak(t, async (git, put) => {
+    await put('README.md', 'public\n');
+    git('add', '.');
+    git('commit', '-q', '-m', EIGHT);
+  });
+  assert.equal(r.code, 1);
 });
 
 test('leak check exits 2 with no private text unless --skip-if-empty', async (t) => {

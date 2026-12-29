@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Fail when 8 consecutive words of private text appear in any file content git
- * holds: staged now, or in any commit on any branch (merge commits included).
+ * Fail when 8 consecutive words of private text appear in any file content,
+ * commit message or tag message git holds: staged now, or in any commit on any
+ * branch (merge commits included).
  *
  *   node scripts/check-private-leak.mjs [--home <dir>] [--skip-if-empty]
  *
@@ -60,7 +61,7 @@ export function findLeaks(priv, repo) {
     if (!/^\d+$/.test(size ?? '')) throw new Error(`git could not read object ${sha}: ${type}`);
     read++;
     const end = nl + 1 + Number(size);
-    if (type === 'blob' && [...grams(out.toString('utf8', nl + 1, end))].some((g) => priv.has(g))) hits.push(`${paths.get(sha)} (${sha.slice(0, 8)})`);
+    if (type !== 'tree' && [...grams(out.toString('utf8', nl + 1, end))].some((g) => priv.has(g))) hits.push(`${paths.get(sha) ?? type} (${sha.slice(0, 8)})`);
     at = end + 1;
   }
   if (read !== paths.size) throw new Error(`read ${read} of ${paths.size} git objects`);
