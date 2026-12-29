@@ -61,7 +61,8 @@ refresh runbook in the repo instead of in an outside automation.
 
 ## Quick start
 
-This is how I hand it to my agents. The pull needs Node 18 or newer.
+This is how I hand it to my agents. Installing needs Node for `npx`; the pull
+needs Python 3.9 or newer.
 
 ```sh
 # install for my agents (I install it globally)
@@ -87,10 +88,10 @@ $ npx skills add eddykang06/eddy -g
 | `content/`                   | Raw public ledger, one file per post, page, paper or repo.                 |
 | `content/MANIFEST.json`      | Path, id, date and sha256 of every content file, for incremental pulls.    |
 | `DISTILL.md`                 | The refresh runbook: sources, filters, watchdog and commit steps.          |
-| `scripts/pull-eddy.mjs`      | Incremental pull into a local cache. Node 18+, nothing from npm.           |
-| `scripts/build-manifest.mjs` | Rebuilds `content/MANIFEST.json`; `--check` fails when it is stale.        |
-| `scripts/seed-private.mjs`   | Cleans private writing into a folder outside the repo, for `VOICE.md`.     |
-| `scripts/check-private-leak.mjs` | Fails when 8 words in a row of that text are in any content git holds. |
+| `scripts/pull_eddy.py`       | Incremental pull into a local cache. Python 3.9+, standard library only.   |
+| `scripts/build_manifest.py`  | Rebuilds `content/MANIFEST.json`; `--check` fails when it is stale.        |
+| `scripts/seed_private.py`    | Cleans private writing into a folder outside the repo, for `VOICE.md`.     |
+| `scripts/check_private_leak.py` | Fails when 8 words in a row of that text are in any content git holds.  |
 | `test/`                      | End-to-end check of the pull journey against a local server.               |
 | `assets/`                    | Images for this README.                                                    |
 
@@ -106,7 +107,7 @@ $ npx skills add eddykang06/eddy -g
  | distill living docs |             | OPINIONS  VOICE  content/ |
  +---------------------+             +-------------+-------------+
                                                    |
-                  /eddy <question> ---> node pull-eddy.mjs (no LLM)
+                  /eddy <question> ---> python3 pull_eddy.py (no LLM)
                                                    |
                                                    v
                                      +---------------------------+
@@ -124,7 +125,7 @@ $ npx skills add eddykang06/eddy -g
 
 On `/eddy`, my agent:
 
-1. Downloads `scripts/pull-eddy.mjs` (raw GitHub, jsDelivr fallback) and runs
+1. Downloads `scripts/pull_eddy.py` (raw GitHub, jsDelivr fallback) and runs
    it with `--dir <cache>`.
 2. Reads the full cached `ENTRY.md`, `RESEARCH.md`, `TOOLS.md`, `OPINIONS.md`
    and `VOICE.md`.
@@ -137,25 +138,26 @@ refuses a download whose bytes do not match. Root docs are fetched every run
 and written only when they changed. No GitHub CLI or sign-in is needed.
 
 ```sh
-node scripts/pull-eddy.mjs                 # into ~/.cache/eddy
-node scripts/pull-eddy.mjs --dir ./cache   # anywhere else
+python3 scripts/pull_eddy.py                 # into ~/.cache/eddy
+python3 scripts/pull_eddy.py --dir ./cache   # anywhere else
 ```
 
 ## Development
 
-Everything runs on Node 18 or newer with no npm packages; keep it that way.
+Everything runs on Python 3.9 or newer with only the standard library; keep it
+that way. On Windows, type `python` where these commands say `python3`.
 
 ```sh
-node --test                              # the gate: pull journey, seed scripts, manifest check
-node scripts/check-private-leak.mjs      # the other gate, run after `git add` (AGENTS.md); public-only runs add --skip-if-empty
-node scripts/build-manifest.mjs          # after changing content/
+python3 -m unittest discover -s test     # the gate: pull journey, seed scripts, manifest check
+python3 scripts/check_private_leak.py    # the other gate, run after `git add` (AGENTS.md); public-only runs add --skip-if-empty
+python3 scripts/build_manifest.py        # after changing content/
 ```
 
 To try the skill's pull against a local copy, serve the repo with any static
-server (for example `python -m http.server 8000` in the repo root) and run:
+server (for example `python3 -m http.server 8000` in the repo root) and run:
 
 ```sh
-EDDY_PULL_BASE=http://localhost:8000 node scripts/pull-eddy.mjs --dir ./cache
+EDDY_PULL_BASE=http://localhost:8000 python3 scripts/pull_eddy.py --dir ./cache
 ```
 
 ## Contribution

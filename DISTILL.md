@@ -42,7 +42,7 @@ can read.
    by hand), fetch items published since the newest
    `created_at` already in `content/` for that source. Write one file per item
    following `content/README.md`. Re-ingesting an `id` replaces its file.
-2. **Rebuild the manifest.** `node scripts/build-manifest.mjs`.
+2. **Rebuild the manifest.** `python3 scripts/build_manifest.py`.
 3. **Distill opinions** into `OPINIONS.md`, merging new signals into existing
    opinions first and adding a new one only when it is truly new.
    - Keep durable opinions, principles, taste, values, critiques, predictions,
@@ -76,9 +76,10 @@ can read.
      never edit the seeded block.
    - Factual risk: a newly added opinion states something that looks wrong,
      or that the world has since made wrong.
-7. **Check and commit.** Run `node --test`, stage the run's changes, then run
-   the leak check as `AGENTS.md` says; a public-only run (cloud refresh) passes
-   `--skip-if-empty` explicitly. Then commit the run's changes in one commit.
+7. **Check and commit.** Run `python3 -m unittest discover -s test`, stage the
+   run's changes, then run the leak check as `AGENTS.md` says; a public-only
+   run (cloud refresh) passes `--skip-if-empty` explicitly. Then commit the
+   run's changes in one commit.
 
 ## First run
 
@@ -107,7 +108,7 @@ until a private pass is approved.
   once and is written only into `raw/`, never into evidence, temp, hand-over or
   download folders. Overleaf papers are skipped until a route lands files only
   in the private home. Later runs add items since the last run.
-- **Clean.** `node scripts/seed-private.mjs` writes one file per item to
+- **Clean.** `python3 scripts/seed_private.py` writes one file per item to
   `clean/` with kind, year and word count, stripping quotes, signatures and
   addresses. Names are removed reliably only from `names.txt` (one per line, in
   the private home) and, in mail, those found in the headers. Before cleaning,
@@ -133,7 +134,8 @@ until a private pass is approved.
 
   A public refresh leaves the block alone except the header's `Public sample`
   count and years. A test checks this form.
-- **Check.** `node --test` and `node scripts/check-private-leak.mjs` must pass
+- **Check.** `python3 -m unittest discover -s test` and
+  `python3 scripts/check_private_leak.py` must pass
   before the commit, the leak check after `git add`. It fails when 8
   consecutive words of private text appear in staged files or in any commit's
   files and commit and tag messages on any branch. With no private text it exits 2; a public-only run, such
