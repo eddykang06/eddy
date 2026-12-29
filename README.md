@@ -57,10 +57,6 @@ What is the same as `kun`: a thin skill, a pull script with no LLM in it, the
 since research is most of Eddy's public work, and `DISTILL.md` keeps the
 refresh runbook in the repo instead of in an outside automation.
 
-The house style from my former `research.sty` repo (code, git, plots and the
-project notebook) now lives in `/eddy`, in the "Solving a task" section of
-`ENTRY.md`, so my agents call `/eddy` for that work.
-
 ## Quick start
 
 This is how I hand it to my agents. The pull needs Node 18 or newer.
