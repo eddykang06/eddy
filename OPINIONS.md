@@ -8,8 +8,8 @@ sparse.
 _Last updated: 2026-12-29 (Engineering and code only)_
 _Latest source window: Eddy's statement of 2026-12-28; public code through 2026-12-17_
 
-<!-- TODO(eddy): empty until the first distillation run (DISTILL.md). Do not
-fill it by hand from memory: every opinion here should trace to something you
+<!-- TODO(eddy): everything except "Engineering and code" is empty until the
+first distillation run (DISTILL.md). Do not fill it by hand from memory: every opinion here should trace to something you
 said or wrote in public. -->
 
 ## How to read and maintain this file
@@ -55,15 +55,18 @@ path builds data, trains, samples and evaluates for every choice. In
 noise-robust-flowmaps the flow map and corruption are "each chosen by config
 alone"; each component is picked by name, so a new dataset is one module plus
 one registry line; dotted `key=value` overrides and one `train.sbatch` run any
-command; and the clean-only baseline is one flag, `data.keep_noisy=false`.
+command (an override containing a space or comma belongs in a config file, as
+`train.sbatch` says); and the clean-only baseline is one flag,
+`data.keep_noisy=false`.
 Evidence: [test_swap.py](content/2026-12-17_github_noise-robust-flowmaps-test-swap.md), [dataset registry](content/2026-12-17_github_noise-robust-flowmaps-datasets.md), [config overrides](content/2026-12-17_github_noise-robust-flowmaps-config.md)
 
 ### Hydra manages machine learning projects that use a cluster
 
 Eddy wants Hydra for "all" of his machine learning projects that need a
-cluster, and names [njwfish/big_things](https://github.com/njwfish/big_things)
-as "a great example". That repository is not his; it is the model he points
-to. noise-robust-flowmaps predates this rule and uses its own YAML loader with
+cluster, and names njwfish/big_things as "a great example". That repository is
+not his, and it is not publicly readable (its GitHub page and API answer 404
+without a sign-in), so it is the model he points to, not a link a reader can
+open. noise-robust-flowmaps predates this rule and uses its own YAML loader with
 dotted overrides, one file per whole setup, rather than Hydra; moving it over
 has not been asked for.
 Evidence: [his statement](content/2026-12-28_eddy_engineering-principles.md), [noise-robust-flowmaps config loader](content/2026-12-17_github_noise-robust-flowmaps-config.md)
@@ -73,7 +76,9 @@ Evidence: [his statement](content/2026-12-28_eddy_engineering-principles.md), [n
 Keeping pipelines and code general "enables reproducibility and easy iteration
 on experiments". In noise-robust-flowmaps the run id hashes everything training
 reads, so rerunning a command resumes the same run, and the clean-only baseline
-is one override away.
+is one override away. The id hashes the selected config fields, not code or data
+bytes, and resuming needs the existing checkpoint in the same run directory and
+the original process count.
 Evidence: [run id in config.py](content/2026-12-17_github_noise-robust-flowmaps-config.md), [README, Outputs](content/2026-12-17_github_noise-robust-flowmaps-readme.md), [train.sbatch](content/2026-12-17_github_noise-robust-flowmaps-train-sbatch.md)
 
 ### Docs follow the same style
@@ -92,11 +97,14 @@ Evidence: [test_imf_reference.py](content/2026-12-17_github_noise-robust-flowmap
 
 ### Refactors keep results identical, and old runs keep loading
 
-A layout change or upgrade should change no behavior, and a test says so.
-noise-robust-flowmaps checks that its package layout change resolves the same
-paths and starts every script; research-interns tests upgrades from earlier
-releases. Inferred from code; Eddy confirmed it.
-Evidence: [test_layout.py](content/2026-12-17_github_noise-robust-flowmaps-test-layout.md), [research-interns upgrade test](content/2026-12-06_github_research-interns-upgrade.md)
+A layout change or upgrade should change no behavior, and a test says so. The
+tests check less than the claim: noise-robust-flowmaps checks that its package
+layout change resolves the same paths and starts every script, and
+research-interns tests that upgrades keep the project's files. Neither checks
+model output or old checkpoints; the cleanup commit that moved a sampler reports
+"outputs bitwise identical" as a result, not a test guarantee. Inferred from
+code; Eddy confirmed it.
+Evidence: [cleanup commit 1fcb456](https://github.com/eddykang06/noise-robust-flowmaps/commit/1fcb456c86a676396a566ed8ce13b31314908047), [test_layout.py](content/2026-12-17_github_noise-robust-flowmaps-test-layout.md), [research-interns upgrade test](content/2026-12-06_github_research-interns-upgrade.md)
 
 ### Every number and setting traces to its source
 
@@ -109,9 +117,11 @@ Evidence: [research-interns agent rules](content/2026-12-06_github_research-inte
 
 ### Tools add little and leave your work alone
 
-A tool Eddy builds adds one folder to a project, refuses to run over
-uncommitted changes, preserves unrelated uncommitted work, and is undone by
-reverting one commit. Inferred from code; Eddy confirmed it.
+A tool should change a project as little as it can, and reversibly. As the
+example, research-interns adds one folder, `interns/`, edits `.gitignore`,
+refuses to install over uncommitted changes in `interns/`, and an update is
+undone by reverting one commit; its agent rules also preserve unrelated
+uncommitted work. Inferred from code; Eddy confirmed it.
 Evidence: [research-interns README](content/2026-12-06_github_research-interns-readme.md), [research-interns agent rules](content/2026-12-06_github_research-interns-agents.md)
 
 ### Cheap checks run before the cluster does

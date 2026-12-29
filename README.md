@@ -37,8 +37,9 @@ ask how I would approach a problem, apply my research methods and tools, or
 draft something the way I would write it.
 
 > **Status: scaffold.** The structure is in place, but the living docs are
-> templates marked `TODO(eddy)`, `content/` is empty, no refresh job runs yet,
-> and the repo is not published. The install command and pull script below
+> templates marked `TODO(eddy)` apart from the "Engineering and code" section
+> of `OPINIONS.md`, `content/` holds only that section's source statement and
+> cited code files, no refresh job runs yet, and the repo is not published. The install command and pull script below
 > assume it will live at `github.com/eddykang06/eddy`.
 
 ## Where this comes from

@@ -1,7 +1,7 @@
 ---
 source: github
 id: "eddykang06/research-interns/tests/upgrade.sh"
-url: "https://github.com/eddykang06/research-interns/blob/main/tests/upgrade.sh"
+url: "https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/tests/upgrade.sh"
 created_at: "2026-12-06T00:00:00Z"
 type: file
 title: "research-interns: tests/upgrade.sh"
@@ -187,4 +187,30 @@ project nogit; "$T/copy/install" > /dev/null
 
 echo "upgrade test passed ($(wc -w <<< "$RELEASES") releases)"
 
+````
+
+The file above is copied from research-interns under its license, whose notice is kept here unchanged:
+
+````
+MIT License
+
+Copyright (c) 2026 research-interns contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ````
