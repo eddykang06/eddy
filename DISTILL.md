@@ -108,9 +108,12 @@ until a private pass is approved.
   download folders. Overleaf papers are skipped until a route lands files only
   in the private home. Later runs add items since the last run.
 - **Clean.** `node scripts/seed-private.mjs` writes one file per item to
-  `clean/` with kind, year and word count, stripping quotes, signatures,
-  addresses and names (plus any listed in `names.txt`). It skips items already
-  cleaned and uses no AI model.
+  `clean/` with kind, year and word count, stripping quotes, signatures and
+  addresses. Names are removed reliably only from `names.txt` (one per line, in
+  the private home) and, in mail, those found in the headers. Before cleaning,
+  build `names.txt` from all of `raw/`, for example capitalized words that never
+  appear lowercase, and review them only in the private home. It skips items
+  already cleaned and uses no AI model.
   If a run is interrupted, a half-written file in `clean/` would be skipped as
   done: delete `clean/` and rerun, which redoes every item from `raw/`.
 - **Draft traits** per `VOICE.md` section: mail to short-form, Docs to common
