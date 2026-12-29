@@ -25,6 +25,12 @@ consolidated across all of them.
 | `github` | [github.com/eddykang06](https://github.com/eddykang06): READMEs, release notes and the files `OPINIONS.md` or `TOOLS.md` cite | `TOOLS.md`, evidence in `OPINIONS.md` |
 | `eddy`   | Statements Eddy writes for this repo; dated items in `content/`, never ingested from elsewhere | `OPINIONS.md` |
 
+X posts need no sign-in or key. List new post ids from the logged-out profile
+page in a browser, then read each post's exact text from
+`https://publish.x.com/oembed?url=https://x.com/eddykang06/status/<id>`. The
+id gives `created_at`: `(id >> 22) + 1288834974657` is milliseconds since
+1970. Replies need a sign-in, so they are left out.
+
 LinkedIn is left out: it needs a sign-in, and this repo only holds what anyone
 can read.
 
