@@ -50,6 +50,12 @@ Eddy expects agents working for him to treat tokens as a cost and spend only wha
 He states it as a rule for all agent work, not a setting for one project.
 Evidence: content/2026-12-29_eddy_token-efficiency.md
 
+### A coordinated agent workspace is worth recommending
+
+Eddy does his engineering through an agent workspace and recommends that setup to others.
+What he values is a workflow made efficient and low friction, with a lead agent that coordinates several projects at once.
+Evidence: content/2026-12-29_x_agent-workspace.md
+
 ### Check ported code against the original
 
 When code is ported from a paper's official release, Eddy tests it against outputs of the official implementation itself, not against his own reading of the paper or code.

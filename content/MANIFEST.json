@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T06:16:56.313Z",
+  "updated_at": "2026-12-29T18:25:57.252Z",
   "files": [
     {
       "created_at": "2026-12-06T00:00:00Z",
@@ -106,6 +106,13 @@
       "path": "content/2026-12-29_eddy_token-efficiency.md",
       "sha256": "7e49ea75e3b20622871c81d16ce2b3c0189193ecab221ef07ebbd9039eca1017",
       "source": "eddy"
+    },
+    {
+      "created_at": "2026-12-29T18:20:02Z",
+      "id": "2137976953789448228",
+      "path": "content/2026-12-29_x_agent-workspace.md",
+      "sha256": "5abb96d29b4b5e8084b6bb3a7a7f5c6c0b6bd53c4e72c14fc33c9c2884e730b6",
+      "source": "x"
     }
   ]
 }
