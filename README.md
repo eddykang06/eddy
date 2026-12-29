@@ -62,6 +62,10 @@ What is the same as `kun`: a thin skill, a pull script with no LLM in it, the
 since research is most of Eddy's public work, and `DISTILL.md` keeps the
 refresh runbook in the repo instead of in an outside automation.
 
+The house style from my former `research.sty` repo (code, git, plots and the
+project notebook) now lives in `/eddy`, in the "Solving a task" section of
+`ENTRY.md`, so agents call `/eddy` for that work.
+
 ## Quick start
 
 Once the repo is public on GitHub:
@@ -82,7 +86,7 @@ $ npx skills add eddykang06/eddy -g
 | Path                         | What it is for                                                             |
 | ---------------------------- | -------------------------------------------------------------------------- |
 | `skills/eddy/SKILL.md`       | The installable skill. Thin on purpose: pull, read, follow `ENTRY.md`.      |
-| `ENTRY.md`                   | How an agent answers as Eddy: which file to use for which kind of ask.     |
+| `ENTRY.md`                   | How an agent answers as Eddy: which file to use for which kind of ask, and the Code, Plots and Notebook house style. |
 | `RESEARCH.md`                | Papers and research directions, and when each is relevant.                 |
 | `TOOLS.md`                   | Public tools and code Eddy built, and how to run them.                     |
 | `OPINIONS.md`                | Compact map of Eddy's durable viewpoints, with sparse evidence links.      |

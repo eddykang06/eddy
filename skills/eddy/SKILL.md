@@ -3,6 +3,8 @@ name: eddy
 description: >
   Summon Eddy Kang to help with research and building.
   Use on /eddy or when asked how Eddy thinks, researches, builds, or writes.
+  Also use when writing, checking or reviewing research code, commits and
+  pull requests, making plots, or keeping a project notebook.
 user-invocable: true
 metadata:
   short-description: "Summon Eddy to help with research and building."
