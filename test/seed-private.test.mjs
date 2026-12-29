@@ -10,7 +10,7 @@ import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { assertPrivate, seed } from '../scripts/seed-private.mjs';
+import { assertPrivate, clean, seed } from '../scripts/seed-private.mjs';
 
 // Private fixtures live under the home folder, not tmpdir(), which may sit
 // under an Infinitary folder that the real rule forbids.
@@ -72,6 +72,16 @@ test('cleans one file per item, keeping the author text and dropping quotes, sig
   assert.match(await out('doc-2023-d1.md'), /Hello everyone is how the talk opens[\s\S]*notes continue/);
 });
 
+test('removes a quote that spans lines and a LaTeX author command written with spaces', () => {
+  const doc = clean('He said "the first line\nand the second line" and moved on, so we kept going.', 'doc');
+  assert.ok(!/first line|second line/.test(doc));
+  assert.match(doc, /moved on/);
+  const tex = '\\begin{document}\n\\author  [1] {Ada Lovelace}\n\\thanks {Byron}\nWe study flow matching here.\n';
+  const paper = clean(tex, 'paper');
+  assert.ok(!/Ada|Lovelace|Byron/.test(paper));
+  assert.match(paper, /We study flow matching/);
+});
+
 test('a name signed on the sign-off line is removed from the body too', async (t) => {
   const dir = await home(t);
   await writeFile(join(dir, 'raw', 'email-2025-d4.txt'), 'I think zorbak made the key point about the sampler here.\n\nThanks, Zorbak\n');
@@ -127,6 +137,9 @@ test('private paths are refused inside git repos and Infinitary folders, links f
   await rm(join(repo, 'inside', 'gone'), { recursive: true });
   await assert.rejects(seed(dir), /git repo/);
   assert.deepEqual(await readdir(join(repo, 'inside')), []);
+  const bare = join(base, 'bare.git');
+  execFileSync('git', ['init', '-q', '--bare', bare]);
+  assert.throws(() => assertPrivate(join(bare, 'new', 'file.txt')), /git repo/);
   await mkdir(join(base, 'Infinitary', 'evidence'), { recursive: true });
   assert.throws(() => assertPrivate(join(base, 'Infinitary', 'evidence')), /Infinitary folder/);
 });
@@ -190,6 +203,18 @@ test('leak check exits 2 with no private text unless --skip-if-empty', async (t)
   assert.equal(run('--skip-if-empty').status, 0);
 });
 
+test('leak check reports a staged leak even when a submodule entry is staged before it', async (t) => {
+  const r = await leak(t, async (git, put) => {
+    await put('README.md', 'public\n');
+    commit(git, 'base');
+    git('update-index', '--add', '--cacheinfo', '160000,1111111111111111111111111111111111111111,a-sub');
+    await put('b.txt', `${EIGHT}\n`);
+    git('add', 'b.txt');
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /b\.txt/);
+});
+
 // The approved block in VOICE.md (DISTILL.md "Private seed"): between
 // <!-- seeded:start --> and <!-- seeded:end -->, one header line with the
 // total count and years, then plain trait lines with no quotes.
@@ -202,7 +227,9 @@ export function seededProblems(text) {
   const [header, ...traits] = block[1].split('\n').filter((l) => l.trim());
   const problems = [];
   if (!/^_Seeded from private writing: \d+ items, 20\d\d-20\d\d; approved by Eddy\. Public sample: (none yet|\d+ items, 20\d\d-20\d\d)\._$/.test(header)) problems.push('header');
-  for (const l of traits) if (!/^- [^"“”]+$/.test(l)) problems.push(`trait: ${l}`);
+  // Plain: one sentence of letters and basic punctuation, so no quote, digit,
+  // link, address or markup can carry private text into the public repo.
+  for (const l of traits) if (l.length > 160 || !/^- (?:[A-Za-z,;.\- ]|(?<=[A-Za-z])'(?=[A-Za-z]))+$/.test(l)) problems.push(`trait: ${l}`);
   return problems;
 }
 
@@ -216,5 +243,8 @@ test('VOICE.md carries the approved seeded header and quote-free traits', async 
   assert.deepEqual(seededProblems(`${header}\n<!-- seeded:start -->`), ['markers']);
   assert.deepEqual(seededProblems(wrap('')), ['header']);
   assert.equal(seededProblems(wrap(`${header}\n- Opens with "so".`)).length, 1);
+  for (const bad of ['Opens with so in 2019.', 'Links to a.edu/x.', 'Uses `code`.', "Says 'so' often.", '**Bold** claim.', `Long ${'word '.repeat(40)}.`])
+    assert.equal(seededProblems(wrap(`${header}\n- ${bad}`)).length, 1, bad);
+  assert.deepEqual(seededProblems(wrap(`${header}\n- Doesn't hedge; states the result first, then why.`)), []);
   assert.equal(seededProblems(wrap(`${header.replace('none yet', 'x')}`)).length, 1);
 });

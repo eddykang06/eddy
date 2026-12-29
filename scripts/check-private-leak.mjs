@@ -46,18 +46,24 @@ export function findLeaks(priv, repo) {
     if (sha) paths.set(sha, p.join(' '));
   }
   for (const l of git(['ls-files', '-s']).toString().split('\n')) {
-    const m = /^\d+ ([0-9a-f]{40}) \d\t(.+)$/.exec(l);
-    if (m) paths.set(m[1], m[2]);
+    const m = /^(\d+) ([0-9a-f]{40}) \d\t(.+)$/.exec(l);
+    if (m && m[1] !== '160000') paths.set(m[2], m[3]);
   }
   const out = git(['cat-file', '--batch'], [...paths.keys()].join('\n') + '\n');
   const hits = [];
+  let read = 0;
   for (let at = 0; at < out.length; ) {
     const nl = out.indexOf('\n', at);
     const [sha, type, size] = out.toString('latin1', at, nl).split(' ');
+    // A missing or malformed entry would otherwise skip content silently and
+    // report a clean result for text that was never read.
+    if (!/^\d+$/.test(size ?? '')) throw new Error(`git could not read object ${sha}: ${type}`);
+    read++;
     const end = nl + 1 + Number(size);
     if (type === 'blob' && [...grams(out.toString('utf8', nl + 1, end))].some((g) => priv.has(g))) hits.push(`${paths.get(sha)} (${sha.slice(0, 8)})`);
     at = end + 1;
   }
+  if (read !== paths.size) throw new Error(`read ${read} of ${paths.size} git objects`);
   return hits;
 }
 

@@ -90,13 +90,13 @@ contradictory or unfalsifiable, as Kun's OPINIONS.md post describes.
 ## Private seed
 
 `VOICE.md` can also be seeded from Eddy's private writing. This is a separate
-lane from the public refresh, run by hand on eddykang, and it feeds only
-`VOICE.md`. Google's integration cannot limit a read in the call, so the crew lists Docs
+lane from the public refresh, run by hand on the computer holding the private
+home, and it feeds only `VOICE.md`. Google's integration cannot limit a read in the call, so the crew lists Docs
 first and reads only owned, ticked ones; Gmail is not used. The daily refresh
 stays public-only until a private pass is approved.
 
-- **Private home.** `C:\Users\eddyk\eddy-private` (or `$EDDY_PRIVATE`). Every
-  script read and write is refused when the real path, links followed, is
+- **Private home.** `~/eddy-private` (or `$EDDY_PRIVATE`), outside any
+  Infinitary folder. Every script read and write is refused when the real path, links followed, is
   inside a git repo or an Infinitary folder (temp, evidence, downloads).
 - **Sources.** `raw/`, named `<kind>-<year>-<id>.txt` (`.tex` for
   papers), kind being `email`, `doc` or `paper`. Docs the Google integration
@@ -114,8 +114,9 @@ stays public-only until a private pass is approved.
   patterns and long-form, papers to academic long-form. Mark a trait current
   only if it appears in items from 2025 or later.
 - **Review.** Show the traits with their private excerpts to Eddy on a card
-  only. Commit only approved traits, in general words with no quotes, names,
-  topics or facts, in one block in `VOICE.md`:
+  only. Commit only approved traits: general words with no names, topics or
+  facts, each one plain sentence of letters and basic punctuation (a test
+  enforces it: no quotes, digits, links or markup), in one block in `VOICE.md`:
 
   ```
   <!-- seeded:start -->

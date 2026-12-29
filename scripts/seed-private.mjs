@@ -28,7 +28,7 @@ export const resolveHome = (argv = process.argv.slice(2), env = process.env) => 
 };
 
 // Every private read and write goes through this: the real path, links
-// followed, must be outside git working trees and Infinitary's own folders
+// followed, must be outside git working trees, bare repositories and Infinitary's own folders
 // (temp, evidence, downloads), which the app keeps. A path not yet created is
 // judged by its nearest existing folder, and a dangling link by its target. A
 // link chain that does not resolve within 40 hops is refused.
@@ -44,7 +44,8 @@ export function assertPrivate(path) {
   }
   const real = realpathSync(near);
   for (let d = real; ; d = dirname(d)) {
-    if (existsSync(join(d, '.git'))) throw new Error(`private path is inside a git repo: ${real}`);
+    const bare = ['HEAD', 'objects', 'refs'].every((n) => existsSync(join(d, n)));
+    if (existsSync(join(d, '.git')) || bare) throw new Error(`private path is inside a git repo: ${real}`);
     if (dirname(d) === d) break;
   }
   if (/[\\/]infinitary[\\/]/i.test(`${real}/`))
@@ -54,7 +55,7 @@ export function assertPrivate(path) {
 
 // Removes the braced argument of author-like commands, nested braces included,
 // e.g. \author{Ada \thanks{...}}, which a plain [^}]* match would cut short.
-const AUTHOR = /\\(?:author|affil|affiliation|thanks|email|institute|address)\*?(?:\[[^\]]*\])?\{/;
+const AUTHOR = /\\(?:author|affil|affiliation|thanks|email|institute|address)\*?\s*(?:\[[^\]]*\]\s*)?\{/;
 function dropAuthors(t) {
   for (let m = AUTHOR.exec(t); m; m = AUTHOR.exec(t)) {
     let depth = 1, j = m.index + m[0].length;
@@ -93,12 +94,12 @@ function mail(raw) {
   return { text, names: [...names] };
 }
 
-// Every kind: quoted passages, contact details and proper names. A capitalised
+// Every kind: quoted passages (which may span lines), contact details and proper names. A capitalised
 // word after a lowercase word or comma is taken for a name and removed;
 // sentence-initial words and all-caps acronyms stay.
 function scrub(text, names) {
   let t = text
-    .replace(/"[^"\n]{3,}"|“[^”]{3,}”/g, ' ')
+    .replace(/"[^"]{3,1500}"|“[^”]{3,1500}”/g, ' ')
     .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, ' ')
     .replace(/\b(https?:\/\/|www\.)\S+/g, ' ')
     .replace(/\+?\d[\d\s().-]{7,}\d/g, ' ')
