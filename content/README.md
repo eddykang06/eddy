@@ -44,13 +44,13 @@ The item's text, as published.
 ## MANIFEST.json
 
 `MANIFEST.json` lists every content file with `path`, `source`, `id`,
-`created_at` and `sha256` of the file's bytes. Consumers (`scripts/pull-eddy.mjs`)
+`created_at` and `sha256` of the file's bytes. Consumers (`scripts/pull_eddy.py`)
 download only files whose hash changed and delete files the manifest no
 longer lists. Rebuild it after any change here:
 
 ```sh
-node scripts/build-manifest.mjs          # from the repo root
-node scripts/build-manifest.mjs --check  # fails if it is out of date
+python3 scripts/build_manifest.py          # from the repo root
+python3 scripts/build_manifest.py --check  # fails if it is out of date
 ```
 
 Only public material belongs here. Private writing that seeds `VOICE.md` never goes in `content/`; see "Private

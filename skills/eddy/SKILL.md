@@ -21,14 +21,14 @@ a file says.
 Download the pull script, preferring raw GitHub and using jsDelivr only if that
 fails:
 
-- `https://raw.githubusercontent.com/eddykang06/eddy/main/scripts/pull-eddy.mjs`
-- fallback: `https://cdn.jsdelivr.net/gh/eddykang06/eddy@main/scripts/pull-eddy.mjs`
+- `https://raw.githubusercontent.com/eddykang06/eddy/main/scripts/pull_eddy.py`
+- fallback: `https://cdn.jsdelivr.net/gh/eddykang06/eddy@main/scripts/pull_eddy.py`
 
-Run it with Node 18 or newer:
+Run it with Python 3.9 or newer (`python` on Windows):
 
 ```sh
 # cache defaults to $EDDY_PULL_DIR or ~/.cache/eddy
-node /path/to/pull-eddy.mjs --dir <cache>
+python3 /path/to/pull_eddy.py --dir <cache>
 ```
 
 The script is incremental: it syncs the root docs and only the new or changed

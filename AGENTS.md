@@ -14,10 +14,11 @@ the layout and how the skill reads it.
   link, is written by Eddy, or, in `VOICE.md` only, is a style trait from Eddy's
   private writing that Eddy approved, worded without quotes, names or facts from
   it. Leave `TODO(eddy)` markers in place until Eddy fills them.
-- Scripts use Node 18+ built-ins only. Do not add a `package.json` or npm
-  dependencies.
-- After changing anything in `content/`, run `node scripts/build-manifest.mjs`.
-- Gate: `node --test` and `node scripts/check-private-leak.mjs` must pass before
-  every commit, the leak check after `git add` so it sees staged bytes. It fails
-  when there is no private folder; a public-only run says so with
-  `node scripts/check-private-leak.mjs --skip-if-empty`.
+- Scripts use the Python 3.9+ standard library only. Do not add a
+  `requirements.txt`, `pyproject.toml` or pip dependencies.
+- After changing anything in `content/`, run `python3 scripts/build_manifest.py`.
+- Gate: `python3 -m unittest discover -s test` and
+  `python3 scripts/check_private_leak.py` must pass before every commit, the
+  leak check after `git add` so it sees staged bytes. It fails when there is no
+  private folder; a public-only run says so with
+  `python3 scripts/check_private_leak.py --skip-if-empty`.
