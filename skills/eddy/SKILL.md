@@ -48,7 +48,7 @@ Read the full local copies of:
 - `<cache>/VOICE.md`
 
 When an answer needs Eddy's actual words, open only the matching files under
-`<cache>/content/`; never load the whole folder into context.
+`<cache>/content/`. Never load the whole folder into context.
 
 ## 3. Answer
 

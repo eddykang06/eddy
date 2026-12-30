@@ -1,7 +1,7 @@
 # DISTILL.md
 
 The runbook for refreshing this distillation. Kun Chen runs the equivalent for
-`kun` as a daily automation outside the kun repo; keeping it here means any agent
+`kun` as a daily automation outside the kun repo. Keeping it here means any agent
 or scheduled job pointed at this file can run it.
 
 It follows the process in Kun's posts
@@ -14,7 +14,7 @@ which agent or job runs it. Nothing is scheduled yet. -->
 
 ## Sources
 
-Only public material. Each source is synced separately; opinions are
+Only public material. Each source is synced separately, and opinions are
 consolidated across all of them.
 
 | `source` | Where                                                                 | Feeds                       |
@@ -22,8 +22,8 @@ consolidated across all of them.
 | `x`      | [x.com/eddykang06](https://x.com/eddykang06)                          | `OPINIONS.md`, `VOICE.md`   |
 | `site`   | [eddykang.com](https://eddykang.com), `/research`, `/projects`, `/resume` | all docs                |
 | `paper`  | [alphaXiv @eddy-kang](https://www.alphaxiv.org/@eddy-kang), Google Scholar | `RESEARCH.md`          |
-| `github` | [github.com/eddykang06](https://github.com/eddykang06): READMEs and release notes; cite code files by commit-pinned link, not a copy | `TOOLS.md`, evidence in `OPINIONS.md` |
-| `eddy`   | Statements Eddy writes for this repo; dated items in `content/`, never ingested from elsewhere | `OPINIONS.md` |
+| `github` | [github.com/eddykang06](https://github.com/eddykang06): READMEs and release notes, with code files cited by commit-pinned link, not a copy | `TOOLS.md`, evidence in `OPINIONS.md` |
+| `eddy`   | Statements Eddy writes for this repo, as dated items in `content/`, never ingested from elsewhere | `OPINIONS.md` |
 
 X posts need no sign-in or key. List new post ids from the logged-out profile
 page in a browser, then read each post's exact text from
@@ -55,29 +55,29 @@ can read.
      His exact words stay in `content/`, which the `Evidence:` line points to.
    - Follow the layout of Kun's
      [`OPINIONS.md`](https://github.com/kunchenguid/kun/blob/main/OPINIONS.md):
-     a `###` heading states the opinion as a claim; under it, one sentence per
-     line gives the belief, the reason and any caveat; an `Evidence:` line
+     a `###` heading states the opinion as a claim. Under it, one sentence per
+     line gives the belief, the reason and any caveat, and an `Evidence:` line
      ends it with one to three links or `content/` paths, not every mention.
    - Do not overfit to throwaway replies, jokes or posts that lack context.
    - After merging, ask whether the current sections are still the clearest
      grouping, and reorganize if not.
 4. **Distill voice** into `VOICE.md`. Change it only when a new pattern is
-   observed; otherwise update just its `Last updated` and source window lines.
+   observed. Otherwise update just its `Last updated` and source window lines.
    Keep the seeded block's header (except its `Public sample` count and years)
-   and trait lines as they are; only a private seed run changes those.
+   and trait lines as they are. Only a private seed run changes those.
    A public run updates only that count and those years.
 5. **Refresh** `RESEARCH.md` from `paper` and `site` items and `TOOLS.md` from
    `github` items.
-6. **Watchdog.** Do not silently edit these cases; report them to Eddy:
+6. **Watchdog.** Do not silently edit these cases. Report them to Eddy:
    - Drift: a new item contradicts or materially refines an existing opinion.
      Show the old sentence, the new evidence and a suggested action (stale,
      contextual, or a changed mind).
-   - Seeded conflict: a public item contradicts a seeded trait. Report it;
-     never edit the seeded block.
+   - Seeded conflict: a public item contradicts a seeded trait. Report it
+     and never edit the seeded block.
    - Factual risk: a newly added opinion states something that looks wrong,
      or that the world has since made wrong.
 7. **Check and commit.** Run `python3 -m unittest discover -s test`, stage the
-   run's changes, then run the leak check as `AGENTS.md` says; a public-only
+   run's changes, then run the leak check as `AGENTS.md` says. A public-only
    run (cloud refresh) passes `--skip-if-empty` explicitly. Then commit the
    run's changes in one commit.
 
@@ -102,10 +102,10 @@ until a private pass is approved.
   (temp, evidence, downloads, hand-over).
 - **Sources.** `raw/`, named `<kind>-<year>-<id>.txt` (`.tex` for papers), kind
   being `email`, `doc` or `paper`. The crew lists Docs with the Google
-  integration into `meta/` (names, ids, owners, dates; no bodies), picks about
+  integration into `meta/` (names, ids, owners and dates, no bodies), picks about
   150 owned ones last changed in 2025 or 2026 and skips drafts of text Eddy has
   published. Sent mail is listed with the Google integration (`in:sent`, own
-  messages only) and read the same way into `email-*` files. It reads each by id; every body passes through the crew's session
+  messages only) and read the same way into `email-*` files. It reads each by id. Every body passes through the crew's session
   once and is written only into `raw/`, never into evidence, temp, hand-over or
   download folders. Overleaf papers are skipped until a route lands files only
   in the private home. Later runs add items since the last run.
@@ -139,10 +139,10 @@ until a private pass is approved.
   `python3 scripts/check_private_leak.py` must pass
   before the commit, the leak check after `git add`. It fails when 8
   consecutive words of private text appear in staged files or in any commit's
-  files and commit and tag messages on any branch. With no private text it exits 2; a public-only run, such
+  files and commit and tag messages on any branch. With no private text it exits 2. A public-only run, such
   as a cloud refresh, passes `--skip-if-empty` explicitly.
 
 Remove a Doc from `raw/` and `clean/` only when every 8-word run it shares with
-the repo also appears in a published `content/` item (a Doc drafted that text);
-never edit `content/`. Any other hit, such as in a living doc or a kept draft
+the repo also appears in a published `content/` item (a Doc drafted that text).
+Never edit `content/`. Any other hit, such as in a living doc or a kept draft
 branch, is a leak: fix it at its source.
