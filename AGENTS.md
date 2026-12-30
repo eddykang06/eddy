@@ -20,5 +20,5 @@ the layout and how the skill reads it.
 - Gate: `python3 -m unittest discover -s test` and
   `python3 scripts/check_private_leak.py` must pass before every commit, the
   leak check after `git add` so it sees staged bytes. It fails when there is no
-  private folder; a public-only run says so with
+  private folder. A public-only run says so with
   `python3 scripts/check_private_leak.py --skip-if-empty`.

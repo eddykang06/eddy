@@ -4,7 +4,7 @@ Eddy Kang's papers and research directions. Use this file to answer research
 questions with what Eddy actually found, and to point people to the paper.
 
 Kun's distillation has no equivalent file because Kun's public work is mostly
-software; a researcher's main output is papers, so they get their own map here.
+software. A researcher's main output is papers, so they get their own map here.
 
 _Last updated: never (scaffold)_
 
