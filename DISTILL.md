@@ -9,8 +9,29 @@ It follows the process in Kun's posts
 and
 [Everyone Should Have an OPINIONS.md](https://kunchenguid.substack.com/p/everyone-should-have-an-opinionsmd).
 
-<!-- TODO(eddy): choose where and how often this runs (Kun's runs daily), and
-which agent or job runs it. Nothing is scheduled yet. -->
+## Schedule
+
+An Infinitary Automation rule for the `eddy` project starts the run once a day
+at 3:00 AM US Eastern, as Kun's runs at 3:00 AM. It starts a crewmate on
+`eddykang` that follows this file for `eddykang06`, with no other input.
+
+- **Public only.** The run reads public sources and nothing private. The
+  private lane below is run by hand.
+- **Missed days.** A day the computer is asleep is simply skipped. The next run
+  syncs every source since the newest `created_at` already in `content/`, so no
+  item is lost. `VOICE.md`'s `Last updated` line records the last successful
+  run, and a run always updates it, so each run leaves a commit.
+- **Private-derived changes need a click.** Date lines and changes drawn from
+  public items commit on their own. A change drawn from private writing, which
+  means a new trait in the seeded block, waits on a one-click card for Eddy,
+  one card per trait. Until he approves, the block stays as it is. A conflict
+  between a public item and a seeded trait is reported as drift, never edited.
+- **Push.** The run opens a pull request for its commit. Until Eddy has
+  reviewed the first public run, the first mate asks him before each merge.
+  After that review, the `eddy` project merges this job's pull request without
+  asking, for this daily job only. Any other change to the repo still asks.
+- **Gate.** The unit tests and the leak check pass before every commit, as
+  below.
 
 ## Sources
 
@@ -92,23 +113,20 @@ contradictory or unfalsifiable, as Kun's OPINIONS.md post describes.
 
 `VOICE.md` can also be seeded from Eddy's private writing. This is a separate
 lane from the public refresh, run by hand on the computer holding the private
-home, and it feeds only `VOICE.md`. Eddy chose Docs he owns that Drive last
-changed in 2025 or 2026, and about 150 of his sent emails from the same years. The daily refresh stays public-only
-until a private pass is approved.
+home, and it feeds only `VOICE.md`. The daily refresh stays public-only. A
+private pass through the Google integration is deferred: its Gmail and Drive
+actions cannot limit reads to sent mail and Docs Eddy owns. Private writing
+enters only as exports Eddy places in `raw/`, reseeded by hand.
 
 - **Private home.** `~/eddy-private` (or `$EDDY_PRIVATE`), outside any
   Infinitary folder. Every script read and write is refused when the real path,
   links followed, is inside a git repo (bare ones too) or an Infinitary folder
   (temp, evidence, downloads, hand-over).
 - **Sources.** `raw/`, named `<kind>-<year>-<id>.txt` (`.tex` for papers), kind
-  being `email`, `doc` or `paper`. The crew lists Docs with the Google
-  integration into `meta/` (names, ids, owners and dates, no bodies), picks about
-  150 owned ones last changed in 2025 or 2026 and skips drafts of text Eddy has
-  published. Sent mail is listed with the Google integration (`in:sent`, own
-  messages only) and read the same way into `email-*` files. It reads each by id. Every body passes through the crew's session
-  once and is written only into `raw/`, never into evidence, temp, hand-over or
-  download folders. Overleaf papers are skipped until a route lands files only
-  in the private home. Later runs add items since the last run.
+  being `email`, `doc` or `paper`. Eddy places exports there himself: Docs he
+  owns, his sent mail and his papers. Nothing reaches `raw/` through the
+  Google integration, and no body is written into evidence, temp, hand-over or
+  download folders. A later reseed adds the items new since the last one.
 - **Clean.** `python3 scripts/seed_private.py` writes one file per item to
   `clean/` with kind, year and word count, stripping quotes, signatures and
   addresses. Names are removed reliably only from `names.txt` (one per line, in
