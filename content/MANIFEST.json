@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T07:29:16.147Z",
+  "updated_at": "2026-12-30T08:02:21.189Z",
   "files": [
     {
       "created_at": "2026-04-04T01:07:21Z",
@@ -144,9 +144,9 @@
     },
     {
       "created_at": "2026-12-12T22:57:56Z",
-      "id": "eddykang06/quick-dump",
-      "path": "content/2026-12-12_github_quick-dump.md",
-      "sha256": "90eceff200fb7c8385aab797af1f1b958465ce4b3ca70b50577ecb030e4f8c53",
+      "id": "eddykang06/jot",
+      "path": "content/2026-12-12_github_jot.md",
+      "sha256": "907bec8f2b56331073a0c482da660807a370a9e0c4f4767f62c92bb0cb56f026",
       "source": "github"
     },
     {
@@ -220,13 +220,6 @@
       "source": "eddy"
     },
     {
-      "created_at": "2026-12-29T06:45:29Z",
-      "id": "eddykang.com/projects",
-      "path": "content/2026-12-29_site_eddykang-com-projects.md",
-      "sha256": "ef5f333d776303f29a96b3aa6553e9840e427c947d63d2148e0e293682af1de1",
-      "source": "site"
-    },
-    {
       "created_at": "2026-12-29T18:20:02Z",
       "id": "2137976953789448228",
       "path": "content/2026-12-29_x_agent-workspace.md",
@@ -246,6 +239,13 @@
       "path": "content/2026-12-30_eddy_no-semicolons-or-em-dashes.md",
       "sha256": "1846a35f9b93265e6066ac0b99bb272da1d769eb504a33b1819ff3d58040bc4b",
       "source": "eddy"
+    },
+    {
+      "created_at": "2026-12-30T07:37:21Z",
+      "id": "eddykang.com/projects",
+      "path": "content/2026-12-30_site_eddykang-com-projects.md",
+      "sha256": "6cdfe14842a01783c7891f46f6939a060f29ece5ce189783b4aaf609cae50e2b",
+      "source": "site"
     }
   ]
 }

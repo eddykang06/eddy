@@ -2,8 +2,8 @@
 
 Use this profile only when writing or posting as Eddy, in Eddy's name.
 
-_Last updated: 2026-12-29 (first public distillation run)_
-_Latest source window: 2026-04-03 to 2026-12-29 (eddykang.com, two papers, GitHub READMEs and releases, one X post)_
+_Last updated: 2026-12-30 (daily public refresh)_
+_Latest source window: 2026-04-03 to 2026-12-30 (eddykang.com, two papers, GitHub READMEs and releases, one X post)_
 
 <!-- TODO(eddy): the sections below come from public writing in content/ only.
 The seeded block holds the traits you approved from private writing, and a

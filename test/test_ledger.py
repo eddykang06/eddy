@@ -1,0 +1,45 @@
+# Intent: the daily refresh (DISTILL.md) keeps content/ and the living docs
+# consistent: each ledger item is dated by its own created_at, ids are unique
+# per source so re-ingesting replaces rather than duplicates, TOOLS.md lists
+# only repos the ledger holds (a renamed repo leaves no stale entry), and
+# VOICE.md's source window reaches the newest public item.
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def items():
+    for path in sorted((ROOT / 'content').glob('2*.md')):
+        head = path.read_text(encoding='utf-8').split('---\n')[1]
+        meta = dict(re.findall(r'^(\w+): "?(.*?)"?$', head, re.M))
+        yield path, meta
+
+
+class LedgerTest(unittest.TestCase):
+    def test_every_item_has_required_front_matter_and_is_named_by_its_created_at_date_and_source(self):
+        for path, meta in items():
+            with self.subTest(path.name):
+                for key in ('source', 'id', 'created_at'):
+                    self.assertIn(key, meta)
+                self.assertTrue(path.name.startswith(meta['created_at'][:10] + '_' + meta['source'] + '_'))
+
+    def test_an_id_appears_once_per_source(self):
+        keys = [(m['source'], m['id']) for _, m in items()]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_tools_md_links_only_repos_with_a_github_item_in_the_ledger(self):
+        held = {m['id'] for _, m in items() if m['source'] == 'github'}
+        held.add('eddykang06/eddy')
+        linked = set(re.findall(r'github\.com/(eddykang06/[\w.-]+)', (ROOT / 'TOOLS.md').read_text()))
+        self.assertEqual(linked - held, set())
+
+    def test_voice_md_source_window_reaches_the_newest_public_item(self):
+        newest = max(m['created_at'][:10] for _, m in items() if m['source'] != 'eddy')
+        window = re.search(r'Latest source window: [\d-]+ to ([\d-]+)', (ROOT / 'VOICE.md').read_text())
+        self.assertGreaterEqual(window.group(1), newest)
+
+
+if __name__ == '__main__':
+    unittest.main()

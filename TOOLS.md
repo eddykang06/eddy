@@ -7,7 +7,7 @@ Eligibility: owned by `eddykang06`, public, not archived, not a fork.
 <!-- TODO(eddy): add a bar if the list grows (Kun's is at least 80 stars and
 self-starred), and name any entries to keep regardless of the rule. -->
 
-_Last updated: 2026-12-29 (first public distillation run)_
+_Last updated: 2026-12-30 (daily public refresh)_
 
 <!-- TODO(eddy): drafted from the github items in content/. Tools and research
 code get a section. Coursework and personal repos get one line. -->
@@ -79,15 +79,17 @@ profiles for a given antibiotic dose and exposure time, tested on a held-out
 dose and time. The data is not in the repo. Run the training and evaluation
 notebooks.
 
-## quick-dump
+## jot
 
-https://github.com/eddykang06/quick-dump
+https://github.com/eddykang06/jot
 
-A capture app for random ideas: save a thought or screenshot in about two taps
-or keys from any device, then get one evening push listing what is still open.
-Runs as a Cloudflare Worker with a Web Push reminder cron. Items parked as
-"later" come back after a week, then a month, then stop. Needs Node 22 and a
-free Cloudflare account.
+A capture app for random ideas, once named quick-dump: save a thought or
+screenshot in about two taps or keys from any device, then get one evening push
+listing what is still open. A Today page adds a morning check-off routine and a
+short daily digest of linked headlines. Runs as a Cloudflare Worker with a Web
+Push reminder cron. Items parked as "later" come back after a week, then a
+month, then stop. Needs Node 22 and a free Cloudflare account. Listed on
+eddykang.com/projects as a tool.
 
 ## good-latents
 
