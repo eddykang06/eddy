@@ -32,12 +32,10 @@ Hi, I'm [Eddy](https://eddykang.com), a third-year undergraduate at Harvard
 working on machine learning, mostly diffusion and flow-based generative models.
 
 This repo is me, distilled: my knowledge, research, opinions, tools and voice,
-built from what I say, write and build in public. The one exception is a short
-block of general voice traits in `VOICE.md` that I approved. I give it to my
-agents as the `/eddy` skill, so they can ask how I would approach a problem,
-apply my research methods and tools, or draft something the way I would write
-it. It is a work in progress that fills in as I go and as I take on more
-projects.
+built from what I say, write and build in public. I give it to my agents as the
+`/eddy` skill, so they can ask how I would approach a problem, apply my research
+methods and tools, or draft something the way I would write it. It is a work in
+progress that fills in as I go and as I take on more projects.
 
 ## Where this comes from
 
