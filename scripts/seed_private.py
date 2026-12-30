@@ -161,7 +161,9 @@ def clean(raw, kind, names=()):
 
 def read_text(path):
     # Bytes, not text mode, so CRLF line endings reach the patterns unchanged.
-    return Path(assert_private(path)).read_bytes().decode('utf-8', 'replace')
+    # utf-8-sig drops the byte order mark that Windows PowerShell 5 writes for
+    # -Encoding utf8, which would otherwise stick to the first name or header.
+    return Path(assert_private(path)).read_bytes().decode('utf-8-sig', 'replace')
 
 
 def seed(home):

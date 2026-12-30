@@ -128,6 +128,17 @@ class SeedTest(unittest.TestCase):
         self.assertEqual(mail, 'reran the baseline and the gap closes once the sampler uses more steps. '
                                'can check the plots tonight.')
 
+    # Intent: names.txt saved on Windows, where PowerShell 5's Out-File
+    # -Encoding utf8 starts the file with a byte order mark, still removes its
+    # first name.
+    def test_the_first_names_txt_name_is_removed_when_the_file_starts_with_a_byte_order_mark(self):
+        d = self.home()
+        (d / 'names.txt').write_bytes(b'\xef\xbb\xbfCambridge\r\nSomerville\r\n')
+        (d / 'raw' / 'doc-2023-d2.txt').write_text('Cambridge is where we meet, and Somerville is where we eat.\n')
+        seed(d)
+        self.assertEqual((d / 'clean' / 'doc-2023-d2.md').read_text(),
+                         '---\nkind: doc\nyear: 2023\nwords: 9\n---\n\nis where we meet, and is where we eat.\n')
+
     def test_a_names_txt_that_exists_but_cannot_be_read_is_an_error_a_missing_one_is_not(self):
         d = self.home()
         (d / 'names.txt').unlink()
