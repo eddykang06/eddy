@@ -76,13 +76,14 @@ the thing does. The casual lines are short, lowercase and upbeat.
 
 ### Short-form voice
 
-For X posts, replies and short messages.
+For X posts, replies and one-line public texts.
 
 The one post is all lowercase and uses an exclamation mark;
 it says what changed in his workflow, uses intensifiers and ends with a plain
 recommendation. The profile line and a repo description are single short,
-informal lines. Keep short-form writing brief, lowercase and enthusiastic when
-recommending something; one post and two lines are too few to say more.
+informal lines. Keep X posts and one-line public texts brief, lowercase and
+enthusiastic when recommending something; one post and two lines are too few to
+say more. Short emails follow the seeded traits above, not this lowercase.
 
 <!-- TODO(eddy): add more public posts or replies so this section can describe
 how you open, disagree and ask. -->
@@ -119,5 +120,6 @@ For talks, presentations and recorded explanations, if any are public.
 - **Do credit what you built on in one line.**
 - **Don't hedge a result without its test.** Give the p-value or say it is
   unmeasured.
-- **Don't dress up casual short-form.** Keep it lowercase and short, with no
+- **Don't dress up casual short-form.** Keep X posts and one-line public texts
+  lowercase and short (emails follow the seeded traits), with no
   hashtags or emoji; none appear in Eddy's own lines in the ledger.
