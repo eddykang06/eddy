@@ -22,7 +22,8 @@ SIGNOFF = 'Best regards|Best|Regards|Thanks|Thank you|Cheers|Sincerely|Warmly'
 TITLES = {'Professor', 'Prof', 'Dr', 'Mr', 'Ms', 'Mrs', 'Mx'}
 # re.A, on patterns without \s, keeps \w, \b and case-insensitive matching
 # ASCII-only as in the earlier JavaScript version of this script, whose \s was
-# Unicode, so new clean files match the ones it wrote.
+# Unicode, so new clean files match the ones it wrote. Names are the exception:
+# found and removed in any script, so José or Émile goes whole.
 A = re.A
 
 
@@ -104,8 +105,8 @@ def mail(raw):
     names = []
 
     def add(s):
-        for w in re.findall(r'\b[A-Z][a-z]+\b', s, A):
-            if w not in TITLES and w not in names:
+        for w in re.findall(r'\b[^\W\d_]+\b', s):
+            if w[0].isupper() and w[1:].islower() and w not in TITLES and w not in names:
                 names.append(w)
 
     for line in re.split(r'\r?\n', raw):
@@ -132,6 +133,8 @@ def mail(raw):
 # Every kind: quoted passages (which may span lines), contact details and
 # proper names. A capitalised word after a lowercase word or comma is taken
 # for a name and removed; sentence-initial words and all-caps acronyms stay.
+# Non-ASCII letters count as part of such a word, so Zoë goes whole instead of
+# leaving an ë that the names list can no longer match.
 def scrub(text, names):
     t = re.sub(r'"[^"]{3,1500}"|“[^”]{3,1500}”', ' ', text)
     t = re.sub(r'[\w.+-]+@[\w-]+(\.[\w-]+)+', ' ', t, flags=A)
@@ -139,9 +142,10 @@ def scrub(text, names):
     t = re.sub(r'\+?[0-9][0-9\s().-]{7,}[0-9]', ' ', t)
     t = re.sub(r'\b[0-9]+\s+(?:[A-Z][a-z]+\s+){1,3}(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Dr|Drive|Ln|Lane|Way|Hall|House)\b\.?',
                ' ', t)
-    t = re.sub(r'([a-z,;]\s+)[A-Z][a-z]+(\s+[A-Z][a-z]+)*', r'\1 ', t)
+    cap = r'[A-Z][a-z](?:[a-z]|[^\x00-\x7f\W\d_])*'
+    t = re.sub(rf'([a-z,;]\s+){cap}(\s+{cap})*', r'\1 ', t)
     for n in names:
-        t = re.sub(rf'\b{re.escape(n)}\b', ' ', t, flags=re.I | A)
+        t = re.sub(rf'\b{re.escape(n)}\b', ' ', t, flags=re.I)
     t = re.sub(r'\n{3,}', '\n\n', re.sub(r'[ \t]+', ' ', t))
     # Also drops a byte order mark, which str.strip() keeps and the
     # JavaScript version dropped.
