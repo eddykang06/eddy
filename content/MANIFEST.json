@@ -17,6 +17,13 @@
       "source": "eddy"
     },
     {
+      "created_at": "2026-12-29T18:10:00Z",
+      "id": "2026-12-29-low-friction",
+      "path": "content/2026-12-29_eddy_low-friction.md",
+      "sha256": "ee7548ebbff1ca65d23a371816e56ea00e0926e5bf9ef032e5bafa85f2f49b77",
+      "source": "eddy"
+    },
+    {
       "created_at": "2026-12-29T21:45:00Z",
       "id": "2026-12-29-reuse-before-building",
       "path": "content/2026-12-29_eddy_reuse-before-building.md",

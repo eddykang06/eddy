@@ -23,6 +23,13 @@ They often hold ideas, patterns or whole parts that cut the work, and starting f
 What gets borrowed still has to fit the problem, so reuse does not justify extra layers the project does not need.
 Evidence: content/2026-12-29_eddy_reuse-before-building.md
 
+### Products should be low friction and low noise
+
+Eddy wants the products he engineers to be low friction for the person using them.
+A user should reach what they want through few steps and controls, and should spend little thought on the parts that do not matter.
+He wants little clutter and the most useful information possible in what he builds.
+Evidence: content/2026-12-29_eddy_low-friction.md
+
 ### Pipelines are dataset- and model-agnostic
 
 Eddy builds machine learning training and evaluation pipelines so that a new dataset or model plugs in by changing one argument of the launch command, not by editing code.
