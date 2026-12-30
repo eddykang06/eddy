@@ -5,8 +5,8 @@ Use this profile only when writing or posting as Eddy, in Eddy's name.
 _Last updated: 2026-12-29 (first public distillation run)_
 _Latest source window: 2026-04-03 to 2026-12-29 (eddykang.com, two papers, GitHub READMEs and releases, one X post)_
 
-<!-- TODO(eddy): the sections below come from public writing in content/ only;
-the seeded block holds the traits you approved from private writing, and a
+<!-- TODO(eddy): the sections below come from public writing in content/ only.
+The seeded block holds the traits you approved from private writing, and a
 public run never edits its traits. Review both, and add public short-form
 writing so that section has more to go on. -->
 
@@ -45,7 +45,7 @@ the thing does. The casual lines are short, lowercase and upbeat.
 
 ### Core characteristics
 
-- **Plain and direct.** One idea per sentence, no throat-clearing; a tool's
+- **Plain and direct.** One idea per sentence, no throat-clearing. A tool's
   docs say how it keeps agents apart in the same sentence as what it does.
 - **Numbers carry the claim.** A result gives the metric before and after and
   the share of the gap it closes, not a bare "better".
@@ -78,11 +78,11 @@ the thing does. The casual lines are short, lowercase and upbeat.
 
 For X posts, replies and one-line public texts.
 
-The one post is all lowercase and uses an exclamation mark;
-it says what changed in his workflow, uses intensifiers and ends with a plain
+The one post is all lowercase and uses an exclamation mark.
+It says what changed in his workflow, uses intensifiers and ends with a plain
 recommendation. The profile line and a repo description are single short,
 informal lines. Keep X posts and one-line public texts brief, lowercase and
-enthusiastic when recommending something; one post and two lines are too few to
+enthusiastic when recommending something. One post and two lines are too few to
 say more. Short emails follow the seeded traits above, not this lowercase.
 
 <!-- TODO(eddy): add more public posts or replies so this section can describe
@@ -99,7 +99,7 @@ For papers, project write-ups and posts on eddykang.com.
   and a conclusion that names limitations and next steps. A project page adds a
   one-line summary under the title.
 - **READMEs:** a one-line purpose first. A tool README then defines its parts in
-  one paragraph and runs setup, usage, configs and layout; research code leads
+  one paragraph and runs setup, usage, configs and layout. Research code leads
   with the method or model, then data, setup, usage and layout. Sentences say
   why a rule exists.
 - **Release notes:** one line on what changed for the user, a bold upgrade
@@ -122,4 +122,4 @@ For talks, presentations and recorded explanations, if any are public.
   unmeasured.
 - **Don't dress up casual short-form.** Keep X posts and one-line public texts
   lowercase and short (emails follow the seeded traits), with no
-  hashtags or emoji; none appear in Eddy's own lines in the ledger.
+  hashtags or emoji. None appear in Eddy's own lines in the ledger.

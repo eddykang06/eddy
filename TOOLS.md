@@ -10,7 +10,7 @@ self-starred), and name any entries to keep regardless of the rule. -->
 _Last updated: 2026-12-29 (first public distillation run)_
 
 <!-- TODO(eddy): drafted from the github items in content/. Tools and research
-code get a section; coursework and personal repos get one line. -->
+code get a section. Coursework and personal repos get one line. -->
 
 ## /eddy
 
@@ -28,7 +28,7 @@ Runs research ideas as coding agents on a Slurm cluster. Each research
 direction is a short markdown brief with its own agent, git worktree and
 branch, kept alive in tmux by one long-running CPU job. Agents write and submit
 experiments through a gate that caps minutes, memory, GPUs and queued jobs, and
-a lead agent follows every direction. MIT licensed; latest release v0.2.1.
+a lead agent follows every direction. MIT licensed. Latest release v0.2.1.
 
 Use it when you have Slurm access and want several directions explored in
 parallel without giving agents free rein. It works with any terminal agent and
@@ -48,7 +48,7 @@ from the clean subset when it is unknown. The clean-only baseline of any config
 is one setting away.
 
 Use it to reproduce the paper or to train a flow map when most data is noisy.
-It needs Python 3.11; the README lists data preparation, training, scoring and
+It needs Python 3.11. The README lists data preparation, training, scoring and
 sampling commands.
 
 ## mini-gLM
@@ -85,7 +85,7 @@ https://github.com/eddykang06/quick-dump
 
 A capture app for random ideas: save a thought or screenshot in about two taps
 or keys from any device, then get one evening push listing what is still open.
-Runs as a Cloudflare Worker with a Web Push reminder cron; items parked as
+Runs as a Cloudflare Worker with a Web Push reminder cron. Items parked as
 "later" come back after a week, then a month, then stop. Needs Node 22 and a
 free Cloudflare account.
 
@@ -113,15 +113,15 @@ Herdr.
 
 ## Also public
 
-One line each; these are the website and personal repos, not tools.
+One line each. These are the website and personal repos, not tools.
 
 - [eddykang06.github.io](https://github.com/eddykang06/eddykang06.github.io):
   the source of eddykang.com.
 - [robot-distillation](https://github.com/eddykang06/robot-distillation): the
-  project page for the robot distillation paper; the code is at
+  project page for the robot distillation paper. The code is at
   [ericjkge/robot-distillation](https://github.com/ericjkge/robot-distillation).
 - [boston-guide](https://github.com/eddykang06/boston-guide): a personal guide
-  to Boston; the README is still the starter template.
+  to Boston. The README is still the starter template.
 - [neetcode-submissions](https://github.com/eddykang06/neetcode-submissions):
   problem submissions, synced automatically.
 - [eddykang06](https://github.com/eddykang06/eddykang06): the profile README.

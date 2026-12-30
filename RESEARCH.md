@@ -56,7 +56,7 @@ what would change your mind. -->
 - Caveat: the guarantee needs Gaussian noise of known or estimable level, and
   other corruptions are covered only approximately.
 - Status: Harvard CS 2243 final project, posted on eddykang.com. The site lists
-  Eddy first; the PDF lists another author first.
+  Eddy first. The PDF lists another author first.
 
 ### On-Policy Distillation for Robot-Use Agents (course project, 2026)
 
@@ -77,11 +77,11 @@ what would change your mind. -->
   seed variation is unmeasured, the setting is simulation only, and the
   generalization gain is not significant.
 - Status: Harvard CS 2420 final project, posted on eddykang.com. The site lists
-  Eddy first; the PDF lists another author first.
+  Eddy first. The PDF lists another author first.
 
 ## Projects without a paper
 
-Listed on [eddykang.com/projects](https://eddykang.com/projects); details are in
+Listed on [eddykang.com/projects](https://eddykang.com/projects). Details are in
 `TOOLS.md`: `/eddy`, `research-interns`, `mini-gLM`, and a forecasting pipeline
 for drug-related emergency department visits (Eddy built the XGBoost expert in
 a four-expert team ensemble).
