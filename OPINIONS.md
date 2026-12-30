@@ -16,6 +16,13 @@ He wants the smallest implementation that does the job well, with one direct pat
 When simplicity pulls against generality, simplicity wins everywhere except at the few points an experiment is meant to vary.
 Evidence: content/2026-12-28_eddy_engineering-principles.md, https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/interns/AGENTS.md
 
+### Look at existing work before building from scratch
+
+Before designing or building a product or feature, Eddy wants similar apps and open-source projects looked at first.
+They often hold ideas, patterns or whole parts that cut the work, and starting from nothing spends effort that reuse would save.
+What gets borrowed still has to fit the problem, so reuse does not justify extra layers the project does not need.
+Evidence: content/2026-12-29_eddy_reuse-before-building.md
+
 ### Pipelines are dataset- and model-agnostic
 
 Eddy builds machine learning training and evaluation pipelines so that a new dataset or model plugs in by changing one argument of the launch command, not by editing code.
