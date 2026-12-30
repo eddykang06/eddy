@@ -116,6 +116,18 @@ class SeedTest(unittest.TestCase):
         self.assertIn('made the key point', mail)
         self.assertNotRegex(mail, '(?i)orbak')
 
+    # Intent: DISTILL.md's promise that names.txt names and names found in mail
+    # headers are removed, held for names that start or end with a non-ASCII
+    # letter, such as José, Zoë or Émile.
+    def test_removes_names_that_start_or_end_with_a_non_ascii_letter(self):
+        doc = clean('José agreed with the plan, and we met with Zoë after Émile left.', 'doc', ['José', 'Zoë', 'Émile'])
+        self.assertEqual(doc, 'agreed with the plan, and we met with after left.')
+        mail = clean('To: Émile Roux <emile@example.org>\nCc: José Ortiz <jose@example.org>\n\nHi Émile,\n\n'
+                     'José reran the baseline and the gap closes once the sampler uses more steps. '
+                     'Émile can check the plots tonight.\n\nThanks,\nZoë\n', 'email')
+        self.assertEqual(mail, 'reran the baseline and the gap closes once the sampler uses more steps. '
+                               'can check the plots tonight.')
+
     def test_a_names_txt_that_exists_but_cannot_be_read_is_an_error_a_missing_one_is_not(self):
         d = self.home()
         (d / 'names.txt').unlink()
