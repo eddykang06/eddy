@@ -16,7 +16,7 @@ It starts with Eddy's own statements. The first distillation run (see
 | --------- | ------------------------------------------------------------ |
 | `x`       | X posts, replies and quotes from `@eddykang06`               |
 | `site`    | Pages and posts on `eddykang.com`                            |
-| `paper`   | Papers and abstracts (alphaXiv, arXiv, Google Scholar)       |
+| `paper`   | Papers and abstracts (alphaXiv, arXiv, Google Scholar, PDFs linked from eddykang.com/research)     |
 | `github`  | READMEs and release notes from public `eddykang06` repos, with code files cited by commit-pinned link instead |
 | `eddy`    | Statements Eddy writes for this repo, such as his engineering principles |
 

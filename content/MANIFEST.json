@@ -1,7 +1,189 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T04:57:02.631Z",
+  "updated_at": "2026-12-30T05:03:16.854Z",
   "files": [
+    {
+      "created_at": "2026-04-04T01:07:21Z",
+      "id": "eddykang06/phenotype-prediction",
+      "path": "content/2026-04-04_github_phenotype-prediction.md",
+      "sha256": "56d5297d994253207cbd2ba1112a1c8e5613ee00af831b84ee7f2b17592f0237",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-04-29T02:35:32Z",
+      "id": "eddykang06/singlecell-CVAE",
+      "path": "content/2026-04-29_github_singlecell-CVAE.md",
+      "sha256": "5f24d094f539a6f980deaa839337835d65bc7436aa5e251c31e474d48ae13cd4",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-06-06T02:07:33Z",
+      "id": "eddykang06/mini-gLM",
+      "path": "content/2026-06-06_github_mini-gLM.md",
+      "sha256": "f4b2fa3ba2a00764a1a3a80c09022900e221480afcc17492303cc2e1255b6fbc",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-06-13T21:05:01Z",
+      "id": "eddykang06/eddykang06",
+      "path": "content/2026-06-13_github_eddykang06.md",
+      "sha256": "5bcb4cb1cb15c1c51ebdf85f4e226561b156bba61af2f76a3c1bfcfbd106e071",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-06-14T18:53:50Z",
+      "id": "eddykang06/neetcode-submissions",
+      "path": "content/2026-06-14_github_neetcode-submissions.md",
+      "sha256": "85d5eedcaf86c776466bd83828f316f2ec866e57a9f293368ad5567437c7ffb5",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-06-15T13:26:20Z",
+      "id": "eddykang06/staix26_seasthemoment",
+      "path": "content/2026-06-15_github_staix26-seasthemoment.md",
+      "sha256": "05f1bb6a58db51e6ce072bd5af4441d6c0f6d7ef23692b62e6ac4bc172b1f91c",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-07-15T18:01:03Z",
+      "id": "eddykang06/eddykang06.github.io",
+      "path": "content/2026-07-15_github_eddykang06.github.io.md",
+      "sha256": "51eebfec304299792ea2557769c887227c54f356dc76401aef80df374ddfa2ba",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-07-27T17:59:42Z",
+      "id": "eddykang06/boston-guide",
+      "path": "content/2026-07-27_github_boston-guide.md",
+      "sha256": "7ca8cceb0b1985c1d82e16dc34ea70df648040b88563a18c2caca645060603b5",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-09-25T03:08:00Z",
+      "id": "eddykang06/noise-robust-flowmaps",
+      "path": "content/2026-09-25_github_noise-robust-flowmaps.md",
+      "sha256": "f434a5678e1a68ec9f28f672b61ac6cc05a8944418c23e0baa87615abb1f5727",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-11-07T08:01:56Z",
+      "id": "eddykang06/research-interns",
+      "path": "content/2026-11-07_github_research-interns.md",
+      "sha256": "4c95fa547815424b86c2b70a90192dc4199f4d914f986f9150323b92852839ba",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-11-21T14:59:07Z",
+      "id": "eddykang.com/blog",
+      "path": "content/2026-11-21_site_eddykang-com-blog.md",
+      "sha256": "b273bca7885155bd8776eac3d2319d0d4f6a313fd45a5408b1255bf0abc6dcd2",
+      "source": "site"
+    },
+    {
+      "created_at": "2026-11-21T15:06:56Z",
+      "id": "eddykang.com/research",
+      "path": "content/2026-11-21_site_eddykang-com-research.md",
+      "sha256": "c5e24cdfe99732d27b696ff6d2ed478f3c50e4db782a94e13a207f6a50a98182",
+      "source": "site"
+    },
+    {
+      "created_at": "2026-11-21T15:06:56Z",
+      "id": "eddykang.com",
+      "path": "content/2026-11-21_site_eddykang-com.md",
+      "sha256": "ff4acead27b3dd76c3e480ca39bab75bd7a6e8b5117b233966e5d2294e207ce2",
+      "source": "site"
+    },
+    {
+      "created_at": "2026-11-30T00:39:49Z",
+      "id": "462785141",
+      "path": "content/2026-11-30_github_research-interns-v0.1.0.md",
+      "sha256": "c63ef4d846c04e92fb47e6af29f9a7ab40537bd8cfa835feb509da30c475ffbd",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-03T15:31:15Z",
+      "id": "467951990",
+      "path": "content/2026-12-03_github_research-interns-v0.2.0.md",
+      "sha256": "9cb4953053b8dd9a717087b989a2d4bdff9f8f9865de00ef80475aaddb9c7e47",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-06T20:03:31Z",
+      "id": "471495879",
+      "path": "content/2026-12-06_github_research-interns-v0.2.1.md",
+      "sha256": "c5c32a980257cc44d641158573573ae1d15bc50503eac24cf93d4d0aab13c898",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-06T20:12:38Z",
+      "id": "eddykang.com/noise-robust-flowmaps",
+      "path": "content/2026-12-06_site_eddykang-com-noise-robust-flowmaps.md",
+      "sha256": "e382ab132c23d089cc61bbec0440a0360d9ac1a069d65cd74b651dab934c5418",
+      "source": "site"
+    },
+    {
+      "created_at": "2026-12-09T19:07:42Z",
+      "id": "eddykang06/robot-distillation",
+      "path": "content/2026-12-09_github_robot-distillation.md",
+      "sha256": "1d6d404e1a8594d75ac6c6b5e42b20f52edbc3696392bd1598fcca05475b93fa",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-09T19:03:19Z",
+      "id": "eddykang.com/robot-distillation",
+      "path": "content/2026-12-09_site_eddykang-com-robot-distillation.md",
+      "sha256": "3b736dbc3b77adcb1d0efff8318ed9e08695cef97208cd7bee1e4d0ffafa3ab3",
+      "source": "site"
+    },
+    {
+      "created_at": "2026-12-10T06:42:15Z",
+      "id": "eddykang.com/resume",
+      "path": "content/2026-12-10_site_eddykang-com-resume.md",
+      "sha256": "9129aab406f7ebb272ea1e724cc2b6a89081a20d2aa80c6a1e3062e074280f0a",
+      "source": "site"
+    },
+    {
+      "created_at": "2026-12-12T22:57:56Z",
+      "id": "eddykang06/quick-dump",
+      "path": "content/2026-12-12_github_quick-dump.md",
+      "sha256": "90eceff200fb7c8385aab797af1f1b958465ce4b3ca70b50577ecb030e4f8c53",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-14T03:11:25Z",
+      "id": "eddykang06/good-latents",
+      "path": "content/2026-12-14_github_good-latents.md",
+      "sha256": "e23a2b3500ac7ddd86d2842380f336cd207cbe09d4a601e7d924c46219e950ce",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-16T03:59:11Z",
+      "id": "eddykang.com/images/noise-robust-flowmaps.pdf",
+      "path": "content/2026-12-16_paper_noise-robust-flow-maps.md",
+      "sha256": "386f64211a553411afc4883ccd464635378a8507710d628aba4d1a82ff2813ce",
+      "source": "paper"
+    },
+    {
+      "created_at": "2026-12-16T04:36:43Z",
+      "id": "eddykang.com/images/robot-distillation.pdf",
+      "path": "content/2026-12-16_paper_on-policy-distillation-robot-use-agents.md",
+      "sha256": "91d6408b9834063d9d8ce2ae07c3f0af5932d36114ab7bd9c357e211624e1ea2",
+      "source": "paper"
+    },
+    {
+      "created_at": "2026-12-20T04:56:28Z",
+      "id": "eddykang06/dotfiles",
+      "path": "content/2026-12-20_github_dotfiles.md",
+      "sha256": "5ada314fbbcff89426449f5375c5b5811bceca6e9eea4030d60b846aafbe93f6",
+      "source": "github"
+    },
+    {
+      "created_at": "2026-12-23T02:53:22Z",
+      "id": "eddykang06/latex-templates",
+      "path": "content/2026-12-23_github_latex-templates.md",
+      "sha256": "3388107a47f6926247dcf022c9594e7bca483bd9a98f0f25268735506ee5ec95",
+      "source": "github"
+    },
     {
       "created_at": "2026-12-28T17:17:06Z",
       "id": "2026-12-28-engineering-principles",
@@ -36,6 +218,13 @@
       "path": "content/2026-12-29_eddy_token-efficiency.md",
       "sha256": "7e49ea75e3b20622871c81d16ce2b3c0189193ecab221ef07ebbd9039eca1017",
       "source": "eddy"
+    },
+    {
+      "created_at": "2026-12-29T06:45:29Z",
+      "id": "eddykang.com/projects",
+      "path": "content/2026-12-29_site_eddykang-com-projects.md",
+      "sha256": "ef5f333d776303f29a96b3aa6553e9840e427c947d63d2148e0e293682af1de1",
+      "source": "site"
     },
     {
       "created_at": "2026-12-29T18:20:02Z",
