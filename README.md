@@ -29,7 +29,7 @@
 
 <!-- TODO(eddy): rewrite this introduction in your own words. -->
 Hi, I'm [Eddy](https://eddykang.com), a third-year undergraduate at Harvard
-working on machine learning, mostly diffusion and flow-based generative models.
+working on generative models.
 
 This repo is me, distilled: my knowledge, research, opinions, tools and voice,
 built from what I say, write and build in public. I give it to my agents as the
