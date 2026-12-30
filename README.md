@@ -33,11 +33,11 @@ working on machine learning, mostly diffusion and flow-based generative models.
 
 This repo is me, distilled: my knowledge, research, opinions, tools and voice,
 built from what I say, write and build in public. The one exception is a short
-block of general voice traits in `VOICE.md` that I approved from my private
-writing; none of that writing is in this repo. I give it to my agents as the
-`/eddy` skill, so they can ask how I would approach a problem, apply my research
-methods and tools, or draft something the way I would write it. It is a work
-in progress that fills in as I go and as I take on more projects.
+block of general voice traits in `VOICE.md` that I approved. I give it to my
+agents as the `/eddy` skill, so they can ask how I would approach a problem,
+apply my research methods and tools, or draft something the way I would write
+it. It is a work in progress that fills in as I go and as I take on more
+projects.
 
 ## Where this comes from
 
@@ -149,7 +149,7 @@ that way. On Windows, type `python` where these commands say `python3`.
 
 ```sh
 python3 -m unittest discover -s test     # the gate: pull journey, seed scripts, manifest check
-python3 scripts/check_private_leak.py    # the other gate, run after `git add` (AGENTS.md); public-only runs add --skip-if-empty
+python3 scripts/check_private_leak.py    # the leak check; add --skip-if-empty when there is no private folder
 python3 scripts/build_manifest.py        # after changing content/
 ```
 
