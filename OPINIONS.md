@@ -108,6 +108,13 @@ Eddy wants a branch deleted once it is merged and no longer needed, both locally
 It serves a wider aim: a git footprint kept clean in general.
 Evidence: content/2026-12-29_eddy_git-footprint.md
 
+### Small changes go straight to main
+
+Eddy wants minor changes committed directly to main rather than through a pull request.
+That covers small layout tweaks to a website, small wording fixes in a README and changes of similar weight.
+Pull requests are for medium to large changes that really shift a project's structure, layout or ideology.
+Evidence: content/2026-12-30_eddy_direct-to-main.md
+
 ### Cheap checks run before the cluster does
 
 Eddy gives a pipeline a fast local check, such as a smoke test against a stand-in for the cluster scheduler, before any real cluster job runs.

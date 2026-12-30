@@ -122,6 +122,9 @@ such as seeds, data leakage and evaluation protocol. -->
   uncommitted work alone.
 - Delete a branch, locally and on the remote, once it is merged and no longer
   needed.
+- Commit a minor change, such as a small layout tweak or a wording fix, straight
+  to main. Open a pull request only for a medium or large change that alters a
+  project's structure, layout or ideology.
 
 <!-- TODO(eddy): commit message style, PR descriptions, review comments, and
 attribution. -->
