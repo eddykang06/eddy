@@ -40,6 +40,12 @@ class LedgerTest(unittest.TestCase):
         window = re.search(r'Latest source window: [\d-]+ to ([\d-]+)', (ROOT / 'VOICE.md').read_text())
         self.assertGreaterEqual(window.group(1), newest)
 
+    def test_opinions_md_evidence_points_only_at_ledger_items_that_exist(self):
+        text = (ROOT / 'OPINIONS.md').read_text()
+        cited = set(re.findall(r'content/(2[\w.-]+\.md)', text))
+        self.assertEqual({p.name for p, _ in items()} & cited, cited)
+        self.assertIn('2026-12-30_eddy_discrimination-and-generation.md', cited)
+
 
 if __name__ == '__main__':
     unittest.main()
