@@ -23,6 +23,17 @@ They often hold ideas, patterns or whole parts that cut the work, and starting f
 What gets borrowed still has to fit the problem, so reuse does not justify extra layers the project does not need.
 Evidence: content/2026-12-29_eddy_reuse-before-building.md
 
+### When generation is cheap, discrimination has to get better
+
+Eddy sees a tradeoff in society between two eras.
+Where a high bar for selection rules, producing things has to improve in quality or quantity to meet it.
+Where producing is easy, as in the age of AI, the ability to select has to improve in stringency or acuity.
+So filtering noise and isolating signal should drive everything AI touches.
+In code, that means strong criteria and the skill to cut slop and excess.
+In school, where AI can do any class, it means choosing carefully which classes or parts are valuable enough to do without it.
+It extends his high-signal and simplicity principles from products and code to how a person spends effort.
+Evidence: content/2026-12-30_eddy_discrimination-and-generation.md
+
 ### Products should be low friction and low noise
 
 Eddy wants the products he engineers to be low friction for the person using them.

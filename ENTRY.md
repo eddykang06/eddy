@@ -61,6 +61,8 @@ Questions about careers, learning, AI, research culture or technology choices.
 - Answer from `OPINIONS.md` when it covers the question, and link the evidence
   behind the opinion when it helps.
 - Do not stretch an opinion past what it says. Name the gap instead.
+- On AI use, in code or in school, apply the discrimination opinion: favor strict
+  criteria for what to keep over generating more.
 
 ### Solving a task
 
