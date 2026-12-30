@@ -23,7 +23,8 @@ TITLES = {'Professor', 'Prof', 'Dr', 'Mr', 'Ms', 'Mrs', 'Mx'}
 # re.A, on patterns without \s, keeps \w, \b and case-insensitive matching
 # ASCII-only as in the earlier JavaScript version of this script, whose \s was
 # Unicode, so new clean files match the ones it wrote. Names are the exception:
-# found and removed in any script, so José or Émile goes whole.
+# found, removed and matched after a sign-off in any script, so José or Émile
+# goes whole and the signature under Thanks, Zoë is cut.
 A = re.A
 
 
@@ -123,7 +124,8 @@ def mail(raw):
     text = before(raw, r'\r?\n(?:-{2,} ?Original Message ?-{2,}|-{3,} ?Forwarded message ?-{3,}'
                        r'|Begin forwarded message:|On [\s\S]{5,200}?wrote:|From: .+\r?\nSent: )')
     text = before(text, r'\r?\n-- ?\r?\n')
-    text = before(text, rf'\r?\n(?:{SIGNOFF})[,.!]?[ \t]*(?:[A-Z][a-z]+(?: [A-Z][a-z]+)?)?[ \t]*(?:\r?\n|\Z)'
+    word = r'(?u:[^\W\d_]){2,}'
+    text = before(text, rf'\r?\n(?:{SIGNOFF})[,.!]?[ \t]*(?:{word}(?: {word})?)?[ \t]*(?:\r?\n|\Z)'
                         r'|\r?\nSent from my ', re.I | A)
     text = re.sub(r'^(>|From:|To:|Cc:|Bcc:|Subject:|Date:)[^\r\n]*', '', text, flags=re.M)
     text = re.sub(r'^(Hi|Hello|Hey|Dear)\b[^\n]*$', '', text, flags=re.I | re.M | A)
