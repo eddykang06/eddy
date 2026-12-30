@@ -139,6 +139,14 @@ class SeedTest(unittest.TestCase):
         self.assertEqual((d / 'clean' / 'doc-2023-d2.md').read_text(),
                          '---\nkind: doc\nyear: 2023\nwords: 9\n---\n\nis where we meet, and is where we eat.\n')
 
+    # Intent: a bug fix. The signature under a sign-off that names the sender on
+    # the same line is cut when the name has a non-ASCII letter, as for Thanks, Zoe.
+    def test_cuts_the_signature_after_a_same_line_sign_off_with_a_non_ascii_name(self):
+        for signoff in ['Thanks, Zoë', 'Best, Émile Roux']:
+            with self.subTest(signoff):
+                mail = clean(f'The plots look right to me.\n\n{signoff}\nPhD student, Lab of Machine Learning\n', 'email')
+                self.assertEqual(mail, 'The plots look right to me.')
+
     def test_a_names_txt_that_exists_but_cannot_be_read_is_an_error_a_missing_one_is_not(self):
         d = self.home()
         (d / 'names.txt').unlink()
