@@ -93,7 +93,7 @@ contradictory or unfalsifiable, as Kun's OPINIONS.md post describes.
 `VOICE.md` can also be seeded from Eddy's private writing. This is a separate
 lane from the public refresh, run by hand on the computer holding the private
 home, and it feeds only `VOICE.md`. Eddy chose Docs he owns that Drive last
-changed in 2025 or 2026; Gmail is not used. The daily refresh stays public-only
+changed in 2025 or 2026, and about 150 of his sent emails from the same years. The daily refresh stays public-only
 until a private pass is approved.
 
 - **Private home.** `~/eddy-private` (or `$EDDY_PRIVATE`), outside any
@@ -104,7 +104,8 @@ until a private pass is approved.
   being `email`, `doc` or `paper`. The crew lists Docs with the Google
   integration into `meta/` (names, ids, owners, dates; no bodies), picks about
   150 owned ones last changed in 2025 or 2026 and skips drafts of text Eddy has
-  published. It reads each by id; every body passes through the crew's session
+  published. Sent mail is listed with the Google integration (`in:sent`, own
+  messages only) and read the same way into `email-*` files. It reads each by id; every body passes through the crew's session
   once and is written only into `raw/`, never into evidence, temp, hand-over or
   download folders. Overleaf papers are skipped until a route lands files only
   in the private home. Later runs add items since the last run.
