@@ -2,7 +2,8 @@
 # consistent: each ledger item is dated by its own created_at, ids are unique
 # per source so re-ingesting replaces rather than duplicates, TOOLS.md lists
 # only repos the ledger holds (a renamed repo leaves no stale entry), and
-# VOICE.md's source window reaches the newest public item.
+# VOICE.md's date lines move together, its source window reaches the newest
+# public item and its seeded header's public sample counts the public items.
 import re
 import unittest
 from pathlib import Path
@@ -15,6 +16,10 @@ def items():
         head = path.read_text(encoding='utf-8').split('---\n')[1]
         meta = dict(re.findall(r'^(\w+): "?(.*?)"?$', head, re.M))
         yield path, meta
+
+
+def voice():
+    return (ROOT / 'VOICE.md').read_text(encoding='utf-8')
 
 
 class LedgerTest(unittest.TestCase):
@@ -39,6 +44,16 @@ class LedgerTest(unittest.TestCase):
         newest = max(m['created_at'][:10] for _, m in items() if m['source'] != 'eddy')
         window = re.search(r'Latest source window: [\d-]+ to ([\d-]+)', (ROOT / 'VOICE.md').read_text())
         self.assertGreaterEqual(window.group(1), newest)
+
+    def test_voice_md_last_updated_is_the_day_its_source_window_ends(self):
+        updated = re.search(r'Last updated: ([\d-]+)', voice()).group(1)
+        window = re.search(r'Latest source window: [\d-]+ to ([\d-]+)', voice()).group(1)
+        self.assertEqual(updated, window)
+
+    def test_voice_md_public_sample_counts_the_public_items_and_their_years(self):
+        years = [m['created_at'][:4] for _, m in items() if m['source'] != 'eddy']
+        sample = re.search(r'Public sample: (\d+) items, (\d{4})-(\d{4})\._', voice())
+        self.assertEqual(sample.groups(), (str(len(years)), min(years), max(years)))
 
     def test_opinions_md_evidence_points_only_at_ledger_items_that_exist(self):
         text = (ROOT / 'OPINIONS.md').read_text()
