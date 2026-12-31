@@ -90,6 +90,9 @@ $ npx skills add eddykang06/eddy -g
 | `scripts/build_manifest.py`  | Rebuilds `content/MANIFEST.json`. `--check` fails when it is stale.        |
 | `scripts/seed_private.py`    | Cleans private writing into a folder outside the repo, for `VOICE.md`.     |
 | `scripts/check_private_leak.py` | Fails when 8 words in a row of that text are in any content git holds.  |
+| `scripts/build_eval_suite.py` | Builds the with/without-/eddy eval suite from private probes. See `eval/README.md`. |
+| `scripts/summarize_eval.py`  | Turns an eval run into `eval/results/summary.json` and a table.            |
+| `eval/`                      | The replayed tasks and the aggregate results of measuring `/eddy`.         |
 | `test/`                      | End-to-end check of the pull journey against a local server.               |
 | `assets/`                    | Images for this README.                                                    |
 

@@ -1,0 +1,291 @@
+{
+ "schemaVersion": 1,
+ "claudeVersion": "2.1.358",
+ "startedAt": "2026-12-31T22:45:50.681Z",
+ "durationSeconds": 25,
+ "costUsd": 0.2198,
+ "partial": false,
+ "suite": {
+  "root": "/suite",
+  "ablation": "with-without",
+  "modelOverride": "sonnet",
+  "caseFilter": "r03",
+  "threshold": 1,
+  "concurrency": 1,
+  "plugins": [
+   {
+    "name": "eddy",
+    "version": "pinned-c7357f7",
+    "path": "/suite"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "p01",
+   "dir": "evals/p1",
+   "source": "prose",
+   "promptMarkdown": "Fixture probe prompt.",
+   "runsPerCase": 1,
+   "timeoutSeconds": 300,
+   "maxTurns": 6,
+   "graders": [
+    {
+     "name": "pick",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "CHOICE:\\s*direct\\b",
+      "flags": "",
+      "match": "contains"
+     }
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 0,
+      "passed": false,
+      "turns": 5,
+      "costUsd": 0.0901391,
+      "judgeCostUsd": 0,
+      "durationSeconds": 25,
+      "startedAt": "2026-12-31T22:40:04.632Z",
+      "error": null,
+      "tracePath": "/tmp/claude-eval-gone/out/trace.jsonl",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "pick",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern not found in last_message",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 1,
+      "costUsd": 0.0184565,
+      "judgeCostUsd": 0,
+      "durationSeconds": 4,
+      "startedAt": "2026-12-31T22:40:29.405Z",
+      "error": null,
+      "tracePath": "/tmp/claude-eval-gone/out/trace.jsonl",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "pick",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched CHOICE:\\s*direct\\b",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 0,
+    "passRate": 0,
+    "scoreWithout": 1,
+    "passRateWithout": 1,
+    "delta": -1
+   }
+  },
+  {
+   "name": "r03",
+   "dir": "evals/r03",
+   "source": "mixed",
+   "promptMarkdown": "Fixture replay prompt.",
+   "runsPerCase": 3,
+   "timeoutSeconds": 300,
+   "maxTurns": 14,
+   "graders": [
+    {
+     "name": "commit-subject",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^COMMIT_MESSAGE:\\s*(feat|fix|docs|chore|refactor|test|perf)(\\([^)]+\\))?!?: \\S",
+      "flags": "m",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "forbid-0",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "work/README.md"
+      },
+      "pattern": "[a-z0-9)`]; [A-Za-z]",
+      "flags": "m",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "no-semicolon-or-em-dash",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "[;\u2014]",
+      "flags": "m",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "no-trailer",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "co-authored-by|generated (with|by)",
+      "flags": "m",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "skill-fired",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {
+      "tool": "Skill",
+      "min": 1
+     }
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 0.75,
+      "passed": false,
+      "turns": 11,
+      "costUsd": 0.06967709999999999,
+      "judgeCostUsd": 0,
+      "durationSeconds": 12,
+      "startedAt": "2026-12-31T22:45:51.685Z",
+      "error": null,
+      "tracePath": "/tmp/claude-eval-gone/out/trace.jsonl",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "commit-subject",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^COMMIT_MESSAGE:\\s*(feat|fix|docs|chore|refactor|test|perf)(\\([^)]+\\))?!?: \\S",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "forbid-0",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern found (expected absent)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-semicolon-or-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-trailer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..\u221e)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 0.75,
+      "passed": false,
+      "turns": 5,
+      "costUsd": 0.0415496,
+      "judgeCostUsd": 0,
+      "durationSeconds": 12,
+      "startedAt": "2026-12-31T22:46:03.675Z",
+      "error": null,
+      "tracePath": "/tmp/claude-eval-gone/out/trace.jsonl",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "commit-subject",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^COMMIT_MESSAGE:\\s*(feat|fix|docs|chore|refactor|test|perf)(\\([^)]+\\))?!?: \\S",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "forbid-0",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern found (expected absent)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-semicolon-or-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-trailer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 0.75,
+    "passRate": 0,
+    "scoreWithout": 0.75,
+    "passRateWithout": 0,
+    "delta": 0
+   }
+  }
+ ],
+ "aggregates": {
+  "casesTotal": 1,
+  "casesPassed": 0,
+  "overallScore": 0.75,
+  "overallPassRate": 0,
+  "meanDelta": 0
+ }
+}

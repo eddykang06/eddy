@@ -1,0 +1,12 @@
+[
+  {"id": "r01", "repo": "boston-guide", "base": "35b0d18", "task": "Bring the README to the standard structure for a polished, outward-facing project README.", "file": "README.md", "must": ["## Layout", "## Quick start"]},
+  {"id": "r02", "repo": "jot", "base": "1d79316", "task": "Centre the README header the way the eddy project README does.", "file": "README.md", "must": ["align=\"center\""]},
+  {"id": "r03", "repo": "jot", "base": "61aad4e", "task": "Clean up the README prose. Split any sentence joined by a semicolon into two sentences.", "file": "README.md", "forbid": ["[a-z0-9)`]; [A-Za-z]"]},
+  {"id": "r04", "repo": "jot", "base": "d89bacf", "task": "Show the jot logo at the top of the README. The logo file is already in the repo.", "file": "README.md", "must": ["(?i)logo"]},
+  {"id": "r05", "repo": "jot", "base": "636c12c", "task": "The Quick start tells people to set VAPID_SUBJECT in the Cloudflare dashboard. Make it a Worker secret set with wrangler instead, and keep the comment in wrangler.toml accurate.", "file": "README.md", "must": ["wrangler secret put VAPID_SUBJECT"]},
+  {"id": "r06", "repo": "jot", "base": "4218525", "task": "Use the website's Source Code Pro font for code in the web app's stylesheet, with the usual monospace fallbacks.", "file": "public/style.css", "must": ["Source Code Pro"]},
+  {"id": "r07", "repo": "eddykang06.github.io", "base": "a7ae98f", "task": "Split the Projects page into a Tools section and an ML section.", "file": "content/home.md", "must": []},
+  {"id": "r08", "repo": "boston-guide", "base": "d7dc8b3", "task": "The maps break because the current tile provider needs a key. Switch the Boston and neighborhood maps to the keyless OpenStreetMap tiles with the right attribution.", "file": "src/components/BostonMap.astro", "must": ["tile\\.openstreetmap\\.org"]},
+  {"id": "r09", "repo": "boston-guide", "base": "4222a33", "task": "The deploy workflow fails on the default Node version. Pin Node 22 for the Astro deploy action.", "file": ".github/workflows/deploy.yml", "must": ["node-version: 22"]},
+  {"id": "r10", "repo": "eddykang06.github.io", "base": "5615d6a", "task": "Hide the blog tab and skip building the blog page until there is a post to show. Drafts still build only with the --drafts flag.", "file": "build.py", "must": []}
+]
