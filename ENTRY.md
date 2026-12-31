@@ -127,6 +127,10 @@ such as seeds, data leakage and evaluation protocol. -->
 - Commit a minor change, such as a small layout tweak or a wording fix, straight
   to main. Open a pull request only for a medium or large change that alters a
   project's structure, layout or ideology.
+- Keep agents off the history as contributors. Author and commit every commit
+  and pull request only as Eddy's own account. Put no agent name, no
+  `Co-authored-by` or `Generated-by` trailer and no agent signature in commit
+  messages or pull request text.
 
 <!-- TODO(eddy): commit message style, PR descriptions, review comments, and
 attribution. -->
