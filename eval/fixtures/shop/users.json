@@ -1,0 +1,72 @@
+[
+  {
+    "name": "ana",
+    "role": "admin",
+    "active": true
+  },
+  {
+    "name": "ben",
+    "role": "viewer",
+    "active": true
+  },
+  {
+    "name": "chloe",
+    "role": "admin",
+    "active": false
+  },
+  {
+    "name": "dev",
+    "role": "editor",
+    "active": true
+  },
+  {
+    "name": "ema",
+    "role": "admin",
+    "active": true
+  },
+  {
+    "name": "femi",
+    "role": "viewer",
+    "active": false
+  },
+  {
+    "name": "gus",
+    "role": "admin",
+    "active": true
+  },
+  {
+    "name": "hana",
+    "role": "editor",
+    "active": false
+  },
+  {
+    "name": "ivo",
+    "role": "viewer",
+    "active": true
+  },
+  {
+    "name": "jin",
+    "role": "admin",
+    "active": false
+  },
+  {
+    "name": "kai",
+    "role": "viewer",
+    "active": true
+  },
+  {
+    "name": "lena",
+    "role": "editor",
+    "active": true
+  },
+  {
+    "name": "mo",
+    "role": "admin",
+    "active": true
+  },
+  {
+    "name": "nia",
+    "role": "viewer",
+    "active": true
+  }
+]

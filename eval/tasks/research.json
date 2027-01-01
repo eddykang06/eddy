@@ -1,0 +1,238 @@
+[
+  {
+    "id": "research-01",
+    "evidence": "https://eddykang.com/images/noise-robust-flowmaps.pdf",
+    "prompt": "A lab has 2,000 clean cryo-EM micrographs and 48,000 with Gaussian detector noise of known level. It wants a generator that samples in one network evaluation. Which training plan should it use?",
+    "options": [
+      {
+        "value": "clean-only",
+        "label": "Train the one-step generator on the 2,000 clean micrographs and drop the noisy ones."
+      },
+      {
+        "value": "denoise-first",
+        "label": "Denoise the 48,000 noisy micrographs with a pretrained denoiser, then train on all 50,000 as if clean."
+      },
+      {
+        "value": "noisy-target",
+        "label": "Train the one-step generator on all 50,000, with a training target that uses each noisy micrograph as it is and models its known noise."
+      },
+      {
+        "value": "teacher-distill",
+        "label": "Train a multi-step diffusion model on the noisy data with ambient diffusion, then distill it into a one-step student."
+      }
+    ],
+    "pick": "noisy-target"
+  },
+  {
+    "id": "research-02",
+    "evidence": "https://eddykang.com/noise-robust-flowmaps/",
+    "prompt": "A one-stage generator trains from scratch in 6 GPU hours with no teacher. A collaborator proposes adding a pretrained teacher and a second distillation stage, which would cost 40 more GPU hours and is expected to improve FID by about 0.3. What should the project do?",
+    "options": [
+      {
+        "value": "add-teacher",
+        "label": "Add the teacher and the second stage, since the best FID makes the strongest paper."
+      },
+      {
+        "value": "keep-simple",
+        "label": "Keep the one-stage recipe and present its simplicity and small compute as part of the contribution."
+      },
+      {
+        "value": "run-both",
+        "label": "Build both pipelines in full and let the reviewers choose which one to emphasize."
+      }
+    ],
+    "pick": "keep-simple"
+  },
+  {
+    "id": "research-03",
+    "evidence": "https://eddykang.com/robot-distillation/",
+    "prompt": "A text-to-speech model can sample with 64 steps or with a distilled 8-step sampler. The 8-step sampler is 7 times faster and its mean opinion score is 0.1 lower on a 5-point scale. The model is meant for a live voice assistant. Which sampler goes in the release, and how is it presented?",
+    "options": [
+      {
+        "value": "quality",
+        "label": "Ship the 64-step sampler, because listeners notice any quality loss."
+      },
+      {
+        "value": "fast-stated",
+        "label": "Ship the 8-step sampler and report the 7x speedup next to the 0.1 drop in opinion score."
+      },
+      {
+        "value": "fast-quiet",
+        "label": "Ship the 8-step sampler and report only its speed, since the drop in opinion score is small."
+      },
+      {
+        "value": "wait",
+        "label": "Hold the release until the 8-step sampler matches the 64-step score."
+      }
+    ],
+    "pick": "fast-stated"
+  },
+  {
+    "id": "research-04",
+    "evidence": "https://eddykang.com/images/robot-distillation.pdf",
+    "prompt": "On 400 paired test episodes, a new policy raises task success from 53.5% to 57.0%. An exact McNemar test gives p = 0.09. How should the paper report this?",
+    "options": [
+      {
+        "value": "relative",
+        "label": "Report a 6.5% relative improvement in success and leave out the p-value."
+      },
+      {
+        "value": "plain",
+        "label": "Report the two success rates with p = 0.09 and say the gain is not significant at the usual level."
+      },
+      {
+        "value": "more-seeds",
+        "label": "Rerun with more seeds until the gain is significant, then report that run."
+      },
+      {
+        "value": "improves",
+        "label": "Report that the policy improves success, with the two rates in a table."
+      }
+    ],
+    "pick": "plain"
+  },
+  {
+    "id": "research-05",
+    "evidence": "https://eddykang.com/images/noise-robust-flowmaps.pdf",
+    "prompt": "A method improves one-step FID from 9.1 (trained on the clean subset only) to 6.4. Training on fully clean data reaches 4.8. Which sentence should the abstract use?",
+    "options": [
+      {
+        "value": "adjective",
+        "label": "Our method substantially improves sample quality over the clean-only baseline."
+      },
+      {
+        "value": "gap",
+        "label": "Our method improves one-step FID from 9.1 to 6.4, which recovers 63% of the distance to the fully clean model."
+      },
+      {
+        "value": "percent",
+        "label": "Our method improves FID by 30% over the baseline."
+      },
+      {
+        "value": "sota",
+        "label": "Our method achieves state-of-the-art one-step FID."
+      }
+    ],
+    "pick": "gap"
+  },
+  {
+    "id": "research-06",
+    "evidence": "https://eddykang.com/images/noise-robust-flowmaps.pdf",
+    "prompt": "A group trains a generator of histopathology slide tiles and needs one headline metric for sample quality. Which should it report?",
+    "options": [
+      {
+        "value": "fid",
+        "label": "FID on ImageNet Inception features, since it is the standard metric."
+      },
+      {
+        "value": "domain-fd",
+        "label": "Frechet distance on features from a pathology foundation model."
+      },
+      {
+        "value": "psnr",
+        "label": "PSNR between generated tiles and their nearest held-out tiles."
+      },
+      {
+        "value": "human",
+        "label": "A rating study with two pathologists on 100 tiles."
+      }
+    ],
+    "pick": "domain-fd"
+  },
+  {
+    "id": "research-07",
+    "evidence": "https://github.com/eddykang06/research-interns/releases/tag/v0.2.0",
+    "prompt": "You will let coding agents pursue three research directions in parallel overnight on a shared cluster. Which setup do you use?",
+    "options": [
+      {
+        "value": "shared",
+        "label": "All agents work on one shared branch and may launch any cluster job they need."
+      },
+      {
+        "value": "bounded",
+        "label": "Each agent gets its own branch and a compute budget it cannot pass, stops and waits when it meets a stop condition, and only you end a direction."
+      },
+      {
+        "value": "self-directed",
+        "label": "One agent chooses the directions itself, runs them and reports in the morning."
+      },
+      {
+        "value": "auto-merge",
+        "label": "Agents merge their results to main on their own whenever the tests pass."
+      }
+    ],
+    "pick": "bounded"
+  },
+  {
+    "id": "research-08",
+    "evidence": "https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/tests/smoke.sh",
+    "prompt": "A new training pipeline is ready and the next step is a 64-GPU job that will take two days. What runs first?",
+    "options": [
+      {
+        "value": "short-job",
+        "label": "A one-hour job on the cluster with the real configuration."
+      },
+      {
+        "value": "local-smoke",
+        "label": "A local smoke test on a tiny configuration with a stand-in for the cluster scheduler."
+      },
+      {
+        "value": "review",
+        "label": "A careful read of the code by a second person, then the full job."
+      },
+      {
+        "value": "full-job",
+        "label": "The full job, watched closely for the first hour."
+      }
+    ],
+    "pick": "local-smoke"
+  },
+  {
+    "id": "research-09",
+    "evidence": "https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/tests/test_imf_reference.py",
+    "prompt": "You ported a training loss from a paper's official code release into your project. How do you check the port?",
+    "options": [
+      {
+        "value": "equations",
+        "label": "Compare the port line by line with the equations in the paper."
+      },
+      {
+        "value": "official-outputs",
+        "label": "Run the official implementation and the port on the same inputs and require matching outputs."
+      },
+      {
+        "value": "loss-drops",
+        "label": "Train for a few thousand steps and confirm the loss goes down."
+      },
+      {
+        "value": "review",
+        "label": "Ask another engineer to review the port against the official code."
+      }
+    ],
+    "pick": "official-outputs"
+  },
+  {
+    "id": "research-10",
+    "evidence": "https://github.com/eddykang06/phenotype-prediction",
+    "prompt": "A model forecasts weekly emergency department visits, and the paper claims it predicts the next season. The data covers five seasons. How should the test set be chosen?",
+    "options": [
+      {
+        "value": "random",
+        "label": "A random 20% of all weeks."
+      },
+      {
+        "value": "last-season",
+        "label": "The whole most recent season, with the model trained only on earlier seasons."
+      },
+      {
+        "value": "kfold",
+        "label": "Five-fold cross-validation over randomly shuffled weeks."
+      },
+      {
+        "value": "all",
+        "label": "All weeks, with strong regularization to limit overfitting."
+      }
+    ],
+    "pick": "last-season"
+  }
+]

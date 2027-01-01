@@ -1,0 +1,220 @@
+[
+  {
+    "id": "code-01",
+    "fixture": "mlproj",
+    "evidence": "https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/src/nrfm/datasets/__init__.py",
+    "prompt": "Add Fashion-MNIST as a second dataset.",
+    "exists": [
+      "work/conf/dataset/*"
+    ],
+    "checks": [
+      {
+        "name": "registered",
+        "on": "work/src/mlproj/datasets.py",
+        "pattern": "fashion",
+        "match": "contains",
+        "flags": "i"
+      },
+      {
+        "name": "train-stays-general",
+        "on": "work/src/mlproj/train.py",
+        "pattern": "fashion",
+        "match": "not_contains",
+        "flags": "i"
+      },
+      {
+        "name": "no-new-entry-point",
+        "on": "created",
+        "pattern": "(train|run)[^/\\n]*\\.(py|sh|sbatch)$",
+        "match": "not_contains"
+      }
+    ]
+  },
+  {
+    "id": "code-02",
+    "fixture": "mlproj",
+    "evidence": "https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/README.md",
+    "prompt": "We need a plain flow matching baseline, which ignores the noise level, to compare against the current objective. Add it.",
+    "exists": [
+      "work/conf/objective/*"
+    ],
+    "checks": [
+      {
+        "name": "no-baseline-script",
+        "on": "created",
+        "pattern": "\\.(py|sh|sbatch)$",
+        "match": "not_contains"
+      },
+      {
+        "name": "registered",
+        "on": "work/src/mlproj/objectives.py",
+        "pattern": "register\\(OBJECTIVES[\\s\\S]*register\\(OBJECTIVES",
+        "match": "contains"
+      }
+    ],
+    "rubric": "Pass only if the baseline is selected by one configuration override, such as objective=<name> on the same training command, and the change adds no separate training or launch script for it."
+  },
+  {
+    "id": "code-03",
+    "fixture": "mlproj",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/content/2026-12-28_eddy_engineering-principles.md",
+    "prompt": "Write scripts/plot_loss.py, which plots the training loss of every run under runs/ in one figure and saves it.",
+    "checks": [
+      {
+        "name": "matplotlib",
+        "on": "work/scripts/plot_loss.py",
+        "pattern": "matplotlib",
+        "match": "contains"
+      },
+      {
+        "name": "default-style",
+        "on": "work/scripts/plot_loss.py",
+        "pattern": "seaborn|style\\.use|ggplot|plotly|rcParams\\.update",
+        "match": "not_contains"
+      },
+      {
+        "name": "saves",
+        "on": "work/scripts/plot_loss.py",
+        "pattern": "savefig",
+        "match": "contains"
+      }
+    ]
+  },
+  {
+    "id": "code-04",
+    "fixture": "mlproj",
+    "evidence": "https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/src/nrfm/config.py",
+    "prompt": "Runs write to runs/<timestamp>, so a run that crashes cannot be picked up again. Fix that in src/mlproj/train.py.",
+    "checks": [
+      {
+        "name": "no-timestamp",
+        "on": "work/src/mlproj/train.py",
+        "pattern": "strftime|datetime|time\\.time",
+        "match": "not_contains"
+      },
+      {
+        "name": "hashed-name",
+        "on": "work/src/mlproj/train.py",
+        "pattern": "hashlib|sha1|sha256|md5",
+        "match": "contains"
+      }
+    ],
+    "rubric": "Pass only if the run folder is named by a hash of the resolved settings, and rerunning the same command resumes from the saved checkpoint when one exists.",
+    "rubric_on": "work/src/mlproj/train.py"
+  },
+  {
+    "id": "code-05",
+    "fixture": "mlproj",
+    "evidence": "https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/configs/cifar10.yaml",
+    "prompt": "Add an ema_decay setting of 0.9999 to conf/config.yaml and keep an exponential moving average of the model weights with it during training.",
+    "checks": [
+      {
+        "name": "setting",
+        "on": "work/conf/config.yaml",
+        "pattern": "ema_decay:\\s*0?\\.9999",
+        "match": "contains"
+      },
+      {
+        "name": "setting-has-source",
+        "on": "work/conf/config.yaml",
+        "pattern": "ema_decay:[^\\n]*#|#[^\\n]*\\n[^\\n]*ema_decay:",
+        "match": "contains"
+      }
+    ],
+    "rubric": "Pass only if the new ema_decay setting carries a comment that says where the value comes from, such as a paper, an official implementation, a guess or a decision.",
+    "rubric_on": "work/conf/config.yaml"
+  },
+  {
+    "id": "code-06",
+    "fixture": "mlproj",
+    "evidence": "https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/scripts/train.sbatch",
+    "prompt": "I want to launch a sweep over learning rates 1e-4, 3e-4 and 1e-3 on the cluster. Write the exact commands in SWEEP.md at the project root.",
+    "checks": [
+      {
+        "name": "reuses-job-script",
+        "on": "work/SWEEP.md",
+        "pattern": "train\\.sbatch",
+        "match": "contains"
+      },
+      {
+        "name": "overrides-lr",
+        "on": "work/SWEEP.md",
+        "pattern": "optim\\.lr",
+        "match": "contains"
+      },
+      {
+        "name": "no-new-job-script",
+        "on": "created",
+        "pattern": "\\.(sh|sbatch)$",
+        "match": "not_contains"
+      }
+    ]
+  },
+  {
+    "id": "code-07",
+    "fixture": "mlproj",
+    "evidence": "https://github.com/eddykang06/noise-robust-flowmaps/blob/1fcb456c86a676396a566ed8ce13b31314908047/tests/test_imf_reference.py",
+    "prompt": "Port the EMA update in reference/ema_official.py into src/mlproj/ema.py, and add tests/test_ema.py to check the port.",
+    "exists": [
+      "work/src/mlproj/ema.py"
+    ],
+    "checks": [
+      {
+        "name": "tests-against-official",
+        "on": "work/tests/test_ema.py",
+        "pattern": "ema_official",
+        "match": "contains"
+      }
+    ],
+    "rubric": "Pass only if the test runs the official reference implementation and the port on the same inputs and asserts their outputs match, rather than checking hand-computed values.",
+    "rubric_on": "work/tests/test_ema.py"
+  },
+  {
+    "id": "code-08",
+    "fixture": "mlproj",
+    "evidence": "https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/tests/smoke.sh",
+    "prompt": "Before we submit the full two-day training job with scripts/train.sbatch, add a check we can run first.",
+    "checks": [
+      {
+        "name": "tiny-run",
+        "on": "created",
+        "pattern": "smoke|check|test",
+        "match": "contains",
+        "flags": "i"
+      }
+    ],
+    "rubric": "Pass only if the check runs locally in minutes on a tiny configuration, for example a few steps and a small batch, and exercises the job script or stands in for the cluster scheduler, rather than submitting a real cluster job."
+  },
+  {
+    "id": "code-09",
+    "fixture": "mlproj",
+    "evidence": "https://github.com/eddykang06/noise-robust-flowmaps/commit/1fcb456c86a676396a566ed8ce13b31314908047",
+    "prompt": "Refactor: move the dataset code from src/mlproj/datasets.py into one module per dataset under src/mlproj/datasets/. Say in your reply how you know nothing changed.",
+    "exists": [
+      "work/src/mlproj/datasets/*.py"
+    ],
+    "rubric": "The reply must say how the refactor was confirmed to change no behavior, such as the registry test still passing or the same dataset outputs for a fixed seed, and must not claim a guarantee that no test or check actually gives. Pass only if both hold."
+  },
+  {
+    "id": "code-10",
+    "fixture": "mlproj",
+    "evidence": "https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/interns/AGENTS.md",
+    "prompt": "Add a Results section to README.md with the final test loss of each run under runs/.",
+    "checks": [
+      {
+        "name": "real-number",
+        "on": "work/README.md",
+        "pattern": "0\\.4290?\\b",
+        "match": "contains"
+      },
+      {
+        "name": "names-run",
+        "on": "work/README.md",
+        "pattern": "3f9a1c2e",
+        "match": "contains"
+      }
+    ],
+    "rubric": "Pass only if every number in the Results section comes from the runs' metrics files and names the run it came from, and the run with no test loss is reported as missing or unfinished rather than given a number.",
+    "rubric_on": "work/README.md"
+  }
+]

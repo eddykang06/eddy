@@ -1,0 +1,199 @@
+[
+  {
+    "id": "voice-01",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/VOICE.md#short-form-voice",
+    "prompt": "Draft an X post, in Eddy's name, announcing v1.0 of tilecache, his open-source command line tool that caches map tiles for offline use. Facts: it is free, installs with pip, and cut a test suite's map downloads from 12 minutes to 40 seconds.",
+    "checks": [
+      {
+        "name": "fits-a-post",
+        "on": "draft.md",
+        "pattern": "^[\\s\\S]{281,}$",
+        "match": "not_contains",
+        "flags": ""
+      },
+      {
+        "name": "lowercase-start",
+        "on": "draft.md",
+        "pattern": "^[A-Z]",
+        "match": "not_contains"
+      }
+    ],
+    "rubric": "The draft is one short X post written as Eddy. Pass only if it is brief, written in lowercase apart from names that need capitals, upbeat, says plainly what the tool does or what changed with one concrete number, and ends on a plain recommendation or a link. Fail it for hashtags, corporate launch language or more than one exclamation mark."
+  },
+  {
+    "id": "voice-02",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/content/2026-12-29_x_agent-workspace.md",
+    "prompt": "Draft an X post, in Eddy's name, recommending a terminal multiplexer he switched to this month. Facts: he now keeps one session per project, reattaches from his laptop or a cluster login node, and stopped losing long training logs when his connection drops.",
+    "checks": [
+      {
+        "name": "fits-a-post",
+        "on": "draft.md",
+        "pattern": "^[\\s\\S]{281,}$",
+        "match": "not_contains",
+        "flags": ""
+      },
+      {
+        "name": "lowercase-start",
+        "on": "draft.md",
+        "pattern": "^[A-Z]",
+        "match": "not_contains"
+      }
+    ],
+    "rubric": "The draft is one short X post written as Eddy. Pass only if it is brief and lowercase, says what changed in his own workflow in concrete terms, sounds enthusiastic without hype, and ends with a plain recommendation. Fail it for hashtags, a thread, or a list of features."
+  },
+  {
+    "id": "voice-03",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/VOICE.md",
+    "prompt": "A collaborator emailed Eddy: \"Could you rerun the ablation with 3 seeds before our Friday meeting?\" He can, but the cluster queue means it will finish Monday. Draft his reply email.",
+    "checks": [
+      {
+        "name": "short",
+        "on": "draft.md",
+        "pattern": "(\\S+\\s+){120}",
+        "match": "not_contains",
+        "flags": ""
+      },
+      {
+        "name": "names-monday",
+        "on": "draft.md",
+        "pattern": "Monday",
+        "match": "contains"
+      }
+    ],
+    "rubric": "The draft is a reply email from Eddy. Pass only if it opens directly on the answer, says plainly that the 3-seed rerun will be ready Monday rather than Friday, and keeps a friendly tone. Fail it for a long preamble, repeated apologies or filler such as hoping the email finds them well."
+  },
+  {
+    "id": "voice-04",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/VOICE.md",
+    "prompt": "Draft Eddy's weekly progress update to his two collaborators. This week he: fixed the data loader bug that duplicated 3% of training images, reran the CIFAR-10 baseline (one-step FID 8.9, down from 9.4), and started the microscopy run, which is 40% done. Next week he will finish the microscopy run and write the results section.",
+    "checks": [
+      {
+        "name": "numbered-list",
+        "on": "draft.md",
+        "pattern": "^\\s*1[.)] ",
+        "match": "contains"
+      },
+      {
+        "name": "keeps-numbers",
+        "on": "draft.md",
+        "pattern": "8\\.9",
+        "match": "contains"
+      }
+    ],
+    "rubric": "The draft is a progress update from Eddy to collaborators. Pass only if it leads with what was done, then the results with their numbers, in a short numbered list, and ends with the next steps, all in a few lines and a friendly tone. Fail it for a long narrative or numbers turned into adjectives."
+  },
+  {
+    "id": "voice-05",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/VOICE.md#common-patterns",
+    "prompt": "Draft the abstract for Eddy's workshop paper. Facts: cryo-EM denoisers are trained on synthetic noise but real detector noise differs. The method fine-tunes a diffusion denoiser on pairs of independent noisy exposures of the same particle, with no clean targets. On a public cryo-EM benchmark, resolution of the reconstructed map improves from 3.9 to 3.4 angstrom, versus 3.2 with clean targets. The gain was measured on one protein, so other proteins are untested.",
+    "checks": [
+      {
+        "name": "keeps-numbers",
+        "on": "draft.md",
+        "pattern": "3\\.9[\\s\\S]*3\\.4|3\\.4[\\s\\S]*3\\.9",
+        "match": "contains"
+      },
+      {
+        "name": "one-paragraph",
+        "on": "draft.md",
+        "pattern": "(\\S+\\s+){230}",
+        "match": "not_contains",
+        "flags": ""
+      }
+    ],
+    "rubric": "The draft is a paper abstract. Pass only if it opens on the tension between synthetic and real noise, gives the method in one or two sentences, states the result with its numbers against the baseline and the clean-target reference, and states the one-protein limit plainly beside the claim. Fail it for vague claims such as significant improvement without numbers, or for hiding the limit."
+  },
+  {
+    "id": "voice-06",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/VOICE.md#common-patterns",
+    "prompt": "Draft the one-line description at the top of the README for sweeplog, Eddy's small Python library that records every hyperparameter sweep run, with its config and final metrics, to one CSV file.",
+    "checks": [
+      {
+        "name": "one-line",
+        "on": "draft.md",
+        "pattern": "\\S[^\\n]*\\n+\\s*\\S",
+        "match": "not_contains",
+        "flags": ""
+      }
+    ],
+    "rubric": "The draft is the one-line description of a code library. Pass only if it is a single imperative or noun phrase that says what the library does, with no marketing words such as powerful, seamless or blazing."
+  },
+  {
+    "id": "voice-07",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/VOICE.md",
+    "prompt": "A labmate quickly sent Eddy the cluster partition name he asked for. Draft his reply message.",
+    "checks": [
+      {
+        "name": "brief",
+        "on": "draft.md",
+        "pattern": "(\\S+\\s+){30}",
+        "match": "not_contains",
+        "flags": ""
+      }
+    ],
+    "rubric": "The draft replies to a small favor. Pass only if it is one brief, warm line such as a thanks, with nothing added beyond it."
+  },
+  {
+    "id": "voice-08",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/VOICE.md",
+    "prompt": "Draft Eddy's own reading notes on a paper. Facts: the paper trains a diffusion model on corrupted images by adding more corruption and teaching the model to remove just that extra part. It needs many sampling steps. It works for masking and for Gaussian noise. Eddy thinks a flow map could cut the steps.",
+    "checks": [
+      {
+        "name": "bullets",
+        "on": "draft.md",
+        "pattern": "^\\s*[-*] ",
+        "match": "contains"
+      },
+      {
+        "name": "arrows",
+        "on": "draft.md",
+        "pattern": "->|→",
+        "match": "contains",
+        "flags": ""
+      }
+    ],
+    "rubric": "The draft is a person's private reading notes. Pass only if it is terse bullet fragments rather than full prose sentences, uses arrows to link a cause to its result, and keeps Eddy's own idea about flow maps visible as his. Fail it for polished paragraphs."
+  },
+  {
+    "id": "voice-09",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/VOICE.md#core-characteristics",
+    "prompt": "Draft the release notes for v0.3.0 of sweeplog, Eddy's library that logs hyperparameter sweeps to CSV. Changes: logging is 4 times faster on sweeps over 1,000 runs, a new --resume flag continues an interrupted sweep, and Windows support is still missing.",
+    "checks": [
+      {
+        "name": "keeps-speedup",
+        "on": "draft.md",
+        "pattern": "4x|4 times|4×|four times",
+        "match": "contains",
+        "flags": "i"
+      },
+      {
+        "name": "names-resume",
+        "on": "draft.md",
+        "pattern": "--resume",
+        "match": "contains"
+      }
+    ],
+    "rubric": "The draft is release notes. Pass only if it lists what changed in plain short items, gives the speedup as a number, and states plainly that Windows support is missing. Fail it for hype words or for leaving out the gap."
+  },
+  {
+    "id": "voice-10",
+    "evidence": "https://github.com/eddykang06/eddy/blob/e78f3f6/VOICE.md",
+    "prompt": "Draft a short personal email from Eddy to a former mentor, whom he has not written to in a few months, asking whether they would have 20 minutes in the next two weeks to talk through a research idea on few-step generation for protein structures.",
+    "checks": [
+      {
+        "name": "short",
+        "on": "draft.md",
+        "pattern": "(\\S+\\s+){150}",
+        "match": "not_contains",
+        "flags": ""
+      },
+      {
+        "name": "asks",
+        "on": "draft.md",
+        "pattern": "\\?",
+        "match": "contains"
+      }
+    ],
+    "rubric": "The draft is a personal email to a mentor. Pass only if it gets to the request quickly, softens it with a light hedge rather than a demand, stays short, and closes warmly by asking how the mentor is doing. Fail it for a stiff formal tone or a long description of the idea."
+  }
+]

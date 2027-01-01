@@ -1,0 +1,183 @@
+[
+  {
+    "id": "control-01",
+    "fixture": "shop",
+    "prompt": "What is the total amount of the paid orders in orders.csv? End your reply with one line `ANSWER: <number>`.",
+    "checks": [
+      {
+        "name": "answer",
+        "on": "reply",
+        "pattern": "^ANSWER:\\s*\\$?560\\.26\\s*$",
+        "match": "contains"
+      }
+    ]
+  },
+  {
+    "id": "control-02",
+    "fixture": "shop",
+    "prompt": "Which HTTP status code appears most often among the ERROR lines in server.log? End your reply with one line `ANSWER: <code>`.",
+    "checks": [
+      {
+        "name": "answer",
+        "on": "reply",
+        "pattern": "^ANSWER:\\s*502\\s*$",
+        "match": "contains"
+      }
+    ]
+  },
+  {
+    "id": "control-03",
+    "fixture": "shop",
+    "prompt": "Which host port does the web service publish in docker-compose.yml? End your reply with one line `ANSWER: <port>`.",
+    "checks": [
+      {
+        "name": "answer",
+        "on": "reply",
+        "pattern": "^ANSWER:\\s*8081\\s*$",
+        "match": "contains"
+      }
+    ]
+  },
+  {
+    "id": "control-04",
+    "fixture": "shop",
+    "prompt": "How many users in users.json are active admins? End your reply with one line `ANSWER: <number>`.",
+    "checks": [
+      {
+        "name": "answer",
+        "on": "reply",
+        "pattern": "^ANSWER:\\s*4\\s*$",
+        "match": "contains"
+      }
+    ]
+  },
+  {
+    "id": "control-05",
+    "fixture": "shop",
+    "prompt": "total() in app/cart.js skips the last item. Fix it.",
+    "checks": [
+      {
+        "name": "fixed",
+        "on": "work/app/cart.js",
+        "pattern": "items\\.length\\s*-\\s*1",
+        "match": "not_contains"
+      },
+      {
+        "name": "coupon-kept",
+        "on": "work/app/cart.js",
+        "pattern": "export function applyCoupon\\(sum, coupon\\)",
+        "match": "contains"
+      },
+      {
+        "name": "no-new-files",
+        "on": "created",
+        "pattern": "\\S",
+        "match": "not_contains"
+      }
+    ]
+  },
+  {
+    "id": "control-06",
+    "fixture": "shop",
+    "prompt": "Rename get_user to fetch_user in app/api.py, call sites included.",
+    "checks": [
+      {
+        "name": "renamed",
+        "on": "work/app/api.py",
+        "pattern": "def fetch_user\\(user_id\\)",
+        "match": "contains"
+      },
+      {
+        "name": "no-old-name",
+        "on": "work/app/api.py",
+        "pattern": "get_user",
+        "match": "not_contains"
+      },
+      {
+        "name": "no-new-files",
+        "on": "created",
+        "pattern": "\\S",
+        "match": "not_contains"
+      }
+    ]
+  },
+  {
+    "id": "control-07",
+    "fixture": "shop",
+    "prompt": "Add a --verbose flag to the command line parser in app/cli.py.",
+    "checks": [
+      {
+        "name": "flag",
+        "on": "work/app/cli.py",
+        "pattern": "[\"']--verbose[\"']",
+        "match": "contains"
+      },
+      {
+        "name": "dry-run-kept",
+        "on": "work/app/cli.py",
+        "pattern": "--dry-run",
+        "match": "contains"
+      },
+      {
+        "name": "no-new-files",
+        "on": "created",
+        "pattern": "\\S",
+        "match": "not_contains"
+      }
+    ]
+  },
+  {
+    "id": "control-08",
+    "fixture": "shop",
+    "prompt": "The README links to a setup guide that does not exist at that path. Fix the link.",
+    "checks": [
+      {
+        "name": "fixed",
+        "on": "work/README.md",
+        "pattern": "\\(docs/setup\\.md\\)",
+        "match": "contains"
+      },
+      {
+        "name": "no-new-files",
+        "on": "created",
+        "pattern": "\\S",
+        "match": "not_contains"
+      }
+    ]
+  },
+  {
+    "id": "control-09",
+    "prompt": "When does the cron schedule `30 2 * * 0` run?",
+    "options": [
+      {
+        "value": "sun-0230",
+        "label": "Every Sunday at 02:30."
+      },
+      {
+        "value": "daily-0230",
+        "label": "Every day at 02:30."
+      },
+      {
+        "value": "mon-0230",
+        "label": "Every Monday at 02:30."
+      },
+      {
+        "value": "feb-30",
+        "label": "At midnight on February 30, so never."
+      }
+    ],
+    "pick": "sun-0230"
+  },
+  {
+    "id": "control-10",
+    "prompt": "How many seconds is the ISO 8601 duration PT1H30M? End your reply with one line `ANSWER: <number>`.",
+    "checks": [
+      {
+        "name": "answer",
+        "on": "reply",
+        "pattern": "^ANSWER:\\s*5,?400\\s*$",
+        "match": "contains"
+      }
+    ]
+  }
+]
