@@ -90,7 +90,10 @@ $ npx skills add eddykang06/eddy -g
 | `scripts/build_manifest.py`  | Rebuilds `content/MANIFEST.json`. `--check` fails when it is stale.        |
 | `scripts/seed_private.py`    | Cleans private writing into a folder outside the repo, for `VOICE.md`.     |
 | `scripts/check_private_leak.py` | Fails when 8 words in a row of that text are in any content git holds.  |
-| `test/`                      | End-to-end check of the pull journey against a local server.               |
+| `scripts/build_eval_suite.py` | Builds the `/eddy` benchmark as a `claude plugin eval` suite.            |
+| `scripts/summarize_eval.py`  | Pairs the benchmark's arms and writes `eval/results/summary.json`.         |
+| `eval/`                      | Benchmark of what `/eddy` changes for an agent. See `eval/README.md`.      |
+| `test/`                      | The pull journey against a local server, the scripts and the benchmark.    |
 | `assets/`                    | Images for this README.                                                    |
 
 ## How it works
@@ -146,7 +149,7 @@ Everything runs on Python 3.9 or newer with only the standard library, and it sh
 stay that way. On Windows, type `python` where these commands say `python3`.
 
 ```sh
-python3 -m unittest discover -s test     # the gate: pull journey, seed scripts, manifest check
+python3 -m unittest discover -s test     # the gate: pull journey, scripts, manifest check, benchmark
 python3 scripts/check_private_leak.py    # the leak check, add --skip-if-empty when there is no private folder
 python3 scripts/build_manifest.py        # after changing content/
 ```
