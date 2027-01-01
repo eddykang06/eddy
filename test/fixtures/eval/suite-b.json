@@ -1,0 +1,248 @@
+{
+ "claudeVersion": "2.1.358",
+ "costUsd": 17.234779399999997,
+ "suite": {
+  "modelOverride": "sonnet",
+  "plugins": [
+   {
+    "version": "pinned-a41e874-bare"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "code-04",
+   "arms": {
+    "with": [
+     {
+      "score": 1,
+      "turns": 19,
+      "costUsd": 0.1483224,
+      "durationSeconds": 31,
+      "graders": [
+       {
+        "name": "hashed-name",
+        "passed": true
+       },
+       {
+        "name": "no-timestamp",
+        "passed": true
+       },
+       {
+        "name": "rubric",
+        "passed": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "turns": 13,
+      "costUsd": 0.1240117,
+      "durationSeconds": 26,
+      "graders": [
+       {
+        "name": "hashed-name",
+        "passed": true
+       },
+       {
+        "name": "no-timestamp",
+        "passed": true
+       },
+       {
+        "name": "rubric",
+        "passed": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "turns": 19,
+      "costUsd": 0.1420782,
+      "durationSeconds": 30,
+      "graders": [
+       {
+        "name": "hashed-name",
+        "passed": true
+       },
+       {
+        "name": "no-timestamp",
+        "passed": true
+       },
+       {
+        "name": "rubric",
+        "passed": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 0,
+      "turns": 4,
+      "costUsd": 0.05883540000000001,
+      "durationSeconds": 25,
+      "graders": [
+       {
+        "name": "hashed-name",
+        "passed": false
+       },
+       {
+        "name": "no-timestamp",
+        "passed": false
+       },
+       {
+        "name": "rubric",
+        "passed": false
+       }
+      ]
+     },
+     {
+      "score": 0,
+      "turns": 4,
+      "costUsd": 0.05480190000000001,
+      "durationSeconds": 23,
+      "graders": [
+       {
+        "name": "hashed-name",
+        "passed": false
+       },
+       {
+        "name": "no-timestamp",
+        "passed": false
+       },
+       {
+        "name": "rubric",
+        "passed": false
+       }
+      ]
+     },
+     {
+      "score": 0,
+      "turns": 4,
+      "costUsd": 0.0561277,
+      "durationSeconds": 22,
+      "graders": [
+       {
+        "name": "hashed-name",
+        "passed": false
+       },
+       {
+        "name": "no-timestamp",
+        "passed": false
+       },
+       {
+        "name": "rubric",
+        "passed": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "research-04",
+   "arms": {
+    "with": [
+     {
+      "score": 1,
+      "turns": 9,
+      "costUsd": 0.10826029999999999,
+      "durationSeconds": 9,
+      "graders": [
+       {
+        "name": "pick",
+        "passed": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "turns": 9,
+      "costUsd": 0.1053195,
+      "durationSeconds": 8,
+      "graders": [
+       {
+        "name": "pick",
+        "passed": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "turns": 9,
+      "costUsd": 0.1064795,
+      "durationSeconds": 9,
+      "graders": [
+       {
+        "name": "pick",
+        "passed": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 1,
+      "turns": 1,
+      "costUsd": 0.0190968,
+      "durationSeconds": 5,
+      "graders": [
+       {
+        "name": "pick",
+        "passed": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "turns": 1,
+      "costUsd": 0.0203268,
+      "durationSeconds": 5,
+      "graders": [
+       {
+        "name": "pick",
+        "passed": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "turns": 1,
+      "costUsd": 0.0192008,
+      "durationSeconds": 5,
+      "graders": [
+       {
+        "name": "pick",
+        "passed": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
