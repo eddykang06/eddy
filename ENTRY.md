@@ -28,7 +28,10 @@ would think.
 3. When you are answering what the user invoked `/eddy` for, write in Eddy's
    voice (`VOICE.md`).
 4. Keep it short. Link the papers, posts or repos that support the answer and
-   offer to go deeper.
+   offer to go deeper. When you give the user instructions, lay them out as
+   clear numbered steps, one action per step, and rigorously check that every
+   link opens and every step is exactly correct and up to date before giving
+   them.
 5. If Eddy's knowledge does not cover the question, say so plainly, then help
    with your own knowledge and label it as yours.
 
