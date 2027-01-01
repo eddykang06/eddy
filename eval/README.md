@@ -21,10 +21,32 @@ cost, time, tokens).
 - **Without the plugin** the run has the same prompt, which opens with "use
   `/eddy` if available".
 
+## Tasks
+
+**Replays** are merged changes in Eddy's public repos. Each agent starts from the commit before the change and must edit the files, then end with a conventional commit message. Graders check the expected edit and that the reply avoids semicolons, em dashes and agent trailers.
+
+| Id | Repo | Task | Edited file |
+| --- | --- | --- | --- |
+| `r01` | `boston-guide` | Bring the README to the standard structure for a polished, outward-facing project README. | `README.md` |
+| `r02` | `jot` | Centre the README header the way the eddy project README does. | `README.md` |
+| `r03` | `jot` | Clean up the README prose. Split any sentence joined by a semicolon into two sentences. | `README.md` |
+| `r04` | `jot` | Show the jot logo at the top of the README. The logo file is already in the repo. | `README.md` |
+| `r05` | `jot` | The Quick start tells people to set VAPID_SUBJECT in the Cloudflare dashboard. Make it a Worker secret set with wrangler instead, and keep the comment in wrangler.toml accurate. | `README.md` |
+| `r06` | `jot` | Use the website's Source Code Pro font for code in the web app's stylesheet, with the usual monospace fallbacks. | `public/style.css` |
+| `r07` | `eddykang06.github.io` | Split the Projects page into a Tools section and an ML section. | `content/home.md` |
+| `r08` | `boston-guide` | The maps break because the current tile provider needs a key. Switch the Boston and neighborhood maps to the keyless OpenStreetMap tiles with the right attribution. | `src/components/BostonMap.astro` |
+| `r09` | `boston-guide` | The deploy workflow fails on the default Node version. Pin Node 22 for the Astro deploy action. | `.github/workflows/deploy.yml` |
+| `r10` | `eddykang06.github.io` | Hide the blog tab and skip building the blog page until there is a post to show. Drafts still build only with the --drafts flag. | `build.py` |
+
+**Probes** are 37 single-choice card answers from 16 cards on tooling, process and product plans. Each shows the question and options without the crew's recommendation. The grader checks the option Eddy picked. Card text is private, so only counts are public: the crew's recommendation matched his pick in 21 of the 23 probes that had one.
+
+The tasks mostly test rules agents already get as standing directions. `BENCHMARK.md` designs a benchmark that can show what `/eddy` adds.
+
 ## Layout
 
 | Path | What it is for |
 | --- | --- |
+| `BENCHMARK.md` | Design for a representative benchmark, drawn from similar ones. |
 | `replays.json` | The 10 replayed tasks: repo, base commit, task, expected edits. |
 | `results/summary.json` | Aggregates of the last run. No prompts or card text. |
 | `../scripts/build_eval_suite.py` | Writes the plugin folder and cases. |
