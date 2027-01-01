@@ -3,7 +3,8 @@
 # per source so re-ingesting replaces rather than duplicates, TOOLS.md lists
 # only repos the ledger holds (a renamed repo leaves no stale entry), and
 # VOICE.md's date lines move together, its source window reaches the newest
-# public item and its seeded header's public sample counts the public items.
+# public item and its seeded header's public sample counts the public items,
+# and each OPINIONS.md opinion ends with a short Evidence line.
 import re
 import unittest
 from pathlib import Path
@@ -60,6 +61,21 @@ class LedgerTest(unittest.TestCase):
         cited = set(re.findall(r'content/(2[\w.-]+\.md)', text))
         self.assertEqual({p.name for p, _ in items()} & cited, cited)
         self.assertIn('2026-12-30_eddy_discrimination-and-generation.md', cited)
+
+    # Intent: DISTILL.md step 3 says each opinion ends with an Evidence line of
+    # one to three links or content/ paths, not every mention.
+    def test_each_opinion_ends_with_an_evidence_line_of_one_to_three_links_or_paths(self):
+        chunks = re.split(r'^(?=#{2,3} )', (ROOT / 'OPINIONS.md').read_text(), flags=re.M)
+        sections = [c for c in chunks if c.startswith('### ')]
+        self.assertGreater(len(sections), 0)
+        for section in sections:
+            with self.subTest(section.splitlines()[0]):
+                last = section.rstrip().splitlines()[-1]
+                self.assertTrue(last.startswith('Evidence: '), last)
+                cited = last[len('Evidence: '):].split(', ')
+                self.assertTrue(1 <= len(cited) <= 3, cited)
+                for item in cited:
+                    self.assertTrue(item.startswith(('content/', 'https://')), item)
 
 
 if __name__ == '__main__':
