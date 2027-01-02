@@ -65,11 +65,19 @@ class LedgerTest(unittest.TestCase):
     # Intent: the eddy source feeds OPINIONS.md (DISTILL.md, Sources), so each
     # statement Eddy writes for this repo, such as the habits he approved, is
     # distilled into at least one opinion.
-    def test_every_statement_eddy_writes_for_this_repo_is_cited_by_an_opinion(self):
-        cited = set(re.findall(r'content/(2[\w.-]+\.md)', (ROOT / 'OPINIONS.md').read_text()))
+    def test_every_statement_eddy_writes_for_this_repo_is_cited_by_a_living_doc(self):
+        cited = set(re.findall(r'content/(2[\w.-]+\.md)', (ROOT / 'OPINIONS.md').read_text() + voice()))
         statements = {p.name for p, m in items() if m['source'] == 'eddy'}
         self.assertIn('2027-01-02_eddy_engineering-habits.md', statements)
         self.assertEqual(statements - cited, set())
+
+    # Intent: the captain asked that the rule against semicolons and em dashes
+    # sit in VOICE.md as a writing-style trait, not among OPINIONS.md's
+    # opinions (DISTILL.md steps 3 and 4), so writing-style items land in VOICE.md.
+    def test_the_semicolon_and_em_dash_statement_is_a_voice_trait_not_an_opinion(self):
+        item = '2026-12-30_eddy_no-semicolons-or-em-dashes.md'
+        self.assertIn(item, re.findall(r'content/(2[\w.-]+\.md)', voice()))
+        self.assertNotIn(item, re.findall(r'content/(2[\w.-]+\.md)', (ROOT / 'OPINIONS.md').read_text()))
 
     # Intent: DISTILL.md step 3 states Eddy's views in general terms, naming
     # none of his projects, so the prose of OPINIONS.md and ENTRY.md (outside
