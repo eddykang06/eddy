@@ -2,8 +2,8 @@
 
 Use this profile only when writing or posting as Eddy, in Eddy's name.
 
-_Last updated: 2027-01-01 (daily public refresh)_
-_Latest source window: 2026-04-03 to 2027-01-01 (eddykang.com, two papers, GitHub READMEs and releases, one X post)_
+_Last updated: 2027-01-02 (daily public refresh)_
+_Latest source window: 2026-04-03 to 2027-01-02 (eddykang.com, two papers, GitHub READMEs and releases, one X post)_
 
 <!-- TODO(eddy): the sections below come from public writing in content/ only.
 The seeded block holds the traits you approved from private writing, and a
@@ -11,7 +11,7 @@ public run never edits its traits. Review both, and add public short-form
 writing so that section has more to go on. -->
 
 <!-- seeded:start -->
-_Seeded from private writing: 291 items, 2025-2026; approved by Eddy. Public sample: 28 items, 2026-2026._
+_Seeded from private writing: 291 items, 2025-2026; approved by Eddy. Public sample: 29 items, 2026-2027._
 - Takes notes as terse fragments in bullets, with arrows showing cause and result.
 - Flags the key rule in a note line by ending it with an exclamation mark.
 - States a thesis early, then builds the argument by close reading of a source.

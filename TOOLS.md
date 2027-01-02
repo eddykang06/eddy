@@ -28,11 +28,11 @@ Runs research ideas as coding agents on a Slurm cluster. Each research
 direction is a short markdown brief with its own agent, git worktree and
 branch, kept alive in tmux by one long-running CPU job. Agents write and submit
 experiments through a gate that caps minutes, memory, GPUs and queued jobs, and
-a lead agent follows every direction. MIT licensed. Latest release v0.2.1.
+a lead agent follows every direction. MIT licensed. Latest release v0.3.0.
 
 Use it when you have Slurm access and want several directions explored in
 parallel without giving agents free rein. It works with any terminal agent and
-needs Slurm, git 2.31 or newer and tmux. Install from a release tag into a
+needs Slurm, bash 4.2 or newer, git 2.31 or newer and tmux. Install from a release tag into a
 project, commit the new `interns/` folder, and upgrade by rerunning the
 installer from a newer tag.
 
