@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T15:20:57.066Z",
+  "updated_at": "2027-01-02T05:11:46.099Z",
   "files": [
     {
       "created_at": "2026-04-04T01:07:21Z",
@@ -253,6 +253,13 @@
       "path": "content/2026-12-30_site_eddykang-com-projects.md",
       "sha256": "6cdfe14842a01783c7891f46f6939a060f29ece5ce189783b4aaf609cae50e2b",
       "source": "site"
+    },
+    {
+      "created_at": "2027-01-02T05:08:56Z",
+      "id": "2027-01-02-engineering-habits",
+      "path": "content/2027-01-02_eddy_engineering-habits.md",
+      "sha256": "430cae7896b2f13be7a80f98ecd625434a9b323ad7ed119661ca27c0e6346ac7",
+      "source": "eddy"
     }
   ]
 }
