@@ -120,6 +120,7 @@ For talks, presentations and recorded explanations, if any are public.
 - **Do credit what you built on in one line.**
 - **Don't hedge a result without its test.** Give the p-value or say it is
   unmeasured.
+- **Don't use semicolons or em dashes.** Split two sentences joined by a semicolon into two sentences, and rewrite an em-dash aside as its own sentence or with commas. Evidence: content/2026-12-30_eddy_no-semicolons-or-em-dashes.md
 - **Don't dress up casual short-form.** Keep X posts and one-line public texts
   lowercase and short (emails follow the seeded traits), with no
   hashtags or emoji. None appear in Eddy's own lines in the ledger.

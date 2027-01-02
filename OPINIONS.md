@@ -41,12 +41,6 @@ A user should reach what they want through few steps and controls, and should sp
 He wants little clutter and the most useful information possible in what he builds.
 Evidence: content/2026-12-29_eddy_low-friction.md
 
-### Writing avoids semicolons and em dashes
-
-Eddy wants his writing to avoid semicolons and em dashes in general.
-Two sentences joined by a semicolon can usually be split into two sentences, which reads cleaner.
-Evidence: content/2026-12-30_eddy_no-semicolons-or-em-dashes.md
-
 ### Pipelines are dataset- and model-agnostic
 
 Eddy builds machine learning training and evaluation pipelines so that a new dataset or model plugs in by changing one argument of the launch command, not by editing code.

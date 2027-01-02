@@ -44,7 +44,7 @@ consolidated across all of them.
 | `site`   | [eddykang.com](https://eddykang.com), `/research`, `/projects`, `/resume` | all docs                |
 | `paper`  | [alphaXiv @eddy-kang](https://www.alphaxiv.org/@eddy-kang), Google Scholar, and the paper PDFs linked from [eddykang.com/research](https://eddykang.com/research) | `RESEARCH.md`          |
 | `github` | [github.com/eddykang06](https://github.com/eddykang06): READMEs and release notes, with code files cited by commit-pinned link, not a copy | `TOOLS.md`, evidence in `OPINIONS.md` |
-| `eddy`   | Statements Eddy writes for this repo, as dated items in `content/`, never ingested from elsewhere | `OPINIONS.md` |
+| `eddy`   | Statements Eddy writes for this repo, as dated items in `content/`, never ingested from elsewhere | `OPINIONS.md`, writing style in `VOICE.md` |
 
 X posts need no sign-in or key. List new post ids from the logged-out profile
 page in a browser, then read each post's exact text from
@@ -68,6 +68,8 @@ can read.
    opinions first and adding a new one only when it is truly new.
    - Keep durable opinions, principles, taste, values, critiques, predictions,
      tradeoffs and recurring judgments.
+   - Writing-style items, such as punctuation, sentence shape and formatting,
+     are not opinions. They go to `VOICE.md`'s Writing guidance (step 4).
    - Treat technical detail as evidence for an opinion, not content to copy:
      no code, commands, recipes, setup steps or one-off tricks unless they
      reveal a broader view.
@@ -83,7 +85,8 @@ can read.
    - After merging, ask whether the current sections are still the clearest
      grouping, and reorganize if not.
 4. **Distill voice** into `VOICE.md`. Change it only when a new pattern is
-   observed. Otherwise update just its `Last updated` and source window lines.
+   observed, and put writing-style items (step 3) in its Writing guidance.
+   Otherwise update just its `Last updated` and source window lines.
    Keep the seeded block's header (except its `Public sample` count and years)
    and trait lines as they are. Only a private seed run changes those.
    A public run updates only that count and those years.
