@@ -1,7 +1,8 @@
 # Intent: the daily refresh (DISTILL.md) keeps content/ and the living docs
 # consistent: each ledger item is dated by its own created_at, ids are unique
 # per source so re-ingesting replaces rather than duplicates, TOOLS.md lists
-# only repos the ledger holds (a renamed repo leaves no stale entry), and
+# only repos the ledger holds (a renamed repo leaves no stale entry), names
+# each repo's newest release the ledger holds, and
 # VOICE.md's date lines move together, its source window reaches the newest
 # public item and its seeded header's public sample counts the public items,
 # and each OPINIONS.md opinion ends with a short Evidence line.
@@ -40,6 +41,19 @@ class LedgerTest(unittest.TestCase):
         held.add('eddykang06/eddy')
         linked = set(re.findall(r'github\.com/(eddykang06/[\w.-]+)', (ROOT / 'TOOLS.md').read_text()))
         self.assertEqual(linked - held, set())
+
+    def test_tools_md_names_the_newest_release_each_repo_has_in_the_ledger(self):
+        newest = {}
+        for _, m in items():
+            if m.get('type') == 'release':
+                repo, tag = re.search(r'github\.com/(eddykang06/[\w.-]+)/releases/tag/([\w.-]+)', m['url']).groups()
+                if repo not in newest or m['created_at'] > newest[repo][0]:
+                    newest[repo] = (m['created_at'], tag)
+        tools = (ROOT / 'TOOLS.md').read_text(encoding='utf-8')
+        for repo, (_, tag) in newest.items():
+            with self.subTest(repo):
+                section = tools.split('## ' + repo.split('/')[1] + '\n')[1].split('\n## ')[0]
+                self.assertIn('Latest release ' + tag + '.', section)
 
     def test_voice_md_source_window_reaches_the_newest_public_item(self):
         newest = max(m['created_at'][:10] for _, m in items() if m['source'] != 'eddy')
