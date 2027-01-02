@@ -62,6 +62,29 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual({p.name for p, _ in items()} & cited, cited)
         self.assertIn('2026-12-30_eddy_discrimination-and-generation.md', cited)
 
+    # Intent: the eddy source feeds OPINIONS.md (DISTILL.md, Sources), so each
+    # statement Eddy writes for this repo, such as the habits he approved, is
+    # distilled into at least one opinion.
+    def test_every_statement_eddy_writes_for_this_repo_is_cited_by_an_opinion(self):
+        cited = set(re.findall(r'content/(2[\w.-]+\.md)', (ROOT / 'OPINIONS.md').read_text()))
+        statements = {p.name for p, m in items() if m['source'] == 'eddy'}
+        self.assertIn('2027-01-02_eddy_engineering-habits.md', statements)
+        self.assertEqual(statements - cited, set())
+
+    # Intent: DISTILL.md step 3 states Eddy's views in general terms, naming
+    # none of his projects, so the prose of OPINIONS.md and ENTRY.md (outside
+    # Evidence lines and comments) names no repo the ledger holds.
+    def test_opinions_and_entry_prose_name_none_of_eddys_repos(self):
+        repos = {m['id'].split('/')[1].lower() for _, m in items() if m['source'] == 'github' and '/' in m['id']}
+        self.assertIn('jot', repos)
+        for doc in ('OPINIONS.md', 'ENTRY.md'):
+            text = re.sub(r'<!--.*?-->', '', (ROOT / doc).read_text(encoding='utf-8'), flags=re.S)
+            prose = '\n'.join(l for l in text.splitlines() if not l.startswith('Evidence: ')).lower()
+            for repo in sorted(repos):
+                for name in {repo, re.sub(r'[-_.]', ' ', repo)}:
+                    with self.subTest(doc=doc, name=name):
+                        self.assertNotRegex(prose, r'(?<![\w/.-])' + re.escape(name) + r'(?![\w-])')
+
     # Intent: DISTILL.md step 3 says each opinion ends with an Evidence line of
     # one to three links or content/ paths, not every mention.
     def test_each_opinion_ends_with_an_evidence_line_of_one_to_three_links_or_paths(self):

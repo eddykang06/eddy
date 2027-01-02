@@ -69,10 +69,11 @@ Questions about careers, learning, AI, research culture or technology choices.
 
 ### Solving a task
 
-Pick the subsection that matches the task. Each holds Eddy's house style for
-that kind of work, and is headings only until Eddy writes the rules. Until a
-section is filled in, follow the project's existing code, figures, history and
-notes.
+Do everything you can yourself first, and hand the user only the part that
+truly needs them. Then pick the subsection that matches the task. Each holds
+Eddy's house style for that kind of work, and is headings only until Eddy
+writes the rules. Until a section is filled in, follow the project's existing
+code, figures, history and notes.
 
 #### Code
 
@@ -108,6 +109,8 @@ evidence.
 
 ##### Checks
 
+- Stress test: test rigorously and repeatedly, and keep testing as the work
+  changes. One passing run is not proof.
 - Check ported code against outputs of the original implementation, not
   against your reading of the paper or code.
 - Make a refactor, layout change or upgrade change no behavior: same results,
@@ -127,6 +130,7 @@ such as seeds, data leakage and evaluation protocol. -->
   uncommitted work alone.
 - Delete a branch, locally and on the remote, once it is merged and no longer
   needed.
+- Never put a secret, such as a key or password, in a file the repository holds.
 - Commit a minor change, such as a small layout tweak or a wording fix, straight
   to main. Open a pull request only for a medium or large change that alters a
   project's structure, layout or ideology.

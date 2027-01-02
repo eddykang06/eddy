@@ -18,10 +18,10 @@ Evidence: content/2026-12-28_eddy_engineering-principles.md, https://github.com/
 
 ### Look at existing work before building from scratch
 
-Before designing or building a product or feature, Eddy wants similar apps and open-source projects looked at first.
+Before designing or building a product or feature, Eddy wants existing tools, similar apps, open-source projects and other creators' work looked at first.
 They often hold ideas, patterns or whole parts that cut the work, and starting from nothing spends effort that reuse would save.
 What gets borrowed still has to fit the problem, so reuse does not justify extra layers the project does not need.
-Evidence: content/2026-12-29_eddy_reuse-before-building.md
+Evidence: content/2026-12-29_eddy_reuse-before-building.md, content/2027-01-02_eddy_engineering-habits.md
 
 ### When generation is cheap, discrimination has to get better
 
@@ -81,11 +81,23 @@ Eddy expects agents working for him to treat tokens as a cost and spend only wha
 He states it as a rule for all agent work, not a setting for one project.
 Evidence: content/2026-12-29_eddy_token-efficiency.md
 
+### Agents do the work first and hand over only what needs him
+
+Eddy expects his agents to try everything they can themselves before asking him.
+What reaches him should be only the part that truly needs him.
+Evidence: content/2027-01-02_eddy_engineering-habits.md
+
 ### A coordinated agent workspace is worth recommending
 
 Eddy does his engineering through an agent workspace and recommends that setup to others.
 What he values is a workflow made efficient and low friction, with a lead agent that coordinates several projects at once.
 Evidence: content/2026-12-29_x_agent-workspace.md
+
+### Stress test, then keep stress testing
+
+Eddy wants work tested rigorously and repeatedly, not judged by one passing run.
+Testing goes on as the work changes, rather than stopping once the tests first pass.
+Evidence: content/2027-01-02_eddy_engineering-habits.md
 
 ### Check ported code against the original
 
@@ -113,11 +125,12 @@ A good tool keeps its files in one folder of its own, edits only the shared file
 Agents working in a project leave unrelated uncommitted work alone.
 Evidence: https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/README.md, https://github.com/eddykang06/research-interns/blob/b930437d53da76de48a74c2436ffad4a25e37ee1/interns/AGENTS.md
 
-### Merged branches get deleted
+### The git footprint stays clean, private and outward facing
 
-Eddy wants a branch deleted once it is merged and no longer needed, both locally and on the remote.
-It serves a wider aim: a git footprint kept clean in general.
-Evidence: content/2026-12-29_eddy_git-footprint.md
+Eddy wants every commit under his own name, and secrets never in a file a repository holds.
+The history stays tidy: a branch is deleted once it is merged and no longer needed, both locally and on the remote.
+Public repos are polished for an outside reader.
+Evidence: content/2026-12-29_eddy_git-footprint.md, content/2027-01-02_eddy_engineering-habits.md
 
 ### Small changes go straight to main
 
@@ -171,9 +184,10 @@ Evidence: https://eddykang.com/robot-distillation/, https://eddykang.com/images/
 ### Coding agents can run research directions inside hard limits, and the researcher keeps the final say
 
 Eddy lets agents run research directions in parallel, bounded by a compute budget gate and one branch per agent.
+Software work can be handed off and abstracted away, but research cannot: the researcher keeps watching the exact experiments, theory and ideas being built.
 The researcher writes the briefs, wins any conflict with the lead agent and alone ends a direction, and an agent that meets a stop condition waits.
 His papers draw the same line: AI may help with code, analysis and editing, while the authors choose the direction and own the content.
-Evidence: https://github.com/eddykang06/research-interns/releases/tag/v0.2.0, https://eddykang.com/images/robot-distillation.pdf
+Evidence: https://github.com/eddykang06/research-interns/releases/tag/v0.2.0, https://eddykang.com/images/robot-distillation.pdf, content/2027-01-02_eddy_engineering-habits.md
 
 ### Agent coordination belongs in plain markdown and git
 
